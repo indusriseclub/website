@@ -1,7 +1,13 @@
 let heroScrollBeatProgress = 0;
+const threeLoopControllers = [];
+const sceneCleanupCallbacks = [];
 
 export function setHeroScrollBeatProgress(progress) {
   heroScrollBeatProgress = progress;
+}
+
+export function getThreeLoopControllers() {
+  return threeLoopControllers;
 }
 
 export function updateHeroBeatUI(progress) {
@@ -35,7 +41,7 @@ export function updateHeroBeatUI(progress) {
   });
 }
 
-function createMedallionTexture(symbolType) {
+export function createMedallionTexture(symbolType) {
   const THREE = window.THREE;
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -121,12 +127,17 @@ function createMedallionTexture(symbolType) {
       ctx.stroke();
     }
   } else {
-    ctx.beginPath();
-    ctx.roundRect(84, 108, 54, 34, 12);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.roundRect(118, 116, 54, 34, 12);
-    ctx.stroke();
+    const strokeRoundedRect = (x, y, w, h, r) => {
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.stroke();
+      } else {
+        ctx.strokeRect(x, y, w, h);
+      }
+    };
+    strokeRoundedRect(84, 108, 54, 34, 12);
+    strokeRoundedRect(118, 116, 54, 34, 12);
     ctx.beginPath();
     ctx.moveTo(96, 148);
     ctx.lineTo(128, 166);
@@ -139,7 +150,108 @@ function createMedallionTexture(symbolType) {
   return tex;
 }
 
-function initHeroConstellation3D() {
+export function createVisibilityGatedLoop(container, renderFrame) {
+  let rafId = null;
+  let inView = true;
+  let disposed = false;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const isVisible = () => !disposed && inView && !document.hidden && container.offsetParent !== null;
+
+  const tick = () => {
+    rafId = null;
+    if (!isVisible()) return;
+    renderFrame();
+    if (!reducedMotionQuery.matches) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const start = () => {
+    if (rafId === null && isVisible()) {
+      if (reducedMotionQuery.matches) {
+        renderFrame();
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+  };
+
+  const stop = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  let io = null;
+  if (typeof IntersectionObserver !== "undefined") {
+    io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0] ? entries[0].isIntersecting : true;
+        if (inView) start();
+        else stop();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+  }
+
+  const onVisibilityChange = () => {
+    if (document.hidden) stop();
+    else start();
+  };
+  document.addEventListener("visibilitychange", onVisibilityChange);
+
+  const onMotionChange = () => {
+    stop();
+    start();
+  };
+  if (typeof reducedMotionQuery.addEventListener === "function") {
+    reducedMotionQuery.addEventListener("change", onMotionChange);
+  }
+
+  const destroy = () => {
+    disposed = true;
+    stop();
+    if (io) io.disconnect();
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    if (typeof reducedMotionQuery.removeEventListener === "function") {
+      reducedMotionQuery.removeEventListener("change", onMotionChange);
+    }
+  };
+
+  threeLoopControllers.push({ start, stop, destroy });
+
+  renderFrame();
+  if (!reducedMotionQuery.matches) start();
+
+  return { start, stop, destroy };
+}
+
+function disposeSceneResources(scene, renderer) {
+  scene.traverse((obj) => {
+    if (obj.geometry && typeof obj.geometry.dispose === "function") {
+      obj.geometry.dispose();
+    }
+    if (obj.material) {
+      const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+      materials.forEach((mat) => {
+        if (mat.map && typeof mat.map.dispose === "function") {
+          mat.map.dispose();
+        }
+        if (typeof mat.dispose === "function") {
+          mat.dispose();
+        }
+      });
+    }
+  });
+  if (renderer && typeof renderer.dispose === "function") {
+    renderer.dispose();
+  }
+}
+
+export function initHeroConstellation3D() {
   const THREE = window.THREE;
   const container = document.getElementById("hero-3d-container");
   if (!container || typeof THREE === "undefined") return;
@@ -153,13 +265,12 @@ function initHeroConstellation3D() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) {
+  } catch {
     return;
   }
   renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  container.innerHTML = "";
-  container.appendChild(renderer.domElement);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  container.replaceChildren(renderer.domElement);
 
   const group = new THREE.Group();
   group.position.set(window.innerWidth >= 1024 ? 1.85 : 0, -0.1, 0);
@@ -221,18 +332,15 @@ function initHeroConstellation3D() {
 
   let targetRotX = 0;
   let targetRotY = 0;
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetRotY = nx * 0.28;
-      targetRotX = -ny * 0.2;
-    },
-    { passive: true }
-  );
+  const onMouseMove = (e) => {
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    targetRotY = nx * 0.28;
+    targetRotX = -ny * 0.2;
+  };
+  window.addEventListener("mousemove", onMouseMove, { passive: true });
 
-  window.addEventListener("resize", () => {
+  const onResize = () => {
     if (!container) return;
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
@@ -240,13 +348,12 @@ function initHeroConstellation3D() {
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     group.position.x = window.innerWidth >= 1024 ? 1.85 : 0;
-  });
+  };
+  window.addEventListener("resize", onResize, { passive: true });
 
   const clock = new THREE.Clock();
-  function animateHero() {
-    requestAnimationFrame(animateHero);
+  const renderHeroFrame = () => {
     const t = clock.getElapsedTime();
-
     const zoomTarget = 8.2 - heroScrollBeatProgress * 1.65;
     camera.position.z += (zoomTarget - camera.position.z) * 0.08;
     warmKey.intensity = 3.6 + heroScrollBeatProgress * 2.0;
@@ -268,11 +375,28 @@ function initHeroConstellation3D() {
     });
 
     renderer.render(scene, camera);
-  }
-  animateHero();
+  };
+
+  const loop = createVisibilityGatedLoop(container, renderHeroFrame);
+
+  const cleanup = () => {
+    loop.destroy();
+    window.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("resize", onResize);
+    disposeSceneResources(scene, renderer);
+  };
+  const onContextLost = (e) => {
+    e.preventDefault();
+    cleanup();
+  };
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+  sceneCleanupCallbacks.push(() => {
+    renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+    cleanup();
+  });
 }
 
-function initVisionTopology3D() {
+export function initVisionTopology3D() {
   const THREE = window.THREE;
   const container = document.getElementById("vision-3d-container");
   if (!container || typeof THREE === "undefined") return;
@@ -286,16 +410,16 @@ function initVisionTopology3D() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) {
+  } catch {
     return;
   }
   renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  container.innerHTML = "";
-  container.appendChild(renderer.domElement);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  container.replaceChildren(renderer.domElement);
 
   const coreGeo = new THREE.IcosahedronGeometry(1.45, 1);
   const wireGeo = new THREE.WireframeGeometry(coreGeo);
+  coreGeo.dispose();
   const wireMat = new THREE.LineBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.65 });
   const wireMesh = new THREE.LineSegments(wireGeo, wireMat);
   scene.add(wireMesh);
@@ -310,18 +434,18 @@ function initVisionTopology3D() {
   const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
   scene.add(pulseMesh);
 
-  window.addEventListener("resize", () => {
+  const onResize = () => {
     if (!container) return;
     const nw = container.clientWidth || 380;
     const nh = container.clientHeight || 380;
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
-  });
+  };
+  window.addEventListener("resize", onResize, { passive: true });
 
   const clock = new THREE.Clock();
-  function animateVision() {
-    requestAnimationFrame(animateVision);
+  const renderVisionFrame = () => {
     const t = clock.getElapsedTime();
     wireMesh.rotation.y = t * 0.28;
     wireMesh.rotation.x = Math.sin(t * 0.2) * 0.25;
@@ -330,11 +454,36 @@ function initVisionTopology3D() {
 
     pulseMesh.position.set(Math.cos(t * 1.4) * 1.85, Math.sin(t * 1.4) * 0.95, Math.sin(t * 1.4) * 1.4);
     renderer.render(scene, camera);
+  };
+
+  const loop = createVisibilityGatedLoop(container, renderVisionFrame);
+
+  const cleanup = () => {
+    loop.destroy();
+    window.removeEventListener("resize", onResize);
+    disposeSceneResources(scene, renderer);
+  };
+  const onContextLost = (e) => {
+    e.preventDefault();
+    cleanup();
+  };
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+  sceneCleanupCallbacks.push(() => {
+    renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+    cleanup();
+  });
+}
+
+export function disposeThreeScenes() {
+  while (sceneCleanupCallbacks.length) {
+    const fn = sceneCleanupCallbacks.pop();
+    fn();
   }
-  animateVision();
+  threeLoopControllers.length = 0;
 }
 
 export function initThreeScenes() {
   initHeroConstellation3D();
   initVisionTopology3D();
+  window.addEventListener("pagehide", disposeThreeScenes, { once: true });
 }

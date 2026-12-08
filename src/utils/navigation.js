@@ -1,4 +1,5 @@
 import { eventsData } from "../data/events.js";
+import { getThreeLoopControllers } from "./threeScenes.js";
 
 const VIEW_LABELS = {
   home: "I.N.D.U.S RISE Story",
@@ -157,6 +158,11 @@ export function performViewSwap(viewName, { navKey = null, scrollTop = true } = 
   } else {
     updateNavbarAppearance(getSectionThemeAtViewport());
   }
+
+  getThreeLoopControllers().forEach((ctrl) => {
+    if (viewName === "home") ctrl.start();
+    else ctrl.stop();
+  });
 
   if (window.ScrollTrigger) {
     setTimeout(() => window.ScrollTrigger.refresh(), 100);
