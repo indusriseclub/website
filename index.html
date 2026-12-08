@@ -45,320 +45,12 @@
   <!-- Three.js (r128) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <style>
-    :root {
-      --bg-dark: #121211;
-      --bg-cream: #F4F0E8;
-      --bg-cream-secondary: #EDE7DC;
-      --bg-card-warm: #F8F5EF;
-      --accent-orange: #D9541E;
-      --text-light: #F4F0E8;
-      --text-dark: #24211E;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      font-family: "Plus Jakarta Sans", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle Architectural Grid Textures */
-    .bg-blueprint-dark {
-      background-color: #121211;
-      background-image:
-        linear-gradient(to right, rgba(244, 240, 232, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(244, 240, 232, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    .bg-blueprint-cream {
-      background-color: #F4F0E8;
-      background-image:
-        linear-gradient(to right, rgba(36, 33, 30, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(36, 33, 30, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Custom Desktop Cursor with Dynamic Label */
-    @media (pointer: fine) {
-      .custom-cursor-ring {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 34px;
-        height: 34px;
-        border: 1.5px solid #D9541E;
-        border-radius: 9999px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "Space Mono", monospace;
-        font-size: 9px;
-        letter-spacing: 0.14em;
-        color: #F4F0E8;
-        font-weight: 700;
-      }
-      .custom-cursor-ring.active {
-        width: 78px;
-        height: 78px;
-        background-color: rgba(217, 84, 30, 0.92);
-        border-color: #D9541E;
-      }
-      .custom-cursor-dot {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 6px;
-        height: 6px;
-        background-color: #D9541E;
-        border-radius: 9999px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-      }
-    }
-
-    @media (pointer: coarse) {
-      .custom-cursor-ring,
-      .custom-cursor-dot {
-        display: none !important;
-      }
-    }
-
-    /* Word-by-word Masked Reveal Typography */
-    .word-mask {
-      display: inline-block;
-      overflow: hidden;
-      vertical-align: bottom;
-      padding-bottom: 0.08em;
-      margin-bottom: -0.08em;
-    }
-
-    .word-inner {
-      display: inline-block;
-      will-change: transform, opacity;
-    }
-
-    /* Giant Scrubbed Architectural Watermark Typography */
-    .scroll-watermark {
-      position: absolute;
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-      font-size: clamp(5.5rem, 15vw, 13.5rem);
-      line-height: 0.85;
-      letter-spacing: -0.04em;
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      will-change: transform;
-    }
-
-    .text-outline-cream {
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(244, 240, 232, 0.08);
-    }
-
-    .text-outline-ink {
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(36, 33, 30, 0.075);
-    }
-
-    /* Kinetic Drawing Line */
-    .scroll-draw-line {
-      transform-origin: left center;
-      will-change: transform;
-    }
-
-    /* Image Mask Reveal */
-    .reveal-curtain {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .reveal-curtain-cover {
-      position: absolute;
-      inset: 0;
-      background-color: #D9541E;
-      transform-origin: top center;
-      z-index: 20;
-      pointer-events: none;
-    }
-
-    /* Creative Geometric Masks for Team Portraits */
-    .team-mask-arch {
-      border-radius: 999px 999px 24px 24px;
-    }
-
-    .team-mask-chamfer {
-      clip-path: polygon(12% 0%, 100% 0%, 100% 88%, 88% 100%, 0% 100%, 0% 12%);
-    }
-
-    .team-mask-pill {
-      border-radius: 36px;
-    }
-
-    /* Selective Liquid Glass Utility (Restrained Studio Accent) */
-    .liquid-glass-pill {
-      background: rgba(244, 240, 232, 0.06);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(244, 240, 232, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Cinematic Vignette & Directional Scrim for 3D Hero */
-    .hero-cinematic-vignette {
-      background: radial-gradient(circle at 60% 50%, transparent 45%, rgba(13, 10, 8, 0.72) 100%);
-    }
-    .hero-directional-scrim {
-      background: linear-gradient(90deg, rgba(13, 10, 8, 0.86) 0%, rgba(13, 10, 8, 0.45) 55%, rgba(13, 10, 8, 0.15) 100%);
-    }
-    /* Refined Floating Event Card Interaction (Pop-Out Focus & Depth Transition, Zero Orange Borders) */
-    .event-wave-card {
-      border: 1px solid rgba(36, 33, 30, 0.08);
-      outline: none !important;
-      will-change: transform, box-shadow, opacity;
-      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, opacity 0.35s ease;
-    }
-    .event-wave-card.is-popped {
-      transform: translateY(-6px) scale(1.022);
-      box-shadow: 0 24px 48px -14px rgba(36, 33, 30, 0.16), 0 8px 20px -8px rgba(36, 33, 30, 0.08);
-      background-color: #FAF8F3;
-      border-color: rgba(36, 33, 30, 0.08);
-    }
-    .event-wave-card:hover {
-      transform: translateY(-12px) scale(1.045);
-      box-shadow: 0 34px 68px -14px rgba(36, 33, 30, 0.24), 0 14px 30px -10px rgba(36, 33, 30, 0.12);
-      background-color: #FFFFFF;
-      border-color: rgba(36, 33, 30, 0.08);
-      outline: none !important;
-      z-index: 20;
-    }
-    .event-wave-card:focus,
-    .event-wave-card:focus-visible {
-      outline: none !important;
-      border-color: rgba(36, 33, 30, 0.12);
-    }
-    .event-wave-card:active {
-      transform: translateY(-4px) scale(1.01);
-    }
-
-    /* 3D Perspective Card Tilt */
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    /* Fail-safe visibility for scroll-animated elements and pages */
-    .scroll-fade-up, .reveal-headline .word-inner, .journey-step, .page-view {
-      opacity: 1;
-    }
-
-    /* Hide Scrollbars for Horizontal Strip while preserving native touch swipe */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Sticky Navbar Shrink & Scroll Shadow */
-    #main-navbar {
-      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    #main-navbar #navbar-inner {
-      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #main-navbar.nav-condensed #navbar-inner {
-      height: 4rem !important;
-    }
-    #main-navbar.has-scroll-shadow {
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Highlight Reading Text */
-    .mission-highlight-word {
-      transition: color 0.25s ease, opacity 0.25s ease;
-    }
-
-    /* Marquee Animation */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-    .animate-marquee.reverse-dir {
-      animation-direction: reverse;
-    }
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-
-    /* Footer Moving & Glowing Signature Effect */
-    @keyframes footerGlowSweep {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
-    .footer-glow-signature {
-      background: linear-gradient(
-        110deg,
-        rgba(246, 242, 234, 0.14) 0%,
-        rgba(246, 242, 234, 0.24) 30%,
-        rgba(217, 84, 30, 0.92) 48%,
-        rgba(255, 174, 120, 0.98) 52%,
-        rgba(217, 84, 30, 0.85) 56%,
-        rgba(246, 242, 234, 0.16) 75%,
-        rgba(246, 242, 234, 0.14) 100%
-      );
-      background-size: 240% 240%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: footerGlowSweep 7s ease-in-out infinite;
-      filter: drop-shadow(0 0 28px rgba(217, 84, 30, 0.28));
-      will-change: transform, background-position;
-    }
-
-    /* Reduced Motion Accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      .animate-marquee,
-      .footer-glow-signature {
-        animation: none;
-      }
-      * {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="src/styles/global.css" />
+  <link rel="stylesheet" href="src/styles/animations.css" />
+  <link rel="stylesheet" href="src/styles/navbar.css" />
+  <link rel="stylesheet" href="src/styles/events.css" />
+  <link rel="stylesheet" href="src/styles/team.css" />
 </head>
 
 <body class="selection:bg-burnt selection:text-cream">
@@ -419,37 +111,32 @@
         </div>
       </button>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide" aria-label="Primary Navigation">
-        <button onclick="switchView('home')" data-nav="home" class="magnetic-btn nav-link relative py-1 text-burnt transition-colors">
+      <!-- Desktop Navigation Links + Sliding Active Indicator -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide" aria-label="Primary Navigation">
+        <button onclick="switchView('home')" data-nav="home" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors is-active" aria-current="page">
           <span>Home</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt transition-transform duration-300"></span>
         </button>
-        <button onclick="switchView('about')" data-nav="about" class="magnetic-btn nav-link relative py-1 hover:text-burnt transition-colors">
+        <button onclick="switchView('about')" data-nav="about" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
           <span>About</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt scale-x-0 transition-transform duration-300"></span>
         </button>
-        <button onclick="scrollToSection('focus-section')" data-nav="focus" class="magnetic-btn nav-link relative py-1 hover:text-burnt transition-colors">
+        <button onclick="scrollToSection('focus-section')" data-nav="focus" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
           <span>Focus Areas</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt scale-x-0 transition-transform duration-300"></span>
         </button>
-        <button onclick="switchView('events')" data-nav="events" class="magnetic-btn nav-link relative py-1 hover:text-burnt transition-colors">
+        <button onclick="switchView('events')" data-nav="events" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
           <span>Events</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt scale-x-0 transition-transform duration-300"></span>
         </button>
-        <button onclick="switchView('team')" data-nav="team" class="magnetic-btn nav-link relative py-1 hover:text-burnt transition-colors">
+        <button onclick="switchView('team')" data-nav="team" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
           <span>Our Team</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt scale-x-0 transition-transform duration-300"></span>
         </button>
-        <button onclick="scrollToSection('mission-section')" data-nav="mission" class="magnetic-btn nav-link relative py-1 hover:text-burnt transition-colors">
+        <button onclick="scrollToSection('mission-section')" data-nav="mission" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
           <span>Mission &amp; Vision</span>
-          <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-burnt scale-x-0 transition-transform duration-300"></span>
         </button>
+        <span id="nav-sliding-indicator" aria-hidden="true"></span>
       </nav>
 
       <!-- Desktop Join CTA + Mobile Menu Button -->
       <div class="flex items-center gap-3">
-        <button onclick="switchView('join')" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-burnt hover:bg-burntHover text-cream text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm">
+        <button id="nav-join-btn" onclick="switchView('join')" data-nav="join" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-burnt hover:bg-burntHover text-cream text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm">
           <span>Join Us</span>
           <span aria-hidden="true">↗</span>
         </button>
@@ -468,25 +155,25 @@
     <!-- Mobile Full-Screen Editorial Drawer -->
     <div id="mobile-menu-drawer" class="hidden lg:hidden bg-charcoal text-cream border-t border-cream/10 px-6 py-8">
       <div class="flex flex-col gap-5 font-serif text-3xl">
-        <button onclick="switchView('home'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
+        <button onclick="switchView('home')" data-nav="home" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between is-active">
           <span>Home</span><span class="font-mono text-xs text-burnt">STORY</span>
         </button>
-        <button onclick="switchView('about'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
+        <button onclick="switchView('about')" data-nav="about" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
           <span>About I.N.D.U.S</span><span class="font-mono text-xs text-stone">DTC</span>
         </button>
-        <button onclick="scrollToSection('focus-section'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
+        <button onclick="scrollToSection('focus-section')" data-nav="focus" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
           <span>Focus Areas</span><span class="font-mono text-xs text-stone">SIX PILLARS</span>
         </button>
-        <button onclick="switchView('events'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
+        <button onclick="switchView('events')" data-nav="events" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
           <span>Events Archive</span><span class="font-mono text-xs text-stone">INITIATIVES</span>
         </button>
-        <button onclick="switchView('team'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>Our Team</span><span class="font-mono text-xs text-burnt">2025–2026</span>
+        <button onclick="switchView('team')" data-nav="team" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>Our Team</span><span class="font-mono text-xs text-burnt">CORE TEAM</span>
         </button>
-        <button onclick="scrollToSection('mission-section'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
+        <button onclick="scrollToSection('mission-section')" data-nav="mission" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
           <span>Mission &amp; Vision</span><span class="font-mono text-xs text-stone">PURPOSE</span>
         </button>
-        <button onclick="switchView('join'); toggleMobileMenu()" class="mt-3 py-3.5 px-6 rounded-full bg-burnt text-cream font-sans text-base font-semibold text-center">
+        <button onclick="switchView('join')" data-nav="join" class="mobile-nav-link mt-3 py-3.5 px-6 rounded-full bg-burnt text-cream font-sans text-base font-semibold text-center">
           Join I.N.D.U.S RISE ↗
         </button>
       </div>
@@ -498,29 +185,18 @@
   ====================================================================== -->
   <main id="view-home" class="page-view">
 
-    <!-- =====================================================
-         SECTION 01 — PINNED 3-BEAT 3D SCROLL EXPERIENCE (IDEA → INNOVATION → IMPACT)
-    ====================================================== -->
+    <!-- SECTION 01 — PINNED 3-BEAT 3D SCROLL EXPERIENCE -->
     <section id="hero" data-theme="dark" data-fx="01,02,03,06,16,25,26,41,45" class="relative min-h-screen pt-24 pb-10 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#0D0A08] text-cream">
-      <!-- Subtle Architectural Parallax Grid Layer -->
       <div id="hero-parallax-grid" class="absolute inset-0 bg-blueprint-dark opacity-45 pointer-events-none" aria-hidden="true"></div>
-
-      <!-- Subtle Warm Burnt-Orange Ambient Light Behind Right Sculpture -->
       <div id="hero-ambient-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_72%_52%,rgba(217,84,30,0.24)_0%,rgba(217,84,30,0.06)_38%,transparent_70%)] pointer-events-none" aria-hidden="true"></div>
-
-      <!-- Full-Bleed Scroll-Controlled 3D Architectural Environment -->
       <div id="hero-3d-container" class="absolute inset-0 z-0 opacity-95 pointer-events-auto" aria-label="Interactive 3D Innovation Ecosystem"></div>
-
-      <!-- Directional Cinematic Scrim & Subtle Vignette -->
       <div class="hero-directional-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
       <div class="hero-cinematic-vignette absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Three Synchronized Caption Screens (Scrubbed by Scroll on Desktop) -->
       <div id="hero-editorial-content" class="relative z-10 max-w-[1440px] w-full mx-auto my-auto py-8 pointer-events-none">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[390px] flex items-center pointer-events-auto">
-
-            <!-- CAPTION SCREEN 01: BEAT I — IDEA (MASTER BRAND IDENTITY) -->
+            <!-- CAPTION SCREEN 01: IDEA -->
             <div id="hero-caption-0" class="hero-caption-screen w-full transition-opacity duration-300">
               <div class="hero-stagger flex flex-wrap items-center gap-2.5 sm:gap-3.5 font-mono text-[11px] sm:text-xs tracking-[0.22em] uppercase text-cream/75 mb-6">
                 <span>THINK</span>
@@ -552,7 +228,7 @@
               </div>
             </div>
 
-            <!-- CAPTION SCREEN 02: BEAT II — INNOVATION (NETWORK & ECOSYSTEM) -->
+            <!-- CAPTION SCREEN 02: INNOVATION -->
             <div id="hero-caption-1" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
               <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
                 From raw curiosity to <span class="italic text-burnt font-normal">engineered</span> ventures.
@@ -567,7 +243,7 @@
               </div>
             </div>
 
-            <!-- CAPTION SCREEN 03: BEAT III — IMPACT (SELF-RELIANCE & EXECUTION) -->
+            <!-- CAPTION SCREEN 03: IMPACT -->
             <div id="hero-caption-2" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
               <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
                 Architecting solutions that scale <span class="italic text-burnt font-normal">beyond campus.</span>
@@ -581,12 +257,10 @@
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       </div>
 
-      <!-- Bottom Center Scroll Indicator -->
       <div class="relative z-10 w-full flex flex-col items-center justify-center pt-4 pointer-events-auto">
         <button onclick="scrollToSection('about-section')" class="group flex flex-col items-center gap-2 focus:outline-none" aria-label="Scroll down to About section">
           <span class="font-mono text-[10px] tracking-[0.26em] uppercase text-cream/65 group-hover:text-burnt transition-colors">SCROLL TO SCRUB 3D JOURNEY</span>
@@ -595,24 +269,20 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         SECTION 02 — ABOUT I.N.D.U.S RISE (WARM CREAM INTERACTIVE EDITORIAL SPLIT)
-    ====================================================== -->
-    <section id="about-section" data-theme="light" data-fx="04,05,07,10,15,20,22,27,31,32,33" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
-      <!-- Giant Scrubbed Watermark -->
-      <div class="scroll-watermark top-12 -left-10 text-outline-ink" data-speed="-110" aria-hidden="true">
+    <!-- SECTION 02 — ABOUT I.N.D.U.S RISE -->
+    <section id="about-section" data-theme="light" data-fx="04,05,07,10,15,20,22,27,31,32,33" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="scroll-watermark text-outline-ink" data-speed="-90" aria-hidden="true">
         SELF-RELIANCE
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <!-- Section Eyebrow -->
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">ABOUT I.N.D.U.S RISE</span>
           <span class="font-mono text-xs uppercase tracking-widest text-stone">DELHI TECHNICAL CAMPUS</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <!-- Left Column: Sticky Editorial Headline + Interactive Blueprint Stage -->
           <div class="lg:col-span-5 lg:sticky lg:top-28">
             <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[1.03] text-ink mb-8">
               Not just a club. A space to
@@ -623,11 +293,9 @@
               what comes next.
             </h2>
 
-            <!-- Interactive 3-Mode Architectural Explorer Card (Clean Editorial Schematic, No Repeated Photo Placeholder) -->
             <div id="about-visual-card" class="reveal-curtain relative rounded-3xl bg-creamDark/90 p-6 sm:p-8 shadow-md transition-all duration-500">
               <div class="reveal-curtain-cover"></div>
 
-              <!-- Interactive Mode Switcher Tabs -->
               <div class="flex items-center gap-2 mb-4">
                 <button type="button" onclick="setAboutLens(0)" data-about-tab="0" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-charcoal text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
                   01 · Ecosystem
@@ -657,7 +325,6 @@
                 </span>
               </div>
 
-              <!-- Overlapping Editorial Accent Tag -->
               <div data-float="-28" class="parallax-float mt-5 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-charcoal text-cream px-5 py-4 rounded-2xl shadow-xl max-w-[260px]">
                 <p class="font-mono text-[10px] text-burnt uppercase tracking-widest mb-1">FULL FORM</p>
                 <p class="text-xs leading-relaxed text-cream/90">
@@ -667,7 +334,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Official Narrative Copy -->
           <div class="lg:col-span-7 space-y-7 text-base sm:text-lg text-ink/85 leading-[1.78]">
             <p class="scroll-fade-up font-medium text-xl sm:text-2xl text-ink leading-relaxed">
               I.N.D.U.S – Innovative National Development &amp; Unity for Self-Reliance is a student-driven platform at Delhi Technical Campus, dedicated to fostering innovation, entrepreneurship, leadership and a spirit of self-reliance among young minds.
@@ -685,7 +351,6 @@
               Rooted in the belief that young minds are the architects of tomorrow, INDUS strives to nurture a generation of confident innovators and responsible leaders who contribute not only to their personal growth but also to India's progress.
             </p>
 
-            <!-- Closing Editorial Pull-Quote -->
             <blockquote class="scroll-fade-up mt-10 p-7 sm:p-9 rounded-3xl bg-creamDark/80 border-l-4 border-burnt">
               <p class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug">
                 “At INDUS, we believe that the power to shape India's future lies in the ideas, innovation and determination of today's youth.”
@@ -729,17 +394,15 @@
       </div>
     </div>
 
-    <!-- =====================================================
-         SECTION 03 — OUR FOCUS AREAS (DARK THEME + INTERACTIVE ARCHITECTURAL COMPOSITIONS)
-    ====================================================== -->
-    <section id="focus-section" data-theme="dark" data-fx="06,10,11,17,19,21,35,46" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
-      <div class="scroll-watermark top-14 right-0 text-outline-cream" data-speed="130" aria-hidden="true">
+    <!-- SECTION 03 — OUR FOCUS AREAS -->
+    <section id="focus-section" data-theme="dark" data-fx="06,10,11,17,19,21,35,46" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="scroll-watermark text-outline-cream" data-speed="100" aria-hidden="true">
         ARCHITECTURE
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <!-- Header & Eye-Scroll Compass Dial -->
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">FOCUS AREAS</span>
           <div class="flex items-center gap-3">
             <span class="font-mono text-xs uppercase tracking-widest text-stone">SIX PILLARS OF EXCELLENCE</span>
             <div id="compass-dial" class="w-8 h-8 rounded-full border border-cream/25 flex items-center justify-center" title="Scroll orientation dial">
@@ -758,12 +421,9 @@
           </p>
         </div>
 
-        <!-- Asymmetric Interactive Showcase: Left Visual Stage + Right 6 Distinct Compositions -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- Left Interactive Visual Preview Stage (Sticky on Desktop) -->
           <div class="lg:col-span-5 lg:sticky lg:top-28 order-2 lg:order-1">
             <div id="focus-visual-stage" class="rounded-3xl border border-cream/15 bg-charcoalSoft p-7 sm:p-9 min-h-[450px] flex flex-col justify-between transition-all duration-500 relative overflow-hidden">
-              <!-- Subtle Interactive Radial Glow -->
               <div id="focus-stage-glow" class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-burnt/15 blur-3xl pointer-events-none transition-all duration-500"></div>
 
               <div class="flex items-center justify-between relative z-10">
@@ -771,7 +431,6 @@
                 <span id="focus-stage-tag" class="px-3 py-1 rounded-full bg-cream/5 border border-cream/10 font-mono text-[10px] uppercase tracking-widest text-cream/80">VENTURE DESIGN</span>
               </div>
 
-              <!-- Interactive 3-Mode Lens Bar inside Pillar Stage -->
               <div class="grid grid-cols-3 gap-1.5 mt-4 p-1 rounded-xl bg-charcoal/90 border border-cream/10 relative z-10">
                 <button type="button" onclick="setFocusSubView('blueprint')" data-focus-sub="blueprint" class="focus-sub-btn py-1.5 px-2 rounded-lg bg-burnt text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
                   Blueprint
@@ -784,7 +443,6 @@
                 </button>
               </div>
 
-              <!-- Dynamic Architectural SVG / Interactive Lens Composition -->
               <div id="focus-stage-graphic" class="my-6 min-h-[155px] flex items-center justify-center relative z-10 transition-all duration-300"></div>
 
               <div class="relative z-10">
@@ -795,15 +453,10 @@
                   Encouraging students to develop entrepreneurial thinking, understand business opportunities, build business models and transform innovative ideas into practical ventures.
                 </p>
 
-                <!-- Interactive Step Prev / Next Navigator -->
                 <div class="pt-4 border-t border-cream/10 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="stepFocusPillar(-1)" aria-label="Previous Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">
-                      ←
-                    </button>
-                    <button type="button" onclick="stepFocusPillar(1)" aria-label="Next Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">
-                      →
-                    </button>
+                    <button type="button" onclick="stepFocusPillar(-1)" aria-label="Previous Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">←</button>
+                    <button type="button" onclick="stepFocusPillar(1)" aria-label="Next Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">→</button>
                   </div>
 
                   <div id="focus-stage-dots" class="flex items-center gap-1.5">
@@ -823,28 +476,25 @@
             </div>
           </div>
 
-          <!-- Right Column: 6 Distinct Editorial Rows -->
           <div id="focus-areas-list" class="lg:col-span-7 order-1 lg:order-2 space-y-5"></div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         SECTION 04 — OUR MISSION (WARM CREAM + STACKED CARDS + READING HIGHLIGHT)
-    ====================================================== -->
-    <section id="mission-section" data-theme="light" data-fx="08,13,14,20,23,42" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
-      <div class="scroll-watermark top-16 -left-8 text-outline-ink" data-speed="-95" aria-hidden="true">
+    <!-- SECTION 04 — OUR MISSION -->
+    <section id="mission-section" data-theme="light" data-fx="08,13,14,20,23,42" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="scroll-watermark text-outline-ink" data-speed="-85" aria-hidden="true">
         CURIOSITY → IMPACT
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR MISSION</span>
           <span class="font-mono text-xs uppercase tracking-widest text-stone">ACTION &amp; EXECUTION</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <!-- Left: Mission Headline & Core Statement -->
           <div class="lg:col-span-5 space-y-6">
             <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl leading-[1.04] text-ink">
               Turning curiosity into <span class="italic text-burnt font-normal">impact.</span>
@@ -862,7 +512,6 @@
               Through innovation-driven initiatives, entrepreneurship development, workshops, competitions, industry interactions and collaborative projects, we strive to:
             </p>
 
-            <!-- Interactive Mission Execution Lens (Syncs with the 5 Mission Cards) -->
             <div id="mission-interactive-lens" class="p-6 rounded-2xl bg-cardWarm shadow-sm border border-ink/10 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <span id="mission-lens-step" class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">PILLAR 01 / 05 · ACTIVE</span>
@@ -887,7 +536,6 @@
             </div>
           </div>
 
-          <!-- Right: 5 Official Mission Pillars (Interactive Staggered Stack Cards) -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div onclick="selectMissionPillar(0)" onmouseenter="selectMissionPillar(0)" data-mission-card="0" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-md -translate-y-1 transition-all duration-300">
               <div class="flex items-center justify-between">
@@ -951,7 +599,6 @@
           </div>
         </div>
 
-        <!-- Mission Closing Statement with Progressive Reading Highlight & Interactive Stage Pills -->
         <div id="mission-reading-banner" class="mt-16 sm:mt-24 pt-10 border-t border-ink/15 text-center">
           <p id="mission-highlight-quote" class="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-medium text-ink max-w-4xl mx-auto leading-tight">
             “Transform curiosity into creativity, creativity into innovation and innovation into impact.”
@@ -976,24 +623,21 @@
       </svg>
     </div>
 
-    <!-- =====================================================
-         SECTION 05 — OUR VISION (DARK THEME + INTERCONNECTED 3D NETWORK)
-    ====================================================== -->
-    <section id="vision-section" data-theme="dark" data-fx="36,39,40,45" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
-      <!-- Warm Architectural Radial Glow so Section 05 has depth and contrast -->
+    <!-- SECTION 05 — OUR VISION -->
+    <section id="vision-section" data-theme="dark" data-fx="36,39,40,45" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_76%_50%,rgba(217,84,30,0.18)_0%,rgba(246,242,234,0.03)_36%,transparent_72%)] pointer-events-none" aria-hidden="true"></div>
-      <div class="scroll-watermark top-10 -left-8 text-outline-cream" data-speed="-120" aria-hidden="true">
-        VISION 2026
+      <div class="scroll-watermark text-outline-cream" data-speed="-90" aria-hidden="true">
+        VISION
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR VISION</span>
           <span class="font-mono text-xs uppercase tracking-widest text-cream/75">SELF-RELIANT TOMORROW</span>
-          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/25"></div>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/20"></div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left: Editorial Vision Statement -->
           <div class="lg:col-span-7 space-y-6">
             <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
               Innovate for India. <span class="italic text-burnt font-normal block sm:inline">Lead beyond boundaries.</span>
@@ -1022,7 +666,6 @@
             </div>
           </div>
 
-          <!-- Right: Interactive 3D Interconnected Idea-to-Growth Sculpture -->
           <div class="lg:col-span-5">
             <div class="relative rounded-3xl border border-cream/15 bg-[#1B1815] p-6 sm:p-8 aspect-square flex flex-col justify-between overflow-hidden shadow-2xl">
               <div class="flex items-center justify-between z-10">
@@ -1032,7 +675,6 @@
                 </span>
               </div>
 
-              <!-- Live 3D WebGL Layer -->
               <div id="vision-3d-container" class="absolute inset-0 z-[1]" aria-hidden="true"></div>
 
               <div class="relative z-10 mt-auto pt-4 border-t border-cream/15 flex items-center justify-between text-xs font-mono text-cream/85">
@@ -1045,16 +687,15 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         SECTION 06 — EVENTS & EXPERIENCES (WARM CREAM + SMOOTH HORIZONTAL GALLERY)
-    ====================================================== -->
+    <!-- SECTION 06 — EVENTS & EXPERIENCES -->
     <section id="events-section" data-theme="light" data-fx="06,15,28,30,34,38" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
-      <div class="scroll-watermark top-10 right-0 text-outline-ink" data-speed="115" aria-hidden="true">
+      <div class="scroll-watermark text-outline-ink" data-speed="95" aria-hidden="true">
         EXPERIENCES
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-12">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">EVENTS &amp; EXPERIENCES</span>
           <span class="font-mono text-xs uppercase tracking-widest text-stone">OFFICIAL INITIATIVES</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
@@ -1067,12 +708,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="scrollEventsTrack(-1)" aria-label="Scroll Events Left" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
-              ←
-            </button>
-            <button type="button" onclick="scrollEventsTrack(1)" aria-label="Scroll Events Right" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
-              →
-            </button>
+            <button type="button" onclick="scrollEventsTrack(-1)" aria-label="Scroll Events Left" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">←</button>
+            <button type="button" onclick="scrollEventsTrack(1)" aria-label="Scroll Events Right" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">→</button>
             <button type="button" onclick="switchView('events')" data-cursor="ARCHIVE" class="magnetic-btn ml-2 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-burnt text-cream text-xs sm:text-sm font-semibold transition-colors shadow-sm">
               <span>Full Events Archive</span>
               <span>↗</span>
@@ -1080,12 +717,10 @@
           </div>
         </div>
 
-        <!-- Horizontal Scrolling Events Gallery (Free Vertical + Touch Swipe + Drag + Wheel) -->
         <div id="events-horizontal-wrapper" data-cursor="DRAG" class="overflow-x-auto no-scrollbar py-4 px-1 -mx-1 cursor-grab active:cursor-grabbing touch-pan-x">
           <div id="events-horizontal-track" class="flex gap-6 sm:gap-8 w-max py-2 will-change-transform"></div>
         </div>
 
-        <!-- Scroll Progress Indicator for Horizontal Track -->
         <div class="mt-6 flex items-center gap-4">
           <span class="font-mono text-[10px] uppercase tracking-widest text-stone">SWIPE OR DRAG GALLERY</span>
           <div class="flex-1 h-[2px] bg-ink/10 rounded-full overflow-hidden">
@@ -1096,17 +731,16 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         SECTION 07 — THE PEOPLE BEHIND THE IDEAS (HOMEPAGE EXECUTIVE SPOTLIGHT)
-    ====================================================== -->
-    <section id="team-preview-section" data-theme="dark" data-fx="21,29,44,48" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
-      <div class="scroll-watermark top-12 -left-6 text-outline-cream" data-speed="-105" aria-hidden="true">
+    <!-- SECTION 07 — LEADERSHIP SPOTLIGHT -->
+    <section id="team-preview-section" data-theme="dark" data-fx="21,29,44,48" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="scroll-watermark text-outline-cream" data-speed="-85" aria-hidden="true">
         LEADERSHIP
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-widest text-stone">2026 CORE LEADERSHIP &amp; ARCHIVE</span>
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">LEADERSHIP</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">CORE TEAM &amp; ARCHIVE</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/15"></div>
         </div>
 
@@ -1121,12 +755,11 @@
           </div>
 
           <button onclick="switchView('team')" data-cursor="TEAM" class="magnetic-btn self-start lg:self-end inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream text-sm font-semibold transition-all shadow-lg">
-            <span>Explore Full 2026 &amp; 2025–26 Team</span>
+            <span>Explore Full Team</span>
             <span>↗</span>
           </button>
         </div>
 
-        <!-- Asymmetric 6-Member Executive Spotlight Grid with 3D Card Tilt & Architectural Portrait Masks -->
         <div id="home-team-spotlight" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </div>
     </section>
@@ -1138,12 +771,11 @@
       </svg>
     </div>
 
-    <!-- =====================================================
-         SECTION 08 — THE INDUS JOURNEY (WARM CREAM + 6-STAGE PROGRESSION)
-    ====================================================== -->
-    <section id="journey-section" data-theme="light" data-fx="36,50" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+    <!-- SECTION 08 — THE INDUS JOURNEY -->
+    <section id="journey-section" data-theme="light" data-fx="36,50" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">THE INDUS JOURNEY</span>
           <span class="font-mono text-xs uppercase tracking-widest text-stone">ECOSYSTEM PROGRESSION</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
@@ -1152,7 +784,6 @@
           From initial spark to <span class="italic text-burnt font-normal">real-world impact.</span>
         </h2>
 
-        <!-- Interactive 6-Stage Ecosystem Pathway -->
         <div class="relative">
           <div class="hidden lg:block absolute top-9 left-0 right-0 h-[2px] bg-ink/15">
             <div id="journey-progress-line" class="h-full bg-burnt w-0"></div>
@@ -1160,73 +791,47 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
             <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
-                01
-              </div>
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">01</div>
               <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Curiosity</h3>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                Questioning conventional boundaries and exploring emerging business and technology frontiers.
-              </p>
+              <p class="text-xs text-ink/75 leading-relaxed">Questioning conventional boundaries and exploring emerging business and technology frontiers.</p>
             </div>
 
             <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
-                02
-              </div>
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">02</div>
               <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Ideas</h3>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                Identifying real-world problems and structuring original, indigenous solution concepts.
-              </p>
+              <p class="text-xs text-ink/75 leading-relaxed">Identifying real-world problems and structuring original, indigenous solution concepts.</p>
             </div>
 
             <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
-                03
-              </div>
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">03</div>
               <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Collaboration</h3>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                Uniting multidisciplinary student builders, analysts, designers, and mentors at DTC.
-              </p>
+              <p class="text-xs text-ink/75 leading-relaxed">Uniting multidisciplinary student builders, analysts, designers, and mentors at DTC.</p>
             </div>
 
             <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
-                04
-              </div>
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">04</div>
               <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Innovation</h3>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                Applying AI, research, and entrepreneurial strategy to engineer scalable prototypes.
-              </p>
+              <p class="text-xs text-ink/75 leading-relaxed">Applying AI, research, and entrepreneurial strategy to engineer scalable prototypes.</p>
             </div>
 
             <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
-                05
-              </div>
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">05</div>
               <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Execution</h3>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                Validating business models, building ventures, and competing in national ecosystems.
-              </p>
+              <p class="text-xs text-ink/75 leading-relaxed">Validating business models, building ventures, and competing in national ecosystems.</p>
             </div>
 
             <div class="journey-step group p-6 rounded-2xl bg-charcoal text-cream transition-all duration-300 shadow-md hover:-translate-y-1">
-              <div class="w-12 h-12 rounded-full bg-burnt text-cream flex items-center justify-center font-mono text-xs font-bold mb-6">
-                06
-              </div>
+              <div class="w-12 h-12 rounded-full bg-burnt text-cream flex items-center justify-center font-mono text-xs font-bold mb-6">06</div>
               <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Impact</h3>
-              <p class="text-xs text-cream/80 leading-relaxed">
-                Contributing meaningfully to India's self-reliance, industry, and future leadership.
-              </p>
+              <p class="text-xs text-cream/80 leading-relaxed">Contributing meaningfully to India's self-reliance, industry, and future leadership.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         SECTION 09 — JOIN I.N.D.U.S RISE (DARK THEME CTA + MEMBERSHIP PLACEHOLDER)
-    ====================================================== -->
-    <section id="join-section" data-theme="dark" data-fx="36,40" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+    <!-- SECTION 09 — JOIN I.N.D.U.S RISE -->
+    <section id="join-section" data-theme="dark" data-fx="36,40" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
       <div class="max-w-[1440px] mx-auto relative z-10">
         <div class="rounded-[2.25rem] border border-cream/15 bg-charcoalSoft/90 p-8 sm:p-14 lg:p-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
@@ -1249,16 +854,13 @@
             </div>
           </div>
 
-          <!-- Official Membership Registration Form Placeholder -->
           <div class="lg:col-span-5">
             <div class="rounded-3xl border border-dashed border-burnt/50 bg-charcoal p-7 sm:p-8 space-y-5">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">MEMBERSHIP PORTAL</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-cream/10 font-mono text-[10px] text-cream/75">PLACEHOLDER</span>
               </div>
-              <h3 class="font-serif text-2xl font-semibold text-cream">
-                Official Membership Registration Form
-              </h3>
+              <h3 class="font-serif text-2xl font-semibold text-cream">Official Membership Registration Form</h3>
               <p class="text-xs sm:text-sm text-cream/70 leading-relaxed">
                 This block is reserved for the official Delhi Technical Campus I.N.D.U.S RISE CLUB intake form. Register your interest below to be notified when cohort applications open.
               </p>
@@ -1283,7 +885,8 @@
   ====================================================================== -->
   <section id="view-about" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex items-center justify-end border-b border-ink/15 pb-5 mb-12">
+      <div class="section-header-bar border-b border-ink/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">ABOUT I.N.D.U.S RISE</span>
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
       </div>
 
@@ -1318,8 +921,8 @@
               Where Business Meets Technology, and Ideas Become Impact.
             </p>
             <div class="pt-4 border-t border-cream/10 flex flex-col gap-3">
-              <button onclick="switchView('team')" class="w-full py-3 rounded-full bg-burnt text-cream text-xs font-semibold uppercase tracking-wider">Meet the 2026 Team ↗</button>
-              <button onclick="switchView('events')" class="w-full py-3 rounded-full border border-cream/20 text-cream text-xs font-semibold uppercase tracking-wider">Explore 08 Events ↗</button>
+              <button onclick="switchView('team')" class="w-full py-3 rounded-full bg-burnt text-cream text-xs font-semibold uppercase tracking-wider">Meet Our Team ↗</button>
+              <button onclick="switchView('events')" class="w-full py-3 rounded-full border border-cream/20 text-cream text-xs font-semibold uppercase tracking-wider">Explore Events ↗</button>
             </div>
           </div>
         </div>
@@ -1332,7 +935,8 @@
   ====================================================================== -->
   <section id="view-events" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex items-center justify-end border-b border-ink/15 pb-5 mb-12">
+      <div class="section-header-bar border-b border-ink/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">EVENTS ARCHIVE</span>
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
       </div>
 
@@ -1340,13 +944,12 @@
         Where ideas leave the room and enter the <span class="italic text-burnt font-normal">real world.</span>
       </h1>
       <p class="text-stone max-w-2xl mb-10 text-base sm:text-lg">
-        Complete record of all eight official I.N.D.U.S RISE CLUB initiatives, sessions, bootcamps, and technical exposures. Select a filter or click any event card to inspect its gallery frame and details.
+        Complete record of all official I.N.D.U.S RISE CLUB initiatives, sessions, bootcamps, and technical exposures. Select a filter or click any event card to enter its dedicated detail page and gallery.
       </p>
 
-      <!-- Interactive Category Filter Bar -->
       <div id="events-filter-bar" class="flex flex-wrap items-center gap-2.5 mb-12">
         <button type="button" onclick="filterEventsArchive('all')" data-ev-filter="all" class="ev-filter-btn px-5 py-2.5 rounded-full bg-charcoal text-cream font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
-          All Initiatives (08)
+          All Initiatives
         </button>
         <button type="button" onclick="filterEventsArchive('ai')" data-ev-filter="ai" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
           AI &amp; Data
@@ -1364,11 +967,103 @@
   </section>
 
   <!-- =====================================================================
-       DEDICATED PAGE VIEW 04: THE PEOPLE BEHIND THE IDEAS (ARTIFY-INSPIRED PORTFOLIO)
+       DEDICATED PAGE VIEW 04: INDIVIDUAL EVENT DETAIL & MULTI-PHOTO GALLERY
+  ====================================================================== -->
+  <section id="view-event-detail" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="section-header-bar border-b border-ink/15">
+        <button onclick="switchView('events')" class="font-mono text-xs uppercase tracking-widest text-burnt hover:underline font-bold">← Back to Events Archive</button>
+        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-stone hover:text-burnt">← Back to Story</button>
+      </div>
+
+      <!-- Event Detail Header & Authentic Metadata -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-16">
+        <div class="lg:col-span-8 space-y-6">
+          <span id="detail-event-meta" class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold block"></span>
+          <h1 id="detail-event-title" class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.5rem] leading-[1.03] text-ink"></h1>
+          <div id="detail-event-badges" class="flex flex-wrap gap-2.5"></div>
+          <p id="detail-event-desc" class="text-base sm:text-xl text-ink/85 leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6">
+          <div id="detail-event-speakers-wrap" class="hidden rounded-3xl bg-cardWarm border border-ink/10 p-6 sm:p-7 space-y-3 shadow-sm">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold block">SPEAKERS &amp; GUESTS</span>
+            <ul id="detail-event-speakers" class="space-y-2.5"></ul>
+          </div>
+
+          <div class="rounded-3xl bg-creamDark/80 border border-ink/10 p-6 sm:p-7 space-y-4">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-stone font-bold block">EVENT HIGHLIGHTS</span>
+            <div id="detail-event-highlights" class="flex flex-wrap gap-2"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Dedicated Multi-Photo Event Gallery -->
+      <div class="rounded-[2.25rem] bg-cardWarm border border-ink/10 p-6 sm:p-10 lg:p-12 shadow-lg mb-14">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-ink/10">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-burnt font-bold">DEDICATED EVENT GALLERY</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">Visual Archive</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="stepEventGallerySlide(-1)" aria-label="Previous photo" class="w-10 h-10 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors">←</button>
+            <span id="event-gallery-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 03</span>
+            <button type="button" onclick="stepEventGallerySlide(1)" aria-label="Next photo" class="w-10 h-10 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors">→</button>
+          </div>
+        </div>
+
+        <!-- Primary Interactive Slide Stage (Touch Swipe Enabled) -->
+        <div id="event-gallery-stage" class="gallery-stage-frame relative w-full aspect-[16/10] max-h-[560px] rounded-2xl bg-creamDark overflow-hidden mb-4"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <p id="event-gallery-caption" class="font-mono text-xs text-stone"></p>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">SWIPE ON MOBILE · CLICK PHOTO FOR LIGHTBOX</span>
+        </div>
+
+        <!-- Varied Proportions Editorial Thumbnail Strip -->
+        <div id="event-gallery-thumbs" class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-end mb-8"></div>
+
+        <!-- Honest Frontend-Only Local Photo Preview Tool -->
+        <div class="pt-6 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold block">ORGANIZER PHOTO PREVIEW (LOCAL BROWSER ONLY)</span>
+            <p id="event-local-upload-status" class="font-mono text-[11px] text-stone">
+              No backend upload API is connected yet; selected files preview in this browser session only.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal hover:bg-burnt text-cream font-mono text-[11px] uppercase tracking-wider font-bold transition-colors">
+              <span>+ Preview Event Photos</span>
+              <input id="event-local-upload-input" type="file" multiple accept="image/*" class="hidden" onchange="handleLocalEventPhotoUpload(event)" />
+            </label>
+            <button type="button" onclick="clearLocalEventPhotoPreviews()" class="px-4 py-2.5 rounded-full bg-creamDark hover:bg-ink hover:text-cream font-mono text-[11px] uppercase tracking-wider text-ink transition-colors">
+              Clear Preview
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Event Switcher -->
+      <div class="pt-6 border-t border-ink/15 flex items-center justify-between gap-3">
+        <button type="button" onclick="navigateEventDetail(-1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cardWarm hover:bg-charcoal hover:text-cream border border-ink/10 font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          ← Previous Event
+        </button>
+        <span id="detail-event-nav-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 08</span>
+        <button type="button" onclick="navigateEventDetail(1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cardWarm hover:bg-charcoal hover:text-cream border border-ink/10 font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          Next Event →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE VIEW 05: OUR TEAM (NO YEAR/SERIAL NUMBERS + COLLAPSIBLE ARCHIVES)
   ====================================================================== -->
   <section id="view-team" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-dark text-cream">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex flex-wrap items-center justify-end gap-4 border-b border-cream/15 pb-5 mb-12">
+      <div class="section-header-bar border-b border-cream/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR TEAM</span>
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-cream/75 hover:text-burnt">← Back to Full Story</button>
       </div>
 
@@ -1382,11 +1077,10 @@
             The minds turning <span class="italic text-burnt font-normal">vision</span> into velocity.
           </h1>
           <p class="text-cream/75 text-base sm:text-lg leading-relaxed max-w-xl">
-            Select or hover any member of the 2026 Core Team below to inspect their leadership role, direct telephone, and official email contact.
+            Select or hover any member of the Core Team below to inspect their leadership role, direct telephone, and official email contact.
           </p>
         </div>
 
-        <!-- Interactive Active Member Spotlight Card -->
         <div class="lg:col-span-6">
           <div id="team-spotlight-panel" class="rounded-[2rem] border border-cream/15 bg-charcoalSoft p-7 sm:p-10 relative overflow-hidden">
             <div class="flex flex-col sm:flex-row gap-7 items-center">
@@ -1398,11 +1092,9 @@
               <div class="space-y-3 text-center sm:text-left flex-1">
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <span id="spotlight-badge" class="px-3 py-1 rounded-full bg-burnt text-cream font-mono text-[11px] font-bold uppercase tracking-wider">President</span>
-                  <span class="font-mono text-xs text-stone">2026 CORE TEAM</span>
+                  <span class="font-mono text-xs text-stone">CORE TEAM</span>
                 </div>
-                <h2 id="spotlight-name" class="font-serif text-3xl sm:text-4xl font-semibold text-cream">
-                  Akshit Panwar
-                </h2>
+                <h2 id="spotlight-name" class="font-serif text-3xl sm:text-4xl font-semibold text-cream">Akshit Panwar</h2>
                 <div id="spotlight-contacts" class="pt-2 space-y-2 text-sm font-mono"></div>
               </div>
             </div>
@@ -1410,105 +1102,104 @@
         </div>
       </div>
 
-      <!-- 2026 CORE TEAM DIRECTORY -->
-      <div class="mb-24">
-        <div class="flex items-center justify-between border-b border-cream/15 pb-4 mb-10">
-          <h2 class="font-serif text-3xl sm:text-5xl font-semibold">2026 Core Team</h2>
-          <span class="font-mono text-xs text-burnt uppercase tracking-widest">20 OFFICIAL MEMBERS</span>
+      <!-- CURRENT CORE TEAM DIRECTORY -->
+      <div class="mb-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cream/15 pb-4 mb-10">
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold">Core Team</h2>
+          <span class="font-mono text-xs text-burnt uppercase tracking-widest">OFFICIAL MEMBERS</span>
         </div>
 
-        <div id="full-2026-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        <div id="full-current-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
 
-      <!-- 2025 CORE TEAM — 2025–2026 ARCHIVE (VISUALLY DISTINCT WARM CREAM EDITORIAL PANEL) -->
-      <div class="rounded-[2.25rem] bg-blueprint-cream text-ink p-8 sm:p-14 shadow-xl mb-12">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 mb-10">
+      <!-- COLLAPSIBLE 2025 CORE MEMBERS ACCORDION (COLLAPSED BY DEFAULT) -->
+      <div class="rounded-[2.25rem] bg-blueprint-cream text-ink p-7 sm:p-12 shadow-xl mb-8">
+        <button
+          id="accordion-2025-btn"
+          type="button"
+          onclick="toggleTeamAccordion('2025')"
+          aria-expanded="false"
+          aria-controls="accordion-2025-panel"
+          class="team-accordion-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none group"
+        >
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">FOUNDATIONAL LEGACY</span>
-            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mt-1">2025 Core Team — 2025–2026</h2>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold block">FOUNDATIONAL LEGACY · PREVIOUS TENURE</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink group-hover:text-burnt transition-colors mt-1">2025 Core Members</h2>
           </div>
-          <span class="font-mono text-xs uppercase tracking-widest text-stone">PREVIOUS TENURE</span>
-        </div>
+          <span class="w-11 h-11 rounded-full bg-cardWarm border border-ink/15 flex items-center justify-center shrink-0 text-ink group-hover:bg-burnt group-hover:text-cream group-hover:border-burnt transition-colors">
+            <svg class="team-accordion-chevron w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
 
-        <div id="full-2025-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="accordion-2025-panel" class="team-accordion-panel" aria-hidden="true" inert>
+          <div class="team-accordion-inner">
+            <div class="pt-8 mt-6 border-t border-ink/15">
+              <div id="full-2025-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- 2024 CORE TEAM — HISTORICAL ARCHIVE -->
-      <div class="rounded-[2.25rem] bg-creamDark text-ink p-8 sm:p-14 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 mb-10">
+      <!-- COLLAPSIBLE 2024 CORE MEMBERS ACCORDION (COLLAPSED BY DEFAULT) -->
+      <div class="rounded-[2.25rem] bg-creamDark text-ink p-7 sm:p-12 shadow-xl">
+        <button
+          id="accordion-2024-btn"
+          type="button"
+          onclick="toggleTeamAccordion('2024')"
+          aria-expanded="false"
+          aria-controls="accordion-2024-panel"
+          class="team-accordion-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none group"
+        >
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">INAUGURAL COHORT</span>
-            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mt-1">2024 Core Team</h2>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold block">INAUGURAL COHORT · FOUNDING TENURE</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink group-hover:text-burnt transition-colors mt-1">2024 Core Members</h2>
           </div>
-          <span class="font-mono text-xs uppercase tracking-widest text-stone">12 HISTORICAL MEMBERS</span>
-        </div>
+          <span class="w-11 h-11 rounded-full bg-cardWarm border border-ink/15 flex items-center justify-center shrink-0 text-ink group-hover:bg-burnt group-hover:text-cream group-hover:border-burnt transition-colors">
+            <svg class="team-accordion-chevron w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
 
-        <div id="full-2024-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="accordion-2024-panel" class="team-accordion-panel" aria-hidden="true" inert>
+          <div class="team-accordion-inner">
+            <div class="pt-8 mt-6 border-t border-ink/15">
+              <div id="full-2024-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       EVENT DETAIL POPUP CARD (ENLARGED RATIOS & DEDICATED EVENT PHOTO SPACE)
-  ====================================================================== -->
-  <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto" onclick="closeEventModal()">
-    <div id="event-modal-card" class="bg-cardWarm text-ink rounded-[2rem] max-w-3xl w-full max-h-[92vh] overflow-y-auto p-7 sm:p-11 relative shadow-2xl my-auto border border-ink/10" onclick="event.stopPropagation()">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-between gap-4 mb-6">
-        <span id="modal-event-meta" class="font-mono text-xs uppercase tracking-widest text-burnt font-bold"></span>
-        <button id="event-modal-close" type="button" onclick="closeEventModal()" aria-label="Close modal" class="shrink-0 w-11 h-11 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors focus:outline-none">
-          ✕
-        </button>
+  <!-- EVENT GALLERY FULL-SCREEN LIGHTBOX -->
+  <div id="event-lightbox" role="dialog" aria-modal="true" aria-label="Event Photo Lightbox" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/90 p-4 sm:p-8" onclick="closeEventLightbox()">
+    <div class="relative max-w-5xl w-full flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-cream">
+        <span id="event-lightbox-counter" class="font-mono text-xs uppercase tracking-widest text-burnt font-bold">01 / 01</span>
+        <button id="event-lightbox-close" type="button" onclick="closeEventLightbox()" aria-label="Close photo lightbox" class="w-10 h-10 rounded-full border border-cream/25 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center transition-colors">✕</button>
       </div>
 
-      <!-- Dedicated Event Photo Showcase Space Inside Popup (Enlarged 16:9 Stage) -->
-      <div id="modal-event-photo-stage" class="relative w-full aspect-[16/9] min-h-[220px] sm:min-h-[300px] rounded-2xl bg-creamDark/90 border border-ink/10 mb-7 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-14 h-14 rounded-2xl bg-cardWarm shadow-sm flex items-center justify-center text-ink/70 mb-3">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="3" />
-            <circle cx="8.5" cy="9.5" r="1.5" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5a1.5 1.5 0 00-2.12 0L6 19" />
-          </svg>
-        </div>
-        <span id="modal-event-photo-label" class="font-mono text-xs uppercase tracking-[0.2em] text-ink/80 font-bold">
-          [ EVENT PHOTO SPACE ]
-        </span>
-        <span class="text-xs sm:text-sm text-stone mt-1.5 max-w-md">
-          Reserved frame for verified I.N.D.U.S RISE event photography
-        </span>
+      <div class="relative w-full flex items-center justify-center">
+        <button type="button" onclick="stepEventLightbox(-1)" aria-label="Previous lightbox photo" class="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-charcoal/80 hover:bg-burnt text-cream flex items-center justify-center transition-colors">←</button>
+        <img id="event-lightbox-img" src="" alt="" class="max-h-[76vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl" />
+        <button type="button" onclick="stepEventLightbox(1)" aria-label="Next lightbox photo" class="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-charcoal/80 hover:bg-burnt text-cream flex items-center justify-center transition-colors">→</button>
       </div>
 
-      <h3 id="modal-event-title" class="font-serif text-3xl sm:text-5xl font-semibold text-ink leading-tight mb-4"></h3>
-
-      <div id="modal-event-details" class="flex flex-wrap gap-2.5 mb-6"></div>
-
-      <p id="modal-event-desc" class="text-base sm:text-xl text-ink/85 leading-relaxed"></p>
-
-      <!-- Interactive Prev / Next Event Switcher Inside Popup -->
-      <div class="mt-9 pt-6 border-t border-ink/10 flex items-center justify-between gap-3">
-        <button type="button" onclick="navigateEventModal(-1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream font-mono text-xs uppercase tracking-wider text-ink transition-colors">
-          ← Prev Event
-        </button>
-        <span id="modal-event-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 08</span>
-        <button type="button" onclick="navigateEventModal(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream font-mono text-xs uppercase tracking-wider text-ink transition-colors">
-          Next Event →
-        </button>
-      </div>
+      <p id="event-lightbox-caption" class="font-mono text-xs text-cream/80 text-center"></p>
     </div>
   </div>
 
-  <!-- =====================================================================
-       TEAM MEMBER POP-UP SHOWCASE CARD MODAL (INSTANT INTERACTIVE PROFILE)
-  ====================================================================== -->
+  <!-- TEAM MEMBER POP-UP SHOWCASE CARD MODAL -->
   <div id="team-member-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/80 backdrop-blur-md p-5" onclick="closeTeamModal()">
     <div id="team-modal-card" class="bg-charcoalSoft text-cream rounded-[2rem] max-w-xl w-full p-7 sm:p-10 relative border border-burnt/40 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-burnt/15 blur-2xl pointer-events-none"></div>
 
       <div class="flex items-center justify-between mb-6 relative z-10">
-        <span id="team-modal-index" class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">2026 CORE TEAM // 01</span>
-        <button onclick="closeTeamModal()" aria-label="Close member profile" class="w-10 h-10 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center transition-colors">
-          ✕
-        </button>
+        <span id="team-modal-index" class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">CORE TEAM PROFILE</span>
+        <button onclick="closeTeamModal()" aria-label="Close member profile" class="w-10 h-10 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center transition-colors">✕</button>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center gap-7 relative z-10">
@@ -1518,29 +1209,21 @@
           <span id="team-modal-role" class="inline-block px-3.5 py-1 rounded-full bg-burnt text-cream font-mono text-[11px] font-bold uppercase tracking-wider"></span>
           <h3 id="team-modal-name" class="font-serif text-3xl sm:text-4xl font-semibold text-cream leading-tight"></h3>
           <p class="font-mono text-[11px] uppercase tracking-widest text-stone">I.N.D.U.S RISE · DELHI TECHNICAL CAMPUS</p>
-
           <div id="team-modal-contacts" class="pt-3 space-y-2 text-sm font-mono"></div>
         </div>
       </div>
 
       <div class="mt-8 pt-5 border-t border-cream/10 flex items-center justify-between relative z-10">
-        <button onclick="navigateTeamModal(-1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">
-          ← Prev Member
-        </button>
-        <button onclick="navigateTeamModal(1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">
-          Next Member →
-        </button>
+        <button onclick="navigateTeamModal(-1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">← Prev Member</button>
+        <button onclick="navigateTeamModal(1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">Next Member →</button>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       SECTION 10 — FOOTER & ANIMATED BRAND SIGNATURE
-  ====================================================================== -->
+  <!-- SECTION 10 — FOOTER & ANIMATED BRAND SIGNATURE -->
   <footer class="bg-charcoal text-cream border-t border-cream/10 pt-20 pb-12 px-5 sm:px-10 overflow-hidden">
     <div class="max-w-[1440px] mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-cream/10">
-        <!-- Brand Identity -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
             <img src="images/indus-mark.png" alt="I.N.D.U.S RISE logo" class="w-10 h-10 object-contain" />
@@ -1557,7 +1240,6 @@
           </p>
         </div>
 
-        <!-- Navigation Links -->
         <div class="lg:col-span-3 space-y-3">
           <h4 class="font-mono text-xs uppercase tracking-widest text-stone mb-4">NAVIGATION</h4>
           <ul class="space-y-2.5 text-sm">
@@ -1565,14 +1247,13 @@
             <li><button onclick="switchView('about')" class="hover:text-burnt transition-colors">About I.N.D.U.S</button></li>
             <li><button onclick="scrollToSection('focus-section')" class="hover:text-burnt transition-colors">Six Focus Areas</button></li>
             <li><button onclick="switchView('events')" class="hover:text-burnt transition-colors">Events &amp; Experiences</button></li>
-            <li><button onclick="switchView('team')" class="hover:text-burnt transition-colors">Our Team (2025–2026)</button></li>
+            <li><button onclick="switchView('team')" class="hover:text-burnt transition-colors">Our Team</button></li>
             <li><button onclick="switchView('join')" class="hover:text-burnt transition-colors">Join Us</button></li>
           </ul>
         </div>
 
-        <!-- Official Contact & Social Placeholders -->
         <div class="lg:col-span-4 space-y-4">
-          <h4 class="font-mono text-xs uppercase tracking-widest text-stone mb-4">OFFICIAL CONTACT · 2026 LEADERSHIP</h4>
+          <h4 class="font-mono text-xs uppercase tracking-widest text-stone mb-4">OFFICIAL CONTACT · CLUB LEADERSHIP</h4>
           <div class="space-y-2 text-sm">
             <p class="text-cream/90 font-medium">Akshit Panwar — President</p>
             <p class="font-mono text-xs text-cream/75">
@@ -1596,7 +1277,6 @@
         </div>
       </div>
 
-      <!-- Oversized Animated & Glowing Brand Signature -->
       <div id="footer-signature-wrap" class="pt-12 pb-2 flex flex-col items-center text-center overflow-hidden">
         <div
           id="footer-glow-wordmark"
@@ -1612,2025 +1292,7 @@
     </div>
   </footer>
 
-  <!-- =====================================================================
-       APPLICATION DATA, 3D SCENES & GSAP SCROLL CHOREOGRAPHY
-  ====================================================================== -->
-  <script>
-    // ---------------------------------------------------------
-    // 1. OFFICIAL VERIFIED DATA (NO FABRICATED DETAILS)
-    // ---------------------------------------------------------
-    const focusAreasData = [
-      {
-        num: "01",
-        tag: "VENTURE DESIGN",
-        title: "Entrepreneurship & Business Development",
-        desc: "Encouraging students to develop entrepreneurial thinking, understand business opportunities, build business models and transform innovative ideas into practical ventures.",
-        keyPoints: ["Entrepreneurial Thinking", "Business Model Architecture", "Idea-to-Venture Execution"],
-        synergyNote: "Connects with Startups & Innovation and Leadership to turn validated campus concepts into sustainable enterprises.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="24" y="76" width="20" height="40" rx="4" />
-          <rect x="58" y="52" width="20" height="64" rx="4" />
-          <rect x="92" y="24" width="20" height="92" rx="4" fill="#D9541E" fill-opacity="0.22" />
-          <path d="M22 62 L66 36 L104 16" stroke="#F6F2EA" stroke-width="1.8" stroke-dasharray="3 3" />
-        </svg>`
-      },
-      {
-        num: "02",
-        tag: "INTELLIGENT SYSTEMS",
-        title: "Artificial Intelligence in Business & Management",
-        desc: "Exploring how AI is transforming modern businesses through smart decision-making, business analytics, marketing, automation and management strategies.",
-        keyPoints: ["Smart Decision-Making & Analytics", "Marketing & Workflow Automation", "AI-Driven Management Strategy"],
-        synergyNote: "Bridges Technology & Research with Entrepreneurship so ventures leverage modern AI tools responsibly.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="70" cy="70" r="44" stroke-opacity="0.35" />
-          <circle cx="70" cy="70" r="22" fill="#D9541E" fill-opacity="0.2" />
-          <circle cx="70" cy="26" r="5" fill="#F6F2EA" />
-          <circle cx="114" cy="70" r="5" fill="#D9541E" />
-          <circle cx="70" cy="114" r="5" fill="#F6F2EA" />
-          <circle cx="26" cy="70" r="5" fill="#D9541E" />
-          <line x1="70" y1="26" x2="70" y2="114" stroke-opacity="0.5" />
-          <line x1="26" y1="70" x2="114" y2="70" stroke-opacity="0.5" />
-        </svg>`
-      },
-      {
-        num: "03",
-        tag: "ECOSYSTEM BUILDING",
-        title: "Startups & Innovation",
-        desc: "Providing students with opportunities to explore startup ideas, identify real-world problems, develop innovative solutions and understand the startup ecosystem.",
-        keyPoints: ["Real-World Problem Discovery", "Innovative Solution Prototyping", "Startup Ecosystem Navigation"],
-        synergyNote: "Provides the launchpad where student founders test hypotheses and collaborate across disciplines.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <polygon points="70,18 118,98 22,98" fill="#D9541E" fill-opacity="0.18" />
-          <polygon points="70,42 100,98 40,98" stroke="#F6F2EA" stroke-width="1.4" />
-          <circle cx="70" cy="18" r="5" fill="#D9541E" />
-        </svg>`
-      },
-      {
-        num: "04",
-        tag: "APPLIED ENGINEERING",
-        title: "Technology & Research",
-        desc: "Exploring emerging technologies, AI applications, technical research and practical projects that connect technological knowledge with real-world needs.",
-        keyPoints: ["Emerging Tech Exploration", "Applied AI & Technical Research", "Hands-On Practical Projects"],
-        synergyNote: "Grounds every business idea in rigorous engineering, research depth, and real-world feasibility.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="30" y="30" width="80" height="80" rx="14" stroke-opacity="0.4" />
-          <rect x="48" y="48" width="44" height="44" rx="8" fill="#D9541E" fill-opacity="0.22" />
-          <path d="M70 14 V30 M70 110 V126 M14 70 H30 M110 70 H126" stroke="#F6F2EA" />
-        </svg>`
-      },
-      {
-        num: "05",
-        tag: "ATMANIRBHAR BHARAT",
-        title: "Indigenous Innovation & Self-Reliance",
-        desc: "Encouraging homegrown ideas and technologies that address India's challenges and contribute towards a self-reliant and innovation-driven nation.",
-        keyPoints: ["Homegrown Technologies", "Solving India-Centric Challenges", "Self-Reliant Nation Building"],
-        synergyNote: "Aligns student builders with I.N.D.U.S RISE's core mission of Innovative National Development & Unity for Self-Reliance.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="70" cy="70" r="46" />
-          <circle cx="70" cy="70" r="12" fill="#D9541E" />
-          <path d="M70 24 V116 M24 70 H116 M37 37 L103 103 M103 37 L37 103" stroke="#F6F2EA" stroke-opacity="0.55" />
-        </svg>`
-      },
-      {
-        num: "06",
-        tag: "EXECUTIVE PRESENCE",
-        title: "Leadership & Professional Development",
-        desc: "Building essential skills through teamwork, case studies, workshops, networking, communication and interactions with industry professionals.",
-        keyPoints: ["Case Studies & Workshops", "Communication & Teamwork", "Industry Networking & Exposure"],
-        synergyNote: "Equips student innovators to lead teams, pitch ventures clearly, and collaborate with industry mentors.",
-        svg: `<svg class="w-36 h-36 text-burnt" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="52" cy="64" r="28" fill="#D9541E" fill-opacity="0.2" />
-          <circle cx="88" cy="64" r="28" stroke="#F6F2EA" />
-          <circle cx="70" cy="92" r="24" stroke-dasharray="3 3" />
-        </svg>`
-      }
-    ];
-
-    const eventsData = [
-      {
-        num: "01",
-        filterKey: "ai",
-        date: "26 September 2026",
-        category: "AI & Entrepreneurship",
-        title: "PROMPT & PROFIT",
-        desc: "An interactive session focused on artificial intelligence, prompt engineering and emerging business opportunities. The event featured Mr. Gagandeep Tomar, an IIT Mandi alumnus and Co-Founder & CTO of HireSteve.ai. It also included an interactive AI quiz and student interactions."
-      },
-      {
-        num: "02",
-        filterKey: "ai",
-        date: "Official Event",
-        category: "Data Analytics & Technology",
-        title: "DATAVERSE – Where Data Decides",
-        desc: "A student-led event exploring data analytics and technology through expert discussions and industry insights. The event featured Parth Sikri, Founder of Apna Engineering Wallah, and Karishma Verma, Business Analyst at GTR Worldwide. It reportedly attracted over 300 students."
-      },
-      {
-        num: "03",
-        filterKey: "tech",
-        date: "2026 Edition",
-        category: "Technology & Innovation",
-        title: "VERTEX 2K26",
-        desc: "A club event centred around technology, learning, teamwork and student participation. It provided an opportunity for students to engage with new-age technology and gain practical exposure."
-      },
-      {
-        num: "04",
-        filterKey: "business",
-        date: "Official Bootcamp",
-        category: "Business, Finance & Entrepreneurship",
-        title: "ARTHASHASTRA BOOTCAMP",
-        desc: "A learning initiative covering GST and the Indian economy, startup financial management and the role of entrepreneurship in nation-building. It aimed to help students understand the financial and economic aspects of building ventures."
-      },
-      {
-        num: "05",
-        filterKey: "business",
-        date: "Workshop & Quiz",
-        category: "Entrepreneurship & Business Strategy",
-        title: "INDUS VISIONARY – Forge the Future",
-        desc: "An entrepreneurial workshop combined with a competitive quiz. Students explored business cases, tackled real-world scenarios and developed their critical thinking and problem-solving abilities."
-      },
-      {
-        num: "06",
-        filterKey: "tech",
-        date: "National Exposure",
-        category: "Defence Technology & Innovation",
-        title: "DEFCONNECT 4.0",
-        desc: "INDUS RISE members participated in this defence innovation event, gaining exposure to emerging defence technologies, innovation opportunities and indigenous development initiatives."
-      },
-      {
-        num: "07",
-        filterKey: "tech",
-        date: "Tech Exposure",
-        category: "Emerging Technology & Indigenous Manufacturing",
-        title: "DRONE EXPO",
-        desc: "A technology exposure initiative where club members explored drone technology, manufacturing challenges and opportunities for developing indigenous drone components."
-      },
-      {
-        num: "08",
-        filterKey: "tech",
-        date: "Applied Projects",
-        category: "Innovation & Engineering",
-        title: "HACKATHONS & COLLABORATIVE PROJECTS",
-        desc: "Club members have participated in collaborative innovation projects exploring satellite navigation, GNSS technology and app-based solutions, gaining practical exposure to technology and problem-solving."
-      }
-    ];
-
-    const team2026Data = [
-      { name: "Akshit Panwar", role: "President", phone: "9717874300", email: "akshitpanwar1304@gmail.com", linkedin: "https://www.linkedin.com/in/akshit-panwar-204128381?utm_source=share_via&utm_content=profile&utm_medium=member_android", image: "images/team/akshit-panwar.png" },
-      { name: "Divyansh Sharma", role: "Vice President", phone: "7906070919", email: "divyansh.sharma07112007@gmail.com", linkedin: "https://www.linkedin.com/in/divyansh-sharma-69717821a/", image: "images/team/divyansh-sharma.png" },
-      { name: "Dwij Jalali", role: "Operations Head", phone: "9599093677", email: "dwij_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/dwij-jalali-99a6a12a2?utm_source=share_via&utm_content=profile&utm_medium=member_ios", image: "images/team/dwij-jalali.png" },
-      { name: "Saina Das Adhikari", role: "Operations Head", phone: "9667789822", email: "saina.adhikari8@gmail.com", linkedin: null, image: "images/team/saina-das-adhikari.png" },
-      { name: "Manish Yadav", role: "Event Manager", phone: "7056251012", email: "manishbhatotiaa@gmail.com", linkedin: "https://www.linkedin.com/in/manish-yadav-704a72368?utm_source=share_via&utm_content=profile&utm_medium=member_android", image: "images/team/manish-yadav.png" },
-      { name: "Shrishti", role: "Event Manager", phone: "9643356050", email: "shrishti_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/shrishti-b74465380?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", image: "images/team/shrishti.png" },
-      { name: "Satyapriya Sinha", role: "Public Speaker", phone: "8929588619", email: "satyapriya_aiml25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/satyapriya-sinha-00686b386/", image: "images/team/satyapriya-sinha.png" },
-      { name: "Harshita", role: "Public Speaker", phone: "9654135478", email: "harshita.pari08@gmail.com", linkedin: "https://www.linkedin.com/in/harshita-b0258a381?utm_source=share_via&utm_content=profile&utm_medium=member_android", image: "images/team/harshita.png" },
-      { name: "Adhya Kulshreshtha", role: "PR & Outreach", phone: "76698 77705", email: "adhya_cse25@delhitechnicalcampus.ac.in", linkedin: null },
-      { name: "Vivan Mittal", role: "Treasurer", phone: "9725873534", email: "vivan_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/cyberfocus2410", image: "images/team/vivan-mittal.png" },
-      { name: "Saksham Beniwal", role: "GenAI Lead", phone: "8192920303", email: "imsakshambeniwal@gmail.com", linkedin: "https://www.linkedin.com/in/saksham-beniwal-65a057368", image: "images/team/saksham-beniwal.png" },
-      { name: "Manasvi Chugh", role: "AI Systems Lead", phone: "9711149903", email: "manasviii007@gmail.com", linkedin: "https://www.linkedin.com/in/manasvi-chugh-5b0729364/", image: "images/team/manasvi-chugh.png" },
-      { name: "Riya Arora", role: "Data Science Lead", phone: "8447995032", email: "arora11riya@gmail.com", linkedin: "https://www.linkedin.com/in/riya-arora-a84112381", image: "images/team/riya-arora.png" },
-      { name: "Akshay Kumar", role: "Social Media Lead", phone: "9310435114", email: "akshaykkumar2006@gmail.com", linkedin: "https://www.linkedin.com/in/akshay-kumar-2472b6381/", image: "images/team/akshay-kumar.png" },
-      { name: "Srishti Gupta", role: "Graphic Designer", phone: "9958902655", email: "guptasrishti325@gmail.com", linkedin: null },
-      { name: "Lakshay Rajoria", role: "Content Creation Lead", phone: "7303624797", email: "lakshyarajoria2006@gmail.com", linkedin: null },
-      { name: "Yashika Titoria", role: "Graphic Designer", phone: "99997 88115", email: "yashikat.230807@gmail.com", linkedin: null, image: "images/team/yashika-titoria.png" },
-      { name: "Priya Rani", role: "Photographer", phone: "70111 93821", email: "r.priyasways123@gmail.com", linkedin: null },
-      { name: "Prisha Dewan", role: "Video Editor", phone: "98689 90650", email: null, linkedin: null },
-      { name: "Aksh Rastogi", role: "Community Manager", phone: "9999783520", email: "akshrastogi.100@gmail.com", linkedin: null }
-    ];
-
-    const team2025Data = [
-      { name: "Udit Das", role: "President & Executive Head" },
-      { name: "Varun Kumar", role: "Vice President" },
-      { name: "Divya Vashishtha", role: "Business Analytics Head" },
-      { name: "Stuti Jha", role: "Research Head" },
-      { name: "Prabal Singh", role: "Technical Head" },
-      { name: "Aadisha Singhal", role: "Social Media Head" },
-      { name: "Ratish Raj", role: "Event Manager" },
-      { name: "Shubham Yadav", role: "Photographer / Videographer" }
-    ];
-
-    const team2024Data = [
-      { name: "Piyush Nayak", role: "President" },
-      { name: "Shital Kashyap", role: "Vice President" },
-      { name: "Gaurav Dubey", role: "Business Analytic" },
-      { name: "Ashutosh Chourasiya", role: "Marketing Team" },
-      { name: "Arjun Aggarwal", role: "Finance Team" },
-      { name: "Aditya Tomar", role: "Research Team" },
-      { name: "Vivek Thapa", role: "Technical Team" },
-      { name: "MD Ziya", role: "Social Media Team" },
-      { name: "Vanshika Singhwal", role: "Executive Team" },
-      { name: "Diksha", role: "Executive Team" },
-      { name: "Anchal Tiwari", role: "PR & Outreach" },
-      { name: "Alok", role: "PR & Outreach" }
-    ];
-
-    // ---------------------------------------------------------
-    // 2. RENDER FOCUS AREAS, EVENTS & TEAM
-    // ---------------------------------------------------------
-    const aboutLenses = [
-      {
-        badge: "ECOSYSTEM ARCHITECTURE · DTC",
-        caption: "Where creativity meets opportunity and ideas transform into meaningful action at Delhi Technical Campus.",
-        svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.22" />
-          <path d="M26 82 L62 56 L94 66 L146 28" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M134 28 H146 V40" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
-          <circle cx="62" cy="56" r="4" fill="#D9541E" />
-          <circle cx="94" cy="66" r="4" fill="#24211E" />
-          <circle cx="146" cy="28" r="4.5" fill="#D9541E" />
-        </svg>`
-      },
-      {
-        badge: "WORKSHOPS & VENTURES · DTC",
-        caption: "Interactive workshops, competitions, and industry interactions turning student aspirations into achievements.",
-        svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="56" cy="55" r="26" stroke="#24211E" stroke-opacity="0.45" />
-          <circle cx="90" cy="55" r="26" stroke="#D9541E" stroke-width="2" />
-          <circle cx="124" cy="55" r="26" stroke="#24211E" stroke-opacity="0.45" />
-          <circle cx="90" cy="55" r="6" fill="#D9541E" />
-        </svg>`
-      },
-      {
-        badge: "SELF-RELIANT INDIA · DTC",
-        caption: "Nurturing confident innovators and responsible leaders contributing to India's technological and economic growth.",
-        svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-          <polygon points="90,14 148,92 32,92" stroke="#D9541E" stroke-width="2" fill="#D9541E" fill-opacity="0.1" />
-          <line x1="90" y1="14" x2="90" y2="92" stroke="#24211E" stroke-opacity="0.5" stroke-dasharray="3 3" />
-          <circle cx="90" cy="58" r="8" fill="#D9541E" />
-        </svg>`
-      }
-    ];
-
-    function setAboutLens(index) {
-      const lens = aboutLenses[index];
-      const canvas = document.getElementById("about-lens-canvas");
-      if (!lens || !canvas) return;
-
-      document.querySelectorAll(".about-lens-tab").forEach((btn, i) => {
-        if (i === index) {
-          btn.classList.add("bg-charcoal", "text-cream");
-          btn.classList.remove("bg-cardWarm", "text-ink/75");
-        } else {
-          btn.classList.remove("bg-charcoal", "text-cream");
-          btn.classList.add("bg-cardWarm", "text-ink/75");
-        }
-      });
-
-      canvas.innerHTML = `
-        ${lens.svg}
-        <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">
-          ${lens.badge}
-        </span>
-        <span class="text-xs text-stone mt-1.5 max-w-xs leading-relaxed">
-          ${lens.caption}
-        </span>
-      `;
-    }
-
-    let activeFocusIndex = 0;
-    let activeFocusSubView = "blueprint";
-
-    function renderFocusAreas() {
-      const listEl = document.getElementById("focus-areas-list");
-      if (!listEl) return;
-
-      listEl.innerHTML = focusAreasData
-        .map(
-          (item, idx) => `
-          <div
-            onclick="activateFocusPillar(${idx})"
-            onmouseenter="activateFocusPillar(${idx})"
-            data-cursor="INSPECT"
-            class="focus-row group cursor-pointer rounded-3xl border ${
-              idx === 0 ? "border-burnt bg-charcoalSoft" : "border-cream/10 bg-charcoalSoft/40"
-            } p-6 sm:p-8 transition-all duration-300"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <div class="flex items-center gap-3">
-                <span class="font-mono text-sm font-bold text-burnt">${item.num}</span>
-                <span class="px-3 py-0.5 rounded-full bg-cream/5 border border-cream/10 font-mono text-[10px] uppercase tracking-widest text-cream/75">
-                  ${item.tag}
-                </span>
-              </div>
-              <span class="font-mono text-xs text-cream/50 group-hover:text-burnt transition-colors">EXPLORE ↗</span>
-            </div>
-
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream group-hover:text-burnt transition-colors mb-2">
-              ${item.title}
-            </h3>
-            <p class="text-sm sm:text-base text-cream/75 leading-relaxed">
-              ${item.desc}
-            </p>
-          </div>
-        `
-        )
-        .join("");
-
-      activateFocusPillar(0);
-    }
-
-    function renderFocusStageVisual() {
-      const item = focusAreasData[activeFocusIndex];
-      const graphicEl = document.getElementById("focus-stage-graphic");
-      if (!item || !graphicEl) return;
-
-      if (activeFocusSubView === "blueprint") {
-        graphicEl.innerHTML = `<div class="transform transition-transform duration-500 hover:scale-105">${item.svg}</div>`;
-      } else if (activeFocusSubView === "outcomes") {
-        graphicEl.innerHTML = `
-          <div class="w-full space-y-2.5 text-left">
-            ${item.keyPoints
-              .map(
-                (pt, i) => `
-              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-charcoal border border-cream/10">
-                <span class="font-mono text-[11px] font-bold text-burnt">0${i + 1}</span>
-                <span class="text-xs sm:text-sm text-cream/90 font-medium">${pt}</span>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        `;
-      } else {
-        graphicEl.innerHTML = `
-          <div class="w-full p-5 rounded-2xl bg-charcoal border border-cream/10 text-left space-y-2">
-            <span class="font-mono text-[10px] uppercase tracking-widest text-burnt font-bold">CROSS-PILLAR SYNERGY</span>
-            <p class="text-xs sm:text-sm text-cream/85 leading-relaxed">${item.synergyNote}</p>
-          </div>
-        `;
-      }
-    }
-
-    function setFocusSubView(mode) {
-      activeFocusSubView = mode;
-      document.querySelectorAll(".focus-sub-btn").forEach((btn) => {
-        if (btn.dataset.focusSub === mode) {
-          btn.classList.add("bg-burnt", "text-cream");
-          btn.classList.remove("text-cream/70");
-        } else {
-          btn.classList.remove("bg-burnt", "text-cream");
-          btn.classList.add("text-cream/70");
-        }
-      });
-      renderFocusStageVisual();
-    }
-
-    function stepFocusPillar(step) {
-      const nextIdx = (activeFocusIndex + step + focusAreasData.length) % focusAreasData.length;
-      activateFocusPillar(nextIdx);
-    }
-
-    function activateFocusPillar(idx) {
-      const item = focusAreasData[idx];
-      if (!item) return;
-      activeFocusIndex = idx;
-
-      document.querySelectorAll(".focus-row").forEach((row, i) => {
-        if (i === idx) {
-          row.classList.add("border-burnt", "bg-charcoalSoft");
-          row.classList.remove("border-cream/10", "bg-charcoalSoft/40");
-        } else {
-          row.classList.remove("border-burnt", "bg-charcoalSoft");
-          row.classList.add("border-cream/10", "bg-charcoalSoft/40");
-        }
-      });
-
-      document.querySelectorAll(".focus-dot").forEach((dot, i) => {
-        if (i === idx) {
-          dot.classList.add("bg-burnt", "w-5");
-          dot.classList.remove("bg-cream/25", "w-2");
-        } else {
-          dot.classList.remove("bg-burnt", "w-5");
-          dot.classList.add("bg-cream/25", "w-2");
-        }
-      });
-
-      const idxEl = document.getElementById("focus-stage-index");
-      const tagEl = document.getElementById("focus-stage-tag");
-      const titleEl = document.getElementById("focus-stage-title");
-      const descEl = document.getElementById("focus-stage-desc");
-
-      if (idxEl) idxEl.textContent = `PILLAR ${item.num} / 06`;
-      if (tagEl) tagEl.textContent = item.tag;
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      renderFocusStageVisual();
-    }
-
-    let activeEventFilter = "all";
-
-    function createEventCardHTML(ev, idx, isHorizontal) {
-      return `
-        <article
-          role="button"
-          tabindex="0"
-          onclick="openEventModal(${idx})"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventModal(${idx});}"
-          data-cursor="OPEN"
-          class="event-wave-card group cursor-pointer rounded-3xl bg-cardWarm p-5 sm:p-6 flex flex-col justify-between shadow-sm select-none focus:outline-none ${
-            isHorizontal ? "w-[310px] sm:w-[400px] shrink-0 snap-center" : "w-full"
-          }"
-        >
-          <div>
-            <!-- Dedicated Event Photo Space -->
-            <div class="relative w-full aspect-[16/10] rounded-2xl bg-creamDark/90 mb-5 overflow-hidden flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-10 h-10 rounded-xl bg-cardWarm/90 shadow-sm flex items-center justify-center text-ink/65 group-hover:scale-110 transition-transform duration-500 mb-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="3" />
-                  <circle cx="8.5" cy="9.5" r="1.5" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5a1.5 1.5 0 00-2.12 0L6 19" />
-                </svg>
-              </div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/75 font-bold">
-                [ EVENT PHOTO SPACE ]
-              </span>
-              <span class="font-mono text-[9px] text-stone mt-0.5">${ev.num} · ${ev.date}</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="font-mono text-xs font-bold text-burnt">${ev.num} // ${ev.date}</span>
-              <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[10px] uppercase tracking-wider text-ink/80">
-                ${ev.category}
-              </span>
-            </div>
-
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink group-hover:text-burnt transition-colors mb-2.5">
-              ${ev.title}
-            </h3>
-            <p class="text-sm text-ink/80 leading-relaxed line-clamp-3">
-              ${ev.desc}
-            </p>
-          </div>
-
-          <div class="pt-4 mt-5 border-t border-ink/10 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-ink">
-            <span>Open Event Card</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
-          </div>
-        </article>
-      `;
-    }
-
-    function filterEventsArchive(filterKey) {
-      activeEventFilter = filterKey;
-      document.querySelectorAll(".ev-filter-btn").forEach((btn) => {
-        if (btn.dataset.evFilter === filterKey) {
-          btn.classList.add("bg-charcoal", "text-cream");
-          btn.classList.remove("bg-cardWarm", "text-ink/80");
-        } else {
-          btn.classList.remove("bg-charcoal", "text-cream");
-          btn.classList.add("bg-cardWarm", "text-ink/80");
-        }
-      });
-
-      const fullGrid = document.getElementById("full-events-grid");
-      if (!fullGrid) return;
-
-      const filtered = eventsData
-        .map((ev, idx) => ({ ev, idx }))
-        .filter(({ ev }) => filterKey === "all" || ev.filterKey === filterKey);
-
-      fullGrid.innerHTML = filtered.map(({ ev, idx }) => createEventCardHTML(ev, idx, false)).join("");
-
-      if (typeof gsap !== "undefined") {
-        gsap.fromTo(
-          fullGrid.querySelectorAll(".event-wave-card"),
-          { y: 20, scale: 0.94, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.42, stagger: 0.05, ease: "back.out(1.35)" }
-        );
-      }
-    }
-
-    function renderEvents() {
-      const horizontalTrack = document.getElementById("events-horizontal-track");
-      const fullGrid = document.getElementById("full-events-grid");
-
-      if (horizontalTrack) {
-        horizontalTrack.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, true)).join("");
-      }
-      if (fullGrid) {
-        fullGrid.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, false)).join("");
-      }
-
-      const wrapper = document.getElementById("events-horizontal-wrapper");
-      const bar = document.getElementById("events-track-bar");
-      if (wrapper && bar) {
-        const updateGalleryPopFocus = () => {
-          const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
-          const pct = maxScroll > 0 ? Math.min(100, Math.max(12, (wrapper.scrollLeft / maxScroll) * 100)) : 12;
-          bar.style.width = `${pct}%`;
-
-          // Pop-out focus transition for cards near the horizontal viewport center
-          const wrapperRect = wrapper.getBoundingClientRect();
-          const centerX = wrapperRect.left + wrapperRect.width * 0.42;
-          const cards = wrapper.querySelectorAll(".event-wave-card");
-          cards.forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const cardCenter = rect.left + rect.width / 2;
-            const dist = Math.abs(centerX - cardCenter);
-            if (dist < rect.width * 0.62) {
-              card.classList.add("is-popped");
-            } else {
-              card.classList.remove("is-popped");
-            }
-          });
-        };
-
-        wrapper.addEventListener("scroll", updateGalleryPopFocus, { passive: true });
-        setTimeout(updateGalleryPopFocus, 120);
-      }
-    }
-
-    function scrollEventsTrack(direction) {
-      const wrapper = document.getElementById("events-horizontal-wrapper");
-      if (!wrapper) return;
-      wrapper.scrollBy({ left: direction * 410, behavior: "smooth" });
-    }
-
-    let lastFocusedBeforeModal = null;
-    let savedScrollPosition = 0;
-    let currentEventModalIndex = 0;
-
-    function openEventModal(index) {
-      const ev = eventsData[index];
-      if (!ev) return;
-      currentEventModalIndex = index;
-
-      const modal = document.getElementById("event-modal");
-      const wasAlreadyOpen = modal && !modal.classList.contains("hidden");
-      if (!wasAlreadyOpen) {
-        lastFocusedBeforeModal = document.activeElement;
-        savedScrollPosition = window.scrollY;
-      }
-
-      document.getElementById("modal-event-meta").textContent = `${ev.num} // ${ev.date}`;
-      document.getElementById("modal-event-photo-label").textContent = `[ EVENT PHOTO SPACE — ${ev.title} ]`;
-      document.getElementById("modal-event-title").textContent = ev.title;
-      document.getElementById("modal-event-details").innerHTML = `
-        <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-ink/85">${ev.category}</span>
-        <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-stone">I.N.D.U.S RISE · DTC</span>
-      `;
-      document.getElementById("modal-event-desc").textContent = ev.desc;
-      document.getElementById("modal-event-counter").textContent = `${ev.num} / 08`;
-
-      const card = document.getElementById("event-modal-card");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-
-      if (typeof gsap !== "undefined" && card) {
-        gsap.fromTo(
-          card,
-          { y: 30, scale: 0.9, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }
-        );
-      }
-      const closeBtn = document.getElementById("event-modal-close");
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function navigateEventModal(step) {
-      const nextIdx = (currentEventModalIndex + step + eventsData.length) % eventsData.length;
-      openEventModal(nextIdx);
-    }
-
-    function closeEventModal() {
-      const modal = document.getElementById("event-modal");
-      if (!modal || modal.classList.contains("hidden")) return;
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      window.scrollTo({ top: savedScrollPosition, behavior: "instant" });
-      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-        lastFocusedBeforeModal.focus();
-      }
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeEventModal();
-        closeTeamModal();
-      }
-    });
-
-    function getInitials(name) {
-      return name
-        .split(" ")
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase();
-    }
-
-    function getMemberPortraitArt(initials, idx) {
-      const patterns = [
-        `<svg class="w-full h-full opacity-35" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="76" stroke="#D9541E" stroke-width="1.2" stroke-dasharray="4 4"/>
-          <circle cx="100" cy="100" r="52" stroke="#F6F2EA" stroke-width="0.8" stroke-opacity="0.4"/>
-          <line x1="20" y1="100" x2="180" y2="100" stroke="#D9541E" stroke-width="0.8" stroke-opacity="0.5"/>
-          <line x1="100" y1="20" x2="100" y2="180" stroke="#F6F2EA" stroke-width="0.8" stroke-opacity="0.3"/>
-        </svg>`,
-        `<svg class="w-full h-full opacity-35" viewBox="0 0 200 200" fill="none">
-          <polygon points="100,22 172,64 172,136 100,178 28,136 28,64" stroke="#D9541E" stroke-width="1.2"/>
-          <polygon points="100,46 148,74 148,126 100,154 52,126 52,74" stroke="#F6F2EA" stroke-width="0.8" stroke-opacity="0.45"/>
-        </svg>`,
-        `<svg class="w-full h-full opacity-35" viewBox="0 0 200 200" fill="none">
-          <rect x="34" y="34" width="132" height="132" rx="66" stroke="#D9541E" stroke-width="1.2"/>
-          <rect x="54" y="54" width="92" height="92" rx="16" transform="rotate(15 100 100)" stroke="#F6F2EA" stroke-width="0.8" stroke-opacity="0.45"/>
-        </svg>`
-      ];
-      const member = team2026Data[idx];
-      if (member && member.image) {
-        return `
-          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            ${patterns[idx % patterns.length]}
-          </div>
-          <img
-            src="${member.image}"
-            alt="${member.name}"
-            loading="lazy"
-            class="absolute inset-0 z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        `;
-      }
-      return `
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          ${patterns[idx % patterns.length]}
-        </div>
-        <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-burnt/15 border border-burnt/60 flex items-center justify-center shadow-inner">
-          <span class="font-serif text-3xl sm:text-4xl text-cream font-semibold tracking-tight">${initials}</span>
-        </div>
-        <span class="relative z-10 font-mono text-[9px] uppercase tracking-[0.2em] text-cream/60 mt-3 px-2.5 py-0.5 rounded-full bg-black/40 border border-cream/10">
-          [ PORTRAIT PLACEHOLDER ]
-        </span>
-      `;
-    }
-
-    function renderTeam() {
-      const homeSpotEl = document.getElementById("home-team-spotlight");
-      const grid2026 = document.getElementById("full-2026-team-grid");
-      const grid2025 = document.getElementById("full-2025-team-grid");
-      const grid2024 = document.getElementById("full-2024-team-grid");
-      const masks = ["team-mask-arch", "team-mask-chamfer", "team-mask-pill"];
-
-      // Homepage Section 07 Executive Spotlight (Top 6 Leads)
-      if (homeSpotEl) {
-        homeSpotEl.innerHTML = team2026Data
-          .slice(0, 6)
-          .map((member, idx) => {
-            const maskClass = masks[idx % masks.length];
-            const cleanTel = member.phone.replace(/\s+/g, "");
-            const initials = getInitials(member.name);
-            return `
-              <div
-                onclick="openTeamModal(${idx})"
-                data-cursor="INSPECT"
-                class="tilt-card group rounded-3xl border border-cream/15 hover:border-cream/35 bg-[#1A1816] p-6 sm:p-7 cursor-pointer flex flex-col justify-between transition-all duration-300 shadow-lg ${idx % 2 === 1 ? "lg:translate-y-6" : ""}"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-5">
-                    <span class="font-mono text-[11px] tracking-widest text-burnt font-bold">2026 // 0${idx + 1}</span>
-                    <span class="px-3 py-1 rounded-full bg-cream/5 border border-cream/10 font-mono text-[10px] text-cream/80 uppercase tracking-wider">${member.role}</span>
-                  </div>
-
-                  <div class="${maskClass} relative aspect-[4/3] bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-cream/35 p-5 mb-6 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
-                    ${getMemberPortraitArt(initials, idx)}
-                  </div>
-
-                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream group-hover:text-burnt transition-colors">
-                    ${member.name}
-                  </h3>
-                  <p class="font-mono text-xs uppercase tracking-widest text-burnt mt-1.5">
-                    ${member.role}
-                  </p>
-                </div>
-
-                <div class="pt-4 mt-6 border-t border-cream/10 flex items-center justify-between text-xs font-mono text-cream/75" onclick="event.stopPropagation()">
-                  <a href="tel:${cleanTel}" class="hover:text-burnt transition-colors">📞 ${member.phone}</a>
-                  <button onclick="openTeamModal(${idx})" class="text-burnt hover:underline">Card ↗</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      if (grid2026) {
-        grid2026.innerHTML = team2026Data
-          .map((member, idx) => {
-            const maskClass = masks[idx % masks.length];
-            const cleanTel = member.phone.replace(/\s+/g, "");
-            const initials = getInitials(member.name);
-            return `
-              <div
-                onclick="openTeamModal(${idx})"
-                onmouseenter="selectTeamMember(${idx})"
-                data-cursor="OPEN"
-                class="tilt-card group rounded-3xl border border-cream/15 hover:border-cream/35 bg-[#1A1816] p-5 sm:p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between shadow-md"
-              >
-                <div>
-                  <div class="flex items-center justify-between mb-4">
-                    <span class="font-mono text-[10px] tracking-widest text-burnt font-bold">2026 // ${String(idx + 1).padStart(2, "0")}</span>
-                    <span class="font-mono text-[10px] text-cream/55">CARD ↗</span>
-                  </div>
-
-                  <!-- Creative Asymmetric Portrait Placeholder -->
-                  <div class="${maskClass} relative aspect-square bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-cream/35 p-4 mb-5 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
-                    ${getMemberPortraitArt(initials, idx)}
-                  </div>
-
-                  <h3 class="font-serif text-2xl font-semibold text-cream group-hover:text-burnt transition-colors">
-                    ${member.name}
-                  </h3>
-                  <p class="font-mono text-xs uppercase tracking-wider text-burnt mt-1">
-                    ${member.role}
-                  </p>
-                </div>
-
-                <div class="pt-4 mt-4 border-t border-cream/10 space-y-1.5 text-xs">
-                  <a href="tel:${cleanTel}" onclick="event.stopPropagation()" class="block font-mono text-cream/85 hover:text-burnt transition-colors">
-                    📞 ${member.phone}
-                  </a>
-                  ${
-                    member.email
-                      ? `<a href="mailto:${member.email}" onclick="event.stopPropagation()" class="block font-sans text-cream/70 hover:text-burnt truncate transition-colors">✉ ${member.email}</a>`
-                      : `<span class="block font-mono text-[11px] text-cream/45">✉ Email: Not provided</span>`
-                  }
-                  ${
-                    member.linkedin
-                      ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-cream/75 hover:text-burnt transition-colors pt-0.5">in LinkedIn ↗</a>`
-                      : `<span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-cream/40 pt-0.5">in LinkedIn: Not provided</span>`
-                  }
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      if (grid2025) {
-        grid2025.innerHTML = team2025Data
-          .map(
-            (member, idx) => `
-            <div class="p-6 rounded-2xl bg-cardWarm shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-stone">2025–2026 // 0${idx + 1}</span>
-                  <span class="w-2 h-2 rounded-full bg-burnt"></span>
-                </div>
-                <div class="w-14 h-14 rounded-full bg-ink text-cream font-serif text-xl flex items-center justify-center mb-4">
-                  ${getInitials(member.name)}
-                </div>
-                <h3 class="font-serif text-2xl font-semibold text-ink">${member.name}</h3>
-                <p class="font-mono text-xs uppercase tracking-wider text-burnt mt-1">${member.role}</p>
-              </div>
-              <p class="font-mono text-[10px] uppercase tracking-widest text-stone mt-5 pt-3 border-t border-ink/10">
-                2025–2026 TENURE
-              </p>
-            </div>
-          `
-          )
-          .join("");
-      }
-
-      if (grid2024) {
-        grid2024.innerHTML = team2024Data
-          .map(
-            (member, idx) => `
-            <div class="p-6 rounded-2xl bg-cardWarm/90 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-stone">2024 // ${String(idx + 1).padStart(2, "0")}</span>
-                  <span class="w-2 h-2 rounded-full bg-ink/40"></span>
-                </div>
-                <div class="w-14 h-14 rounded-full bg-creamDark text-ink border border-ink/15 font-serif text-xl font-semibold flex items-center justify-center mb-4">
-                  ${getInitials(member.name)}
-                </div>
-                <h3 class="font-serif text-2xl font-semibold text-ink">${member.name}</h3>
-                <p class="font-mono text-xs uppercase tracking-wider text-burnt mt-1">${member.role}</p>
-              </div>
-              <p class="font-mono text-[10px] uppercase tracking-widest text-stone mt-5 pt-3 border-t border-ink/10">
-                2024 CORE TEAM
-              </p>
-            </div>
-          `
-          )
-          .join("");
-      }
-
-      selectTeamMember(0);
-    }
-
-    let currentTeamModalIndex = 0;
-
-    function getLinkedInBadgeHTML(linkedinUrl, isModal) {
-      const iconSVG = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>`;
-      if (linkedinUrl) {
-        return `<a href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 ${isModal ? "px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40" : ""} text-cream/90 hover:text-burnt transition-colors">${iconSVG} <span>LinkedIn Profile ↗</span></a>`;
-      }
-      return `<span class="inline-flex items-center gap-2 ${isModal ? "px-4 py-2 rounded-xl bg-charcoal border border-cream/10" : ""} text-stone">${iconSVG} <span>LinkedIn: Not provided</span></span>`;
-    }
-
-    function selectTeamMember(idx) {
-      const m = team2026Data[idx];
-      if (!m) return;
-      currentTeamModalIndex = idx;
-      const cleanTel = m.phone.replace(/\s+/g, "");
-      const spotAvatar = document.getElementById("spotlight-avatar");
-      const spotBadge = document.getElementById("spotlight-badge");
-      const spotName = document.getElementById("spotlight-name");
-      const spotContacts = document.getElementById("spotlight-contacts");
-
-      const emailHTML = m.email
-        ? `<a href="mailto:${m.email}" class="block text-cream/85 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
-        : `<span class="block text-stone">✉ Email: Not provided</span>`;
-
-      if (spotAvatar) {
-        if (m.image) {
-          spotAvatar.innerHTML = `<img src="${m.image}" alt="${m.name}" class="absolute inset-0 z-10 w-full h-full object-cover object-top" />`;
-        } else {
-          spotAvatar.innerHTML = `
-            <span id="spotlight-initials" class="font-serif text-4xl text-burnt font-semibold">${getInitials(m.name)}</span>
-            <span class="font-mono text-[9px] uppercase tracking-widest text-stone mt-2">[ PHOTO PLACEHOLDER ]</span>
-          `;
-        }
-      }
-      if (spotBadge) spotBadge.textContent = m.role;
-      if (spotName) spotName.textContent = m.name;
-      if (spotContacts) {
-        spotContacts.innerHTML = `
-          <a href="tel:${cleanTel}" class="block text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
-          ${emailHTML}
-          <div class="pt-0.5">${getLinkedInBadgeHTML(m.linkedin, false)}</div>
-        `;
-      }
-    }
-
-    function openTeamModal(idx) {
-      const m = team2026Data[idx];
-      if (!m) return;
-      selectTeamMember(idx);
-
-      const cleanTel = m.phone.replace(/\s+/g, "");
-      const initials = getInitials(m.name);
-
-      document.getElementById("team-modal-index").textContent = `2026 CORE TEAM // ${String(idx + 1).padStart(2, "0")} OF ${team2026Data.length}`;
-      document.getElementById("team-modal-role").textContent = m.role;
-      document.getElementById("team-modal-name").textContent = m.name;
-      document.getElementById("team-modal-avatar").innerHTML = getMemberPortraitArt(initials, idx);
-
-      const emailHTML = m.email
-        ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream/90 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
-        : `<span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/10 text-stone">✉ Email: Not provided</span>`;
-
-      document.getElementById("team-modal-contacts").innerHTML = `
-        <div>
-          <a href="tel:${cleanTel}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
-        </div>
-        <div>${emailHTML}</div>
-        <div>${getLinkedInBadgeHTML(m.linkedin, true)}</div>
-      `;
-
-      const modal = document.getElementById("team-member-modal");
-      const card = document.getElementById("team-modal-card");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-
-      if (typeof gsap !== "undefined" && card) {
-        gsap.fromTo(card, { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: "power3.out" });
-      }
-    }
-
-    function closeTeamModal() {
-      const modal = document.getElementById("team-member-modal");
-      if (!modal) return;
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function navigateTeamModal(step) {
-      const nextIdx = (currentTeamModalIndex + step + team2026Data.length) % team2026Data.length;
-      openTeamModal(nextIdx);
-    }
-
-    // ---------------------------------------------------------
-    // 3. SMOOTH PAGE TRANSITIONS & ANCHOR SCROLLING
-    // ---------------------------------------------------------
-    const viewLabels = {
-      home: "I.N.D.U.S RISE Story",
-      about: "About Delhi Technical Campus",
-      events: "Events & Experiences",
-      team: "The People Behind The Ideas",
-      join: "Join The Community"
-    };
-
-    function performViewSwap(viewName) {
-      // Ensure mobile menu drawer & transition curtain never remain stuck open
-      const drawer = document.getElementById("mobile-menu-drawer");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-      if (drawer && !drawer.classList.contains("hidden")) {
-        drawer.classList.add("hidden");
-        if (openIcon) openIcon.classList.remove("hidden");
-        if (closeIcon) closeIcon.classList.add("hidden");
-      }
-
-      document.querySelectorAll(".page-view").forEach((el) => {
-        el.classList.add("hidden");
-        el.style.opacity = "1";
-        el.style.visibility = "visible";
-      });
-
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) {
-        target.classList.remove("hidden");
-        target.style.opacity = "1";
-        target.style.visibility = "visible";
-        target.style.transform = "none";
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-
-      document.querySelectorAll(".nav-link").forEach((btn) => {
-        const indicator = btn.querySelector(".nav-indicator");
-        if (btn.dataset.nav === viewName) {
-          btn.classList.add("text-burnt");
-          if (indicator) indicator.classList.remove("scale-x-0");
-        } else {
-          btn.classList.remove("text-burnt");
-          if (indicator) indicator.classList.add("scale-x-0");
-        }
-      });
-
-      const navbar = document.getElementById("main-navbar");
-      if (viewName === "about" || viewName === "events") {
-        navbar.classList.remove("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.add("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
-      } else {
-        navbar.classList.add("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.remove("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
-      }
-
-      if (window.ScrollTrigger) {
-        setTimeout(() => ScrollTrigger.refresh(), 100);
-      }
-
-      if (viewName === "events") {
-        const archiveCards = document.querySelectorAll("#full-events-grid .event-wave-card");
-        if (archiveCards.length && typeof gsap !== "undefined") {
-          gsap.fromTo(
-            archiveCards,
-            { y: 26, scale: 0.93, opacity: 0 },
-            { y: 0, scale: 1, opacity: 1, duration: 0.52, stagger: 0.06, ease: "back.out(1.4)", clearProps: "transform" }
-          );
-        }
-      }
-    }
-
-    function switchView(viewName) {
-      if (viewName === "join") {
-        const homeView = document.getElementById("view-home");
-        if (homeView && homeView.classList.contains("hidden")) {
-          performViewSwap("home");
-          setTimeout(() => scrollToSection("join-section"), 120);
-        } else {
-          scrollToSection("join-section");
-        }
-        return;
-      }
-
-      const curtain = document.getElementById("page-transition-curtain");
-      const label = document.getElementById("page-transition-label");
-      if (label) label.textContent = viewLabels[viewName] || "I.N.D.U.S RISE";
-
-      if (curtain && typeof gsap !== "undefined") {
-        gsap.killTweensOf(curtain);
-        gsap.to(curtain, {
-          opacity: 1,
-          duration: 0.22,
-          ease: "power2.out",
-          onComplete: () => {
-            performViewSwap(viewName);
-            gsap.to(curtain, {
-              opacity: 0,
-              duration: 0.32,
-              delay: 0.06,
-              ease: "power2.inOut"
-            });
-          }
-        });
-      } else {
-        performViewSwap(viewName);
-      }
-    }
-
-    function scrollToSection(sectionId) {
-      const homeView = document.getElementById("view-home");
-      if (homeView && homeView.classList.contains("hidden")) {
-        performViewSwap("home");
-        setTimeout(() => {
-          const el = document.getElementById(sectionId);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 120);
-        return;
-      }
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    function toggleMobileMenu() {
-      const drawer = document.getElementById("mobile-menu-drawer");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-      if (!drawer) return;
-      const isHidden = drawer.classList.contains("hidden");
-      if (isHidden) {
-        drawer.classList.remove("hidden");
-        if (openIcon) openIcon.classList.add("hidden");
-        if (closeIcon) closeIcon.classList.remove("hidden");
-      } else {
-        drawer.classList.add("hidden");
-        if (openIcon) openIcon.classList.remove("hidden");
-        if (closeIcon) closeIcon.classList.add("hidden");
-      }
-    }
-
-    function handleInterestSubmit(event) {
-      event.preventDefault();
-      const feedback = document.getElementById("home-join-feedback");
-      if (feedback) {
-        feedback.textContent = "✓ Interest recorded for Delhi Technical Campus cohort intake.";
-        feedback.classList.remove("hidden");
-      }
-      event.target.reset();
-    }
-
-    // ---------------------------------------------------------
-    // 4. THREE.JS 3D SCENES (HERO 4-MEDALLION CONSTELLATION & VISION TOPOLOGY)
-    // ---------------------------------------------------------
-    let heroScrollBeatProgress = 0;
-
-    function updateHeroBeatUI(progress) {
-      const captions = [
-        document.getElementById("hero-caption-0"),
-        document.getElementById("hero-caption-1"),
-        document.getElementById("hero-caption-2")
-      ];
-      if (!captions[0]) return;
-
-      if (window.innerWidth < 1024) {
-        captions[0].style.opacity = "1";
-        return;
-      }
-
-      let activeIdx = 0;
-      if (progress >= 0.66) activeIdx = 2;
-      else if (progress >= 0.33) activeIdx = 1;
-
-      captions.forEach((cap, idx) => {
-        if (!cap) return;
-        if (idx === activeIdx) {
-          cap.style.opacity = "1";
-          cap.style.pointerEvents = "auto";
-          cap.style.transform = "translateY(0px)";
-        } else {
-          cap.style.opacity = "0";
-          cap.style.pointerEvents = "none";
-          cap.style.transform = "translateY(14px)";
-        }
-      });
-    }
-
-    function createMedallionTexture(symbolType) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext("2d");
-
-      // Dark translucent medallion fill + warm burnt-orange rim
-      const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 122);
-      grad.addColorStop(0, "rgba(42, 31, 24, 0.92)");
-      grad.addColorStop(0.75, "rgba(22, 17, 14, 0.95)");
-      grad.addColorStop(1, "rgba(217, 84, 30, 0.45)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(128, 128, 120, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#E88B5A";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(128, 128, 116, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = "#F4E4D4";
-      ctx.fillStyle = "#F4E4D4";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      if (symbolType === "community") {
-        // Three silhouettes representing Community & Leadership
-        ctx.beginPath();
-        ctx.arc(128, 102, 18, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(128, 162, 34, Math.PI, 0);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(84, 114, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(84, 160, 23, Math.PI, 0);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(172, 114, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(172, 160, 23, Math.PI, 0);
-        ctx.fill();
-      } else if (symbolType === "growth") {
-        // Ascending bars + growth arrow
-        ctx.fillRect(76, 144, 18, 32);
-        ctx.fillRect(106, 128, 18, 48);
-        ctx.fillRect(136, 112, 18, 64);
-        ctx.fillRect(166, 94, 18, 82);
-        ctx.beginPath();
-        ctx.moveTo(74, 126);
-        ctx.lineTo(122, 96);
-        ctx.lineTo(146, 104);
-        ctx.lineTo(182, 72);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(164, 72);
-        ctx.lineTo(182, 72);
-        ctx.lineTo(182, 90);
-        ctx.stroke();
-      } else if (symbolType === "idea") {
-        // Radiant lightbulb
-        ctx.beginPath();
-        ctx.arc(128, 116, 30, Math.PI * 0.78, Math.PI * 2.22);
-        ctx.lineTo(142, 156);
-        ctx.lineTo(114, 156);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(116, 170);
-        ctx.lineTo(140, 170);
-        ctx.moveTo(120, 182);
-        ctx.lineTo(136, 182);
-        ctx.stroke();
-        for (let a = 0; a < 8; a++) {
-          const ang = (a * Math.PI) / 4;
-          ctx.beginPath();
-          ctx.moveTo(128 + Math.cos(ang) * 44, 116 + Math.sin(ang) * 44);
-          ctx.lineTo(128 + Math.cos(ang) * 56, 116 + Math.sin(ang) * 56);
-          ctx.stroke();
-        }
-      } else {
-        // Handshake collaboration emblem
-        ctx.beginPath();
-        ctx.roundRect(84, 108, 54, 34, 12);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.roundRect(118, 116, 54, 34, 12);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(96, 148);
-        ctx.lineTo(128, 166);
-        ctx.lineTo(160, 148);
-        ctx.stroke();
-      }
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    function initHeroConstellation3D() {
-      const container = document.getElementById("hero-3d-container");
-      if (!container || typeof THREE === "undefined") return;
-
-      const scene = new THREE.Scene();
-      const width = container.clientWidth || window.innerWidth;
-      const height = container.clientHeight || window.innerHeight;
-      const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
-      camera.position.set(0, 0, 8.2);
-
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch (e) {
-        return;
-      }
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = "";
-      container.appendChild(renderer.domElement);
-
-      const group = new THREE.Group();
-      group.position.set(window.innerWidth >= 1024 ? 1.85 : 0, -0.1, 0);
-      scene.add(group);
-
-      const ambient = new THREE.AmbientLight(0xfff2e6, 0.9);
-      scene.add(ambient);
-      const warmKey = new THREE.PointLight(0xd9541e, 3.8, 22);
-      warmKey.position.set(3, 2.5, 5);
-      scene.add(warmKey);
-
-      // Constellation internal glowing nodes
-      const nodeCoords = [
-        [-1.1, 1.0, 0.3], [1.0, 1.1, -0.2], [-0.4, 0.3, 0.7], [0.6, 0.2, 0.6],
-        [-1.3, -0.4, -0.3], [1.2, -0.5, 0.2], [-0.3, -0.9, 0.5], [0.5, -1.1, -0.4],
-        [0.0, 1.6, 0.1], [-1.7, 0.2, 0.1], [1.7, 0.1, -0.1], [0.0, -1.6, 0.2]
-      ];
-
-      const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
-      const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf48c42 });
-      const nodeMeshes = nodeCoords.map((pos) => {
-        const m = new THREE.Mesh(nodeGeo, nodeMat);
-        m.position.set(pos[0], pos[1], pos[2]);
-        group.add(m);
-        return m;
-      });
-
-      // Connecting network lattice lines
-      const linePoints = [];
-      for (let i = 0; i < nodeCoords.length; i++) {
-        for (let j = i + 1; j < nodeCoords.length; j++) {
-          const dx = nodeCoords[i][0] - nodeCoords[j][0];
-          const dy = nodeCoords[i][1] - nodeCoords[j][1];
-          const dz = nodeCoords[i][2] - nodeCoords[j][2];
-          if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 1.95) {
-            linePoints.push(new THREE.Vector3(...nodeCoords[i]), new THREE.Vector3(...nodeCoords[j]));
-          }
-        }
-      }
-      const latticeGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
-      const latticeMat = new THREE.LineBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.42 });
-      group.add(new THREE.LineSegments(latticeGeo, latticeMat));
-
-      // Four Signature Circular Medallions (Top: Community, Left: Growth, Right: Idea, Bottom: Collaboration)
-      const medallionSpecs = [
-        { type: "community", pos: [0, 1.85, 0.45] },
-        { type: "growth", pos: [-2.05, 0.05, 0.35] },
-        { type: "idea", pos: [2.05, 0.05, 0.35] },
-        { type: "handshake", pos: [0, -1.85, 0.45] }
-      ];
-
-      const medallions = medallionSpecs.map((spec) => {
-        const tex = createMedallionTexture(spec.type);
-        const geo = new THREE.CircleGeometry(0.66, 48);
-        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-        mesh.userData.basePos = new THREE.Vector3(...spec.pos);
-        group.add(mesh);
-        return mesh;
-      });
-
-      let targetRotX = 0;
-      let targetRotY = 0;
-      window.addEventListener(
-        "mousemove",
-        (e) => {
-          const nx = (e.clientX / window.innerWidth) * 2 - 1;
-          const ny = (e.clientY / window.innerHeight) * 2 - 1;
-          targetRotY = nx * 0.28;
-          targetRotX = -ny * 0.2;
-        },
-        { passive: true }
-      );
-
-      window.addEventListener("resize", () => {
-        if (!container) return;
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-        group.position.x = window.innerWidth >= 1024 ? 1.85 : 0;
-      });
-
-      const clock = new THREE.Clock();
-      function animateHero() {
-        requestAnimationFrame(animateHero);
-        const t = clock.getElapsedTime();
-
-        // Respond smoothly to 3-Beat Scroll Progress & Pointer
-        const zoomTarget = 8.2 - heroScrollBeatProgress * 1.65;
-        camera.position.z += (zoomTarget - camera.position.z) * 0.08;
-        warmKey.intensity = 3.6 + heroScrollBeatProgress * 2.0;
-
-        group.rotation.y += (targetRotY + heroScrollBeatProgress * 0.45 - group.rotation.y) * 0.05;
-        group.rotation.x += (targetRotX - group.rotation.x) * 0.05;
-
-        const expand = 1 + heroScrollBeatProgress * 0.14;
-        medallions.forEach((m, idx) => {
-          const bp = m.userData.basePos;
-          m.position.x = bp.x * expand;
-          m.position.y = bp.y * expand + Math.sin(t * 1.5 + idx) * 0.06;
-          m.lookAt(camera.position);
-        });
-
-        nodeMeshes.forEach((n, idx) => {
-          const s = 0.88 + Math.sin(t * 2.4 + idx) * 0.22;
-          n.scale.set(s, s, s);
-        });
-
-        renderer.render(scene, camera);
-      }
-      animateHero();
-    }
-
-    function initVisionTopology3D() {
-      const container = document.getElementById("vision-3d-container");
-      if (!container || typeof THREE === "undefined") return;
-
-      const scene = new THREE.Scene();
-      const w = container.clientWidth || 380;
-      const h = container.clientHeight || 380;
-      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-      camera.position.set(0, 0, 5.2);
-
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch (e) {
-        return;
-      }
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = "";
-      container.appendChild(renderer.domElement);
-
-      const coreGeo = new THREE.IcosahedronGeometry(1.45, 1);
-      const wireGeo = new THREE.WireframeGeometry(coreGeo);
-      const wireMat = new THREE.LineBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.65 });
-      const wireMesh = new THREE.LineSegments(wireGeo, wireMat);
-      scene.add(wireMesh);
-
-      const innerGeo = new THREE.OctahedronGeometry(0.75, 0);
-      const innerMat = new THREE.MeshBasicMaterial({ color: 0xf4f0e8, wireframe: true, transparent: true, opacity: 0.45 });
-      const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-      scene.add(innerMesh);
-
-      // Orbiting innovation pulse
-      const pulseGeo = new THREE.SphereGeometry(0.09, 16, 16);
-      const pulseMat = new THREE.MeshBasicMaterial({ color: 0xff9e66 });
-      const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
-      scene.add(pulseMesh);
-
-      window.addEventListener("resize", () => {
-        if (!container) return;
-        const nw = container.clientWidth || 380;
-        const nh = container.clientHeight || 380;
-        camera.aspect = nw / nh;
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      });
-
-      const clock = new THREE.Clock();
-      function animateVision() {
-        requestAnimationFrame(animateVision);
-        const t = clock.getElapsedTime();
-        wireMesh.rotation.y = t * 0.28;
-        wireMesh.rotation.x = Math.sin(t * 0.2) * 0.25;
-        innerMesh.rotation.y = -t * 0.45;
-        innerMesh.rotation.z = t * 0.3;
-
-        pulseMesh.position.set(Math.cos(t * 1.4) * 1.85, Math.sin(t * 1.4) * 0.95, Math.sin(t * 1.4) * 1.4);
-        renderer.render(scene, camera);
-      }
-      animateVision();
-    }
-
-    function initThreeScenes() {
-      initHeroConstellation3D();
-      initVisionTopology3D();
-    }
-
-    // ---------------------------------------------------------
-    // 5. GSAP SCROLLTRIGGER CHOREOGRAPHY (ALL 50 EFFECTS INTEGRATED)
-    // ---------------------------------------------------------
-    function splitHeadlinesIntoWords() {
-      document.querySelectorAll(".reveal-headline").forEach((heading) => {
-        if (heading.dataset.wordsSplit) return;
-        heading.dataset.wordsSplit = "true";
-
-        const wrapNode = (node) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const parts = node.textContent.split(/(\s+)/);
-            const frag = document.createDocumentFragment();
-            parts.forEach((part) => {
-              if (!part) return;
-              if (/^\s+$/.test(part)) {
-                frag.appendChild(document.createTextNode(part));
-              } else {
-                const mask = document.createElement("span");
-                mask.className = "word-mask";
-                const inner = document.createElement("span");
-                inner.className = "word-inner";
-                inner.textContent = part;
-                mask.appendChild(inner);
-                frag.appendChild(mask);
-              }
-            });
-            node.parentNode.replaceChild(frag, node);
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.classList.contains("split-echo-ghost")) return;
-            Array.from(node.childNodes).forEach(wrapNode);
-          }
-        };
-
-        Array.from(heading.childNodes).forEach(wrapNode);
-      });
-    }
-
-    function prepareMissionHighlightQuote() {
-      const quoteEl = document.getElementById("mission-highlight-quote");
-      if (!quoteEl || quoteEl.dataset.prepared) return;
-      quoteEl.dataset.prepared = "true";
-      const accentKeys = ["curiosity", "creativity", "innovation", "impact"];
-      const words = quoteEl.textContent.trim().split(/\s+/);
-      quoteEl.innerHTML = words
-        .map((w) => {
-          const clean = w.toLowerCase().replace(/[^a-z]/g, "");
-          const accentIdx = accentKeys.indexOf(clean);
-          const isAccent = accentIdx !== -1;
-          return `<span ${isAccent ? `onclick="selectMissionStageWord(${accentIdx})"` : ""} class="mission-highlight-word opacity-30 ${isAccent ? "italic font-semibold cursor-pointer underline decoration-burnt/40 underline-offset-4" : ""}" data-accent="${isAccent ? "true" : "false"}" data-accent-key="${clean}">${w}</span>`;
-        })
-        .join(" ");
-    }
-
-    const missionPillarsData = [
-      {
-        num: "01",
-        title: "Promote Innovation",
-        detail: "Encourage creative thinking, experimentation and the development of indigenous solutions."
-      },
-      {
-        num: "02",
-        title: "Foster Entrepreneurship",
-        detail: "Inspire students to identify opportunities, develop business ideas and transform them into sustainable ventures."
-      },
-      {
-        num: "03",
-        title: "Develop Leadership",
-        detail: "Build confidence, communication, teamwork and decision-making capabilities."
-      },
-      {
-        num: "04",
-        title: "Encourage Collaboration",
-        detail: "Create a supportive environment where diverse perspectives come together to generate impactful ideas."
-      },
-      {
-        num: "05",
-        title: "Strengthen Self-Reliance",
-        detail: "Motivate young innovators to contribute to India's technological, industrial and economic growth."
-      }
-    ];
-
-    let activeMissionPillar = 0;
-
-    function selectMissionPillar(idx) {
-      const item = missionPillarsData[idx];
-      if (!item) return;
-      activeMissionPillar = idx;
-
-      const stepEl = document.getElementById("mission-lens-step");
-      const titleEl = document.getElementById("mission-lens-title");
-      const detailEl = document.getElementById("mission-lens-detail");
-      if (stepEl) stepEl.textContent = `PILLAR ${item.num} / 05 · ACTIVE`;
-      if (titleEl) titleEl.textContent = item.title;
-      if (detailEl) detailEl.textContent = item.detail;
-
-      document.querySelectorAll(".mission-lens-dot").forEach((dot, i) => {
-        if (i === idx) {
-          dot.classList.add("bg-burnt", "w-8");
-          dot.classList.remove("bg-ink/20", "w-3");
-        } else {
-          dot.classList.remove("bg-burnt", "w-8");
-          dot.classList.add("bg-ink/20", "w-3");
-        }
-      });
-
-      document.querySelectorAll("[data-mission-card]").forEach((card, i) => {
-        const badge = card.querySelector(".mission-card-badge");
-        if (i === idx) {
-          card.classList.add("shadow-xl", "scale-[1.02]");
-          if (badge) {
-            badge.textContent = "ACTIVE";
-            badge.classList.add("text-burnt", "font-bold");
-          }
-        } else {
-          card.classList.remove("shadow-xl", "scale-[1.02]");
-          if (badge) {
-            badge.textContent = "INSPECT";
-            badge.classList.remove("text-burnt", "font-bold");
-          }
-        }
-      });
-    }
-
-    function stepMissionPillar(step) {
-      const next = (activeMissionPillar + step + missionPillarsData.length) % missionPillarsData.length;
-      selectMissionPillar(next);
-    }
-
-    const missionStageCaptions = [
-      "Stage 01 — Curiosity: Questioning conventional boundaries and discovering real-world opportunities.",
-      "Stage 02 — Creativity: Generating original concepts through collaborative workshops and diverse perspectives.",
-      "Stage 03 — Innovation: Engineering practical, indigenous solutions and sustainable business models.",
-      "Stage 04 — Impact: Transforming student ideas into ventures that strengthen India's self-reliance."
-    ];
-
-    function selectMissionStageWord(stageIdx) {
-      const captionEl = document.getElementById("mission-stage-caption");
-      if (captionEl && missionStageCaptions[stageIdx]) {
-        captionEl.textContent = missionStageCaptions[stageIdx];
-      }
-      document.querySelectorAll(".mword-pill").forEach((pill, i) => {
-        if (i === stageIdx) {
-          pill.classList.add("bg-charcoal", "text-cream");
-          pill.classList.remove("bg-cardWarm", "text-ink/75");
-        } else {
-          pill.classList.remove("bg-charcoal", "text-cream");
-          pill.classList.add("bg-cardWarm", "text-ink/75");
-        }
-      });
-      const keys = ["curiosity", "creativity", "innovation", "impact"];
-      const targetKey = keys[stageIdx];
-      document.querySelectorAll(".mission-highlight-word").forEach((wEl) => {
-        wEl.style.opacity = "1";
-        if (wEl.dataset.accentKey === targetKey) {
-          wEl.style.color = "#D9541E";
-        } else if (wEl.dataset.accent === "true") {
-          wEl.style.color = "#24211E";
-        }
-      });
-    }
-
-    function applyNavbarTheme(theme, navbar) {
-      if (!navbar) return;
-      const homeView = document.getElementById("view-home");
-      if (homeView && homeView.classList.contains("hidden")) return;
-
-      if (theme === "light") {
-        navbar.classList.remove("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.add("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
-      } else {
-        navbar.classList.add("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.remove("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
-      }
-    }
-
-    function initScrollAnimations() {
-      splitHeadlinesIntoWords();
-      prepareMissionHighlightQuote();
-
-      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const navbar = document.getElementById("main-navbar");
-
-      // 1. Theme-Adaptive Sticky Navbar across Dark & Warm Cream Sections
-      document.querySelectorAll("section[data-theme]").forEach((sec) => {
-        const theme = sec.getAttribute("data-theme");
-        ScrollTrigger.create({
-          trigger: sec,
-          start: "top 45%",
-          end: "bottom 45%",
-          onEnter: () => applyNavbarTheme(theme, navbar),
-          onEnterBack: () => applyNavbarTheme(theme, navbar)
-        });
-      });
-
-      if (prefersReducedMotion) return;
-
-      // 2. Desktop Pinned 3-Beat 3D Hero Stage (IDEA -> INNOVATION -> IMPACT)
-      const heroEl = document.getElementById("hero");
-      if (heroEl && window.innerWidth >= 1024) {
-        ScrollTrigger.create({
-          trigger: heroEl,
-          start: "top top",
-          end: "+=180%",
-          pin: true,
-          scrub: 0.65,
-          onUpdate: (self) => {
-            heroScrollBeatProgress = self.progress;
-            updateHeroBeatUI(self.progress);
-          }
-        });
-      }
-
-      // 3. Multi-Layer Hero Parallax Grid & Ambient Glow
-      gsap.to("#hero-parallax-grid", {
-        y: 80,
-        scale: 1.07,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      gsap.to("#hero-ambient-glow", {
-        scale: 1.18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      // 4. Giant Scrubbed Architectural Watermarks
-      document.querySelectorAll(".scroll-watermark").forEach((wm) => {
-        const speed = parseFloat(wm.dataset.speed || "-100");
-        gsap.fromTo(
-          wm,
-          { x: 0 },
-          {
-            x: speed,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wm.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8
-            }
-          }
-        );
-      });
-
-      // 5. Masked Word-by-Word Headline Reveals
-      document.querySelectorAll(".reveal-headline").forEach((heading) => {
-        const words = heading.querySelectorAll(".word-inner");
-        if (!words.length) return;
-        gsap.fromTo(
-          words,
-          { yPercent: 110, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.72,
-            stagger: 0.04,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 86%",
-              once: true
-            }
-          }
-        );
-      });
-
-      // 6. Section Divider Lines Draw-In
-      document.querySelectorAll(".scroll-draw-line").forEach((line) => {
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: line,
-              start: "top 90%",
-              once: true
-            }
-          }
-        );
-      });
-
-      // 7. About Curtain Reveal & Split Echo Ghost Typography
-      document.querySelectorAll(".reveal-curtain-cover").forEach((cover) => {
-        gsap.to(cover, {
-          scaleY: 0,
-          duration: 0.85,
-          ease: "power4.inOut",
-          scrollTrigger: {
-            trigger: cover.parentElement,
-            start: "top 80%",
-            once: true
-          }
-        });
-      });
-
-      const splitEcho = document.querySelector(".split-echo-ghost");
-      if (splitEcho) {
-        gsap.fromTo(
-          splitEcho,
-          { x: 0, y: 0, opacity: 0 },
-          {
-            x: 10,
-            y: -8,
-            opacity: 0.55,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about-section",
-              start: "top 60%",
-              end: "bottom 40%",
-              scrub: 0.6
-            }
-          }
-        );
-      }
-
-      // 8. Parallax Floating Tag
-      document.querySelectorAll(".parallax-float").forEach((el) => {
-        const dist = parseFloat(el.dataset.float || "-28");
-        gsap.to(el, {
-          y: dist,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.7
-          }
-        });
-      });
-
-      // 9. Scroll-Driven Narrative Fade-Ups
-      document.querySelectorAll(".scroll-fade-up").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              once: true
-            }
-          }
-        );
-      });
-
-      // 10. Focus Areas Scroll-Linked Active Pillar Sync
-      document.querySelectorAll(".focus-row").forEach((row, idx) => {
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 55%",
-          end: "bottom 45%",
-          onEnter: () => activateFocusPillar(idx),
-          onEnterBack: () => activateFocusPillar(idx)
-        });
-      });
-
-      // 11. Mission Stacked Cards Entrance & Progressive Quote Word Highlight
-      gsap.fromTo(
-        ".mission-stack-card",
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "#mission-section",
-            start: "top 72%",
-            once: true
-          }
-        }
-      );
-
-      const highlightWords = document.querySelectorAll(".mission-highlight-word");
-      if (highlightWords.length) {
-        ScrollTrigger.create({
-          trigger: "#mission-reading-banner",
-          start: "top 82%",
-          end: "bottom 52%",
-          scrub: 0.4,
-          onUpdate: (self) => {
-            const activeCount = Math.floor(self.progress * (highlightWords.length + 1));
-            highlightWords.forEach((wordEl, idx) => {
-              if (idx < activeCount) {
-                wordEl.style.opacity = "1";
-                if (wordEl.dataset.accent === "true") {
-                  wordEl.style.color = "#D9541E";
-                }
-              } else {
-                wordEl.style.opacity = "0.3";
-                wordEl.style.color = "";
-              }
-            });
-          }
-        });
-      }
-
-      // 12. Journey 6-Stage Connecting Progress Line
-      const journeyLine = document.getElementById("journey-progress-line");
-      if (journeyLine) {
-        gsap.to(journeyLine, {
-          width: "100%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#journey-section",
-            start: "top 72%",
-            end: "bottom 65%",
-            scrub: 0.5
-          }
-        });
-      }
-    }
-
-    // ---------------------------------------------------------
-    // 6. PRELOADER, CUSTOM CURSOR, MAGNETIC BUTTONS & BOOTSTRAP
-    // ---------------------------------------------------------
-    let preloaderDismissed = false;
-
-    function dismissPreloaderNow() {
-      if (preloaderDismissed) return;
-      preloaderDismissed = true;
-      const preloader = document.getElementById("preloader");
-      if (!preloader) return;
-
-      if (typeof gsap !== "undefined") {
-        gsap.to(preloader, {
-          yPercent: -100,
-          duration: 0.85,
-          ease: "power4.inOut",
-          onComplete: () => {
-            preloader.style.display = "none";
-            if (window.ScrollTrigger) ScrollTrigger.refresh();
-          }
-        });
-      } else {
-        preloader.style.display = "none";
-      }
-    }
-
-    function runPreloaderSequence() {
-      const preloader = document.getElementById("preloader");
-      if (!preloader) return;
-
-      if (typeof gsap !== "undefined") {
-        const tl = gsap.timeline();
-        tl.to("#preloader-sub", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" })
-          .to("#preloader-title", { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, "-=0.3")
-          .to("#preloader-desc", { opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.35")
-          .to("#preloader-bar", { width: "100%", duration: 1.15, ease: "power2.inOut" }, "-=0.25")
-          .to("#preloader-enter-btn", { opacity: 1, duration: 0.4, ease: "power2.out" }, "-=0.55");
-      } else {
-        const bar = document.getElementById("preloader-bar");
-        if (bar) bar.style.width = "100%";
-      }
-
-      // Failsafe auto-reveal after 3.2s so visitors are never blocked
-      setTimeout(dismissPreloaderNow, 3200);
-    }
-
-    function initInteractiveMicroDetails() {
-      // Top scroll progress bar, navbar condense & shadow
-      const progressBar = document.getElementById("scroll-progress-bar");
-      const navbar = document.getElementById("main-navbar");
-      const compassNeedle = document.getElementById("compass-dial-needle");
-      const marqueeTrack = document.getElementById("scroll-marquee-track");
-      let lastScrollY = window.scrollY;
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          const scrollTop = window.scrollY;
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-
-          if (progressBar) progressBar.style.width = `${pct}%`;
-
-          if (navbar) {
-            if (scrollTop > 70) {
-              navbar.classList.add("nav-condensed", "has-scroll-shadow");
-            } else {
-              navbar.classList.remove("nav-condensed", "has-scroll-shadow");
-            }
-          }
-
-          if (compassNeedle) {
-            compassNeedle.style.transform = `rotate(${scrollTop * 0.25}deg)`;
-          }
-
-          if (marqueeTrack) {
-            if (scrollTop < lastScrollY) {
-              marqueeTrack.classList.add("reverse-dir");
-            } else if (scrollTop > lastScrollY) {
-              marqueeTrack.classList.remove("reverse-dir");
-            }
-          }
-          lastScrollY = scrollTop;
-        },
-        { passive: true }
-      );
-
-      // Horizontal Events Track Drag-to-Scroll
-      const eventsWrapper = document.getElementById("events-horizontal-wrapper");
-      if (eventsWrapper) {
-        let isDown = false;
-        let startX = 0;
-        let scrollLeft = 0;
-
-        eventsWrapper.addEventListener("mousedown", (e) => {
-          isDown = true;
-          startX = e.pageX - eventsWrapper.offsetLeft;
-          scrollLeft = eventsWrapper.scrollLeft;
-        });
-        eventsWrapper.addEventListener("mouseleave", () => {
-          isDown = false;
-        });
-        eventsWrapper.addEventListener("mouseup", () => {
-          isDown = false;
-        });
-        eventsWrapper.addEventListener("mousemove", (e) => {
-          if (!isDown) return;
-          e.preventDefault();
-          const x = e.pageX - eventsWrapper.offsetLeft;
-          const walk = (x - startX) * 1.4;
-          eventsWrapper.scrollLeft = scrollLeft - walk;
-        });
-      }
-
-      // Custom Desktop Cursor & Magnetic Buttons
-      if (window.matchMedia("(pointer: fine)").matches) {
-        const ring = document.getElementById("cursor-ring");
-        const dot = document.getElementById("cursor-dot");
-        if (ring && dot) {
-          window.addEventListener(
-            "mousemove",
-            (e) => {
-              dot.style.left = `${e.clientX}px`;
-              dot.style.top = `${e.clientY}px`;
-              ring.style.left = `${e.clientX}px`;
-              ring.style.top = `${e.clientY}px`;
-
-              const interactiveTarget = e.target.closest("[data-cursor]");
-              if (interactiveTarget) {
-                ring.classList.add("active");
-                ring.textContent = interactiveTarget.dataset.cursor || "";
-              } else {
-                ring.classList.remove("active");
-                ring.textContent = "";
-              }
-            },
-            { passive: true }
-          );
-        }
-
-        document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-          btn.addEventListener("mousemove", (e) => {
-            const rect = btn.getBoundingClientRect();
-            const relX = e.clientX - rect.left - rect.width / 2;
-            const relY = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${relX * 0.16}px, ${relY * 0.16}px)`;
-          });
-          btn.addEventListener("mouseleave", () => {
-            btn.style.transform = "";
-          });
-        });
-      }
-
-      // 3D Card Tilt on Team Cards
-      document.querySelectorAll(".tilt-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-    }
-
-    let appBootstrapped = false;
-
-    function bootstrapApp() {
-      if (appBootstrapped) return;
-      appBootstrapped = true;
-
-      renderFocusAreas();
-      renderEvents();
-      renderTeam();
-      initThreeScenes();
-      initScrollAnimations();
-      initInteractiveMicroDetails();
-      runPreloaderSequence();
-    }
-
-    if (document.readyState === "complete" || document.readyState === "interactive") {
-      setTimeout(bootstrapApp, 30);
-    } else {
-      window.addEventListener("DOMContentLoaded", bootstrapApp);
-      window.addEventListener("load", bootstrapApp);
-    }
-  </script>
+  <!-- Modular Application Entry Point -->
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
