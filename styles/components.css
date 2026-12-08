@@ -1,0 +1,240 @@
+/* Custom Desktop Cursor with Dynamic Label */
+@media (pointer: fine) {
+  .custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #D9541E;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Space Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #F4F0E8;
+    font-weight: 700;
+  }
+  .custom-cursor-ring.active {
+    width: 78px;
+    height: 78px;
+    background-color: rgba(217, 84, 30, 0.92);
+    border-color: #D9541E;
+  }
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: #D9541E;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* Word-by-word Masked Reveal Typography */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-inner {
+  display: inline-block;
+}
+
+/* Giant Scrubbed Architectural Watermark Typography */
+.scroll-watermark {
+  position: absolute;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: clamp(5.5rem, 15vw, 13.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 240, 232, 0.08);
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(36, 33, 30, 0.075);
+}
+
+/* Kinetic Drawing Line */
+.scroll-draw-line {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Image Mask Reveal */
+.reveal-curtain {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-curtain-cover {
+  position: absolute;
+  inset: 0;
+  background-color: #D9541E;
+  transform-origin: top center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Creative Geometric Masks for Team Portraits */
+.team-mask-arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+.team-mask-chamfer {
+  clip-path: polygon(12% 0%, 100% 0%, 100% 88%, 88% 100%, 0% 100%, 0% 12%);
+}
+
+.team-mask-pill {
+  border-radius: 36px;
+}
+
+/* Selective Liquid Glass Utility (Restrained Studio Accent) */
+.liquid-glass-pill {
+  background: rgba(244, 240, 232, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Cinematic Vignette & Directional Scrim for 3D Hero */
+.hero-cinematic-vignette {
+  background: radial-gradient(circle at 60% 50%, transparent 45%, rgba(13, 10, 8, 0.72) 100%);
+}
+.hero-directional-scrim {
+  background: linear-gradient(90deg, rgba(13, 10, 8, 0.86) 0%, rgba(13, 10, 8, 0.45) 55%, rgba(13, 10, 8, 0.15) 100%);
+}
+
+/* Refined Floating Event Card Interaction (Pop-Out Focus & Depth Transition, Zero Orange Borders) */
+.event-wave-card {
+  border: 1px solid rgba(36, 33, 30, 0.08);
+  outline: none !important;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, opacity 0.35s ease;
+}
+.event-wave-card.is-popped {
+  transform: translateY(-6px) scale(1.022);
+  box-shadow: 0 24px 48px -14px rgba(36, 33, 30, 0.16), 0 8px 20px -8px rgba(36, 33, 30, 0.08);
+  background-color: #FAF8F3;
+  border-color: rgba(36, 33, 30, 0.08);
+}
+.event-wave-card:hover {
+  transform: translateY(-12px) scale(1.045);
+  box-shadow: 0 34px 68px -14px rgba(36, 33, 30, 0.24), 0 14px 30px -10px rgba(36, 33, 30, 0.12);
+  background-color: #FFFFFF;
+  border-color: rgba(36, 33, 30, 0.08);
+  outline: none !important;
+  z-index: 20;
+}
+.event-wave-card:focus,
+.event-wave-card:focus-visible {
+  outline: none !important;
+  border-color: rgba(36, 33, 30, 0.12);
+}
+.event-wave-card:active {
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* 3D Perspective Card Tilt */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Fail-safe visibility for scroll-animated elements and pages */
+.scroll-fade-up, .reveal-headline .word-inner, .journey-step, .page-view {
+  opacity: 1;
+}
+
+/* Hide Scrollbars for Horizontal Strip while preserving native touch swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Sticky Navbar Shrink & Scroll Shadow */
+#main-navbar {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+#main-navbar #navbar-inner {
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#main-navbar.nav-condensed #navbar-inner {
+  height: 4rem !important;
+}
+#main-navbar.has-scroll-shadow {
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
+}
+
+/* Highlight Reading Text */
+.mission-highlight-word {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.animate-marquee.reverse-dir {
+  animation-direction: reverse;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Footer Static Brand Signature Effect */
+.footer-glow-signature {
+  background: linear-gradient(
+    110deg,
+    rgba(246, 242, 234, 0.14) 0%,
+    rgba(246, 242, 234, 0.24) 30%,
+    rgba(217, 84, 30, 0.92) 48%,
+    rgba(255, 174, 120, 0.98) 52%,
+    rgba(217, 84, 30, 0.85) 56%,
+    rgba(246, 242, 234, 0.16) 75%,
+    rgba(246, 242, 234, 0.14) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
