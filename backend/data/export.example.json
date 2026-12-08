@@ -1,0 +1,33 @@
+{
+  "_schema_notes": {
+    "description": "Template for separate website data export. Populate with the audited 8 events, 19 team members from 2026, and 8 team members from 2025, then save as backend/data/export.json and run scripts/import_data.py.",
+    "event_fields": {
+      "title": "string (required)",
+      "slug": "string | null",
+      "description": "string | null",
+      "event_date_text": "string | null (free-text date preserved verbatim)",
+      "location": "string | null",
+      "category": "string | null",
+      "image_url": "string | null",
+      "registration_url": "string | null",
+      "is_published": "boolean (default true)",
+      "display_order": "integer"
+    },
+    "team_member_fields": {
+      "full_name": "string (required)",
+      "role": "string (required)",
+      "team_year": "integer (required, e.g. 2026 or 2025)",
+      "department": "string | null",
+      "email": "string | null (publicly exposed only for 2026)",
+      "phone": "string | null (publicly exposed only for 2026)",
+      "bio": "string | null",
+      "avatar_url": "string | null",
+      "linkedin_url": "string | null",
+      "github_url": "string | null",
+      "is_active": "boolean (default true)",
+      "display_order": "integer"
+    }
+  },
+  "events": [],
+  "team_members": []
+}
