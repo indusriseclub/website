@@ -1390,7 +1390,7 @@
         <div class="lg:col-span-6">
           <div id="team-spotlight-panel" class="rounded-[2rem] border border-cream/15 bg-charcoalSoft p-7 sm:p-10 relative overflow-hidden">
             <div class="flex flex-col sm:flex-row gap-7 items-center">
-              <div id="spotlight-avatar" class="team-mask-arch w-36 h-44 sm:w-44 sm:h-52 shrink-0 bg-charcoal border border-burnt/50 flex flex-col items-center justify-center p-4 text-center">
+              <div id="spotlight-avatar" class="team-mask-arch relative overflow-hidden w-36 h-44 sm:w-44 sm:h-52 shrink-0 bg-charcoal border border-burnt/50 flex flex-col items-center justify-center p-4 text-center">
                 <span id="spotlight-initials" class="font-serif text-4xl text-burnt font-semibold">AP</span>
                 <span class="font-mono text-[9px] uppercase tracking-widest text-stone mt-2">[ PHOTO PLACEHOLDER ]</span>
               </div>
@@ -1774,7 +1774,7 @@
     ];
 
     const team2026Data = [
-      { name: "Akshit Panwar", role: "President", phone: "9717874300", email: "akshitpanwar1304@gmail.com", linkedin: "https://www.linkedin.com/in/akshit-panwar-204128381?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+      { name: "Akshit Panwar", role: "President", phone: "9717874300", email: "akshitpanwar1304@gmail.com", linkedin: "https://www.linkedin.com/in/akshit-panwar-204128381?utm_source=share_via&utm_content=profile&utm_medium=member_android", image: "images/team/akshit-panwar.png" },
       { name: "Divyansh Sharma", role: "Vice President", phone: "7906070919", email: "divyansh.sharma07112007@gmail.com", linkedin: "https://www.linkedin.com/in/divyansh-sharma-69717821a/" },
       { name: "Dwij Jalali", role: "Operations Head", phone: "9599093677", email: "dwij_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/dwij-jalali-99a6a12a2?utm_source=share_via&utm_content=profile&utm_medium=member_ios" },
       { name: "Saina Das Adhikari", role: "Operations Head", phone: "9667789822", email: "saina.adhikari8@gmail.com", linkedin: null },
@@ -1787,7 +1787,7 @@
       { name: "Saksham Beniwal", role: "GenAI Lead", phone: "8192920303", email: "imsakshambeniwal@gmail.com", linkedin: null },
       { name: "Manasvi Chugh", role: "AI Systems Lead", phone: "9711149903", email: "manasviii007@gmail.com", linkedin: "https://www.linkedin.com/in/manasvi-chugh-5b0729364/" },
       { name: "Riya Arora", role: "Data Science Lead", phone: "8447995032", email: "arora11riya@gmail.com", linkedin: "https://www.linkedin.com/in/riya-arora-a84112381" },
-      { name: "Akshay Kumar", role: "Social Media Lead", phone: "9310435114", email: "akshaykkumar2006@gmail.com", linkedin: null },
+      { name: "Akshay Kumar", role: "Social Media Lead", phone: "9310435114", email: "akshaykkumar2006@gmail.com", linkedin: null, image: "images/team/akshay-kumar.png" },
       { name: "Srishti Gupta", role: "Graphic Designer", phone: "9958902655", email: "guptasrishti325@gmail.com", linkedin: null },
       { name: "Lakshay Rajoria", role: "Content Creation Lead", phone: "7303624797", email: "lakshyarajoria2006@gmail.com", linkedin: null },
       { name: "Yashika Titoria", role: "Graphic Designer", phone: "99997 88115", email: "yashikat.230807@gmail.com", linkedin: null },
@@ -2234,6 +2234,20 @@
           <rect x="54" y="54" width="92" height="92" rx="16" transform="rotate(15 100 100)" stroke="#F6F2EA" stroke-width="0.8" stroke-opacity="0.45"/>
         </svg>`
       ];
+      const member = team2026Data[idx];
+      if (member && member.image) {
+        return `
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            ${patterns[idx % patterns.length]}
+          </div>
+          <img
+            src="${member.image}"
+            alt="${member.name}"
+            loading="lazy"
+            class="absolute inset-0 z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+        `;
+      }
       return `
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
           ${patterns[idx % patterns.length]}
@@ -2417,7 +2431,7 @@
       if (!m) return;
       currentTeamModalIndex = idx;
       const cleanTel = m.phone.replace(/\s+/g, "");
-      const spotInitials = document.getElementById("spotlight-initials");
+      const spotAvatar = document.getElementById("spotlight-avatar");
       const spotBadge = document.getElementById("spotlight-badge");
       const spotName = document.getElementById("spotlight-name");
       const spotContacts = document.getElementById("spotlight-contacts");
@@ -2426,7 +2440,16 @@
         ? `<a href="mailto:${m.email}" class="block text-cream/85 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
         : `<span class="block text-stone">✉ Email: Not provided</span>`;
 
-      if (spotInitials) spotInitials.textContent = getInitials(m.name);
+      if (spotAvatar) {
+        if (m.image) {
+          spotAvatar.innerHTML = `<img src="${m.image}" alt="${m.name}" class="absolute inset-0 z-10 w-full h-full object-cover object-top" />`;
+        } else {
+          spotAvatar.innerHTML = `
+            <span id="spotlight-initials" class="font-serif text-4xl text-burnt font-semibold">${getInitials(m.name)}</span>
+            <span class="font-mono text-[9px] uppercase tracking-widest text-stone mt-2">[ PHOTO PLACEHOLDER ]</span>
+          `;
+        }
+      }
       if (spotBadge) spotBadge.textContent = m.role;
       if (spotName) spotName.textContent = m.name;
       if (spotContacts) {
