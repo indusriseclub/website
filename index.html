@@ -17,14 +17,15 @@
       theme: {
         extend: {
           colors: {
-            cream: "#F6F2EA",
-            creamDark: "#EBE4D5",
+            cream: "#F4F0E8",
+            creamDark: "#EDE7DC",
+            cardWarm: "#F8F5EF",
             charcoal: "#121211",
             charcoalSoft: "#1B1A18",
             burnt: "#D9541E",
             burntHover: "#B84212",
-            stone: "#7D7870",
-            ink: "#161513"
+            stone: "#777168",
+            ink: "#24211E"
           },
           fontFamily: {
             serif: ["Cormorant Garamond", "Georgia", "serif"],
@@ -46,10 +47,12 @@
   <style>
     :root {
       --bg-dark: #121211;
-      --bg-cream: #F6F2EA;
+      --bg-cream: #F4F0E8;
+      --bg-cream-secondary: #EDE7DC;
+      --bg-card-warm: #F8F5EF;
       --accent-orange: #D9541E;
-      --text-light: #F6F2EA;
-      --text-dark: #161513;
+      --text-light: #F4F0E8;
+      --text-dark: #24211E;
     }
 
     * {
@@ -70,16 +73,16 @@
     .bg-blueprint-dark {
       background-color: #121211;
       background-image:
-        linear-gradient(to right, rgba(246, 242, 234, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(246, 242, 234, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(244, 240, 232, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 240, 232, 0.04) 1px, transparent 1px);
       background-size: 64px 64px;
     }
 
     .bg-blueprint-cream {
-      background-color: #F6F2EA;
+      background-color: #F4F0E8;
       background-image:
-        linear-gradient(to right, rgba(22, 21, 19, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 21, 19, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(36, 33, 30, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36, 33, 30, 0.04) 1px, transparent 1px);
       background-size: 64px 64px;
     }
 
@@ -103,7 +106,7 @@
         font-family: "Space Mono", monospace;
         font-size: 9px;
         letter-spacing: 0.14em;
-        color: #F6F2EA;
+        color: #F4F0E8;
         font-weight: 700;
       }
       .custom-cursor-ring.active {
@@ -164,12 +167,12 @@
 
     .text-outline-cream {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(246, 242, 234, 0.08);
+      -webkit-text-stroke: 1px rgba(244, 240, 232, 0.08);
     }
 
     .text-outline-ink {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(22, 21, 19, 0.08);
+      -webkit-text-stroke: 1px rgba(36, 33, 30, 0.075);
     }
 
     /* Kinetic Drawing Line */
@@ -208,31 +211,48 @@
 
     /* Selective Liquid Glass Utility (Restrained Studio Accent) */
     .liquid-glass-pill {
-      background: rgba(246, 242, 234, 0.06);
+      background: rgba(244, 240, 232, 0.06);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(246, 242, 234, 0.16);
+      border: 1px solid rgba(244, 240, 232, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     /* Cinematic Vignette & Directional Scrim for 3D Hero */
     .hero-cinematic-vignette {
-      background: radial-gradient(circle at 66% 50%, transparent 28%, rgba(10, 8, 7, 0.72) 100%);
+      background: radial-gradient(circle at 60% 50%, transparent 45%, rgba(13, 10, 8, 0.72) 100%);
     }
     .hero-directional-scrim {
-      background: linear-gradient(95deg, rgba(13, 10, 8, 0.92) 0%, rgba(13, 10, 8, 0.68) 44%, rgba(13, 10, 8, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(13, 10, 8, 0.86) 0%, rgba(13, 10, 8, 0.45) 55%, rgba(13, 10, 8, 0.15) 100%);
     }
-
-    /* Layered Underlay Image Reveal Mask (About Section) */
-    .layered-blueprint-reveal {
-      clip-path: inset(0 100% 0 0 round 1rem);
-      transition: clip-path 0.2s ease-out;
-    }
-
-    /* Speed-Reactive Event Card Wave */
+    /* Refined Floating Event Card Interaction (Pop-Out Focus & Depth Transition, Zero Orange Borders) */
     .event-wave-card {
-      will-change: transform;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      border: 1px solid rgba(36, 33, 30, 0.08);
+      outline: none !important;
+      will-change: transform, box-shadow, opacity;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, opacity 0.35s ease;
+    }
+    .event-wave-card.is-popped {
+      transform: translateY(-6px) scale(1.022);
+      box-shadow: 0 24px 48px -14px rgba(36, 33, 30, 0.16), 0 8px 20px -8px rgba(36, 33, 30, 0.08);
+      background-color: #FAF8F3;
+      border-color: rgba(36, 33, 30, 0.08);
+    }
+    .event-wave-card:hover {
+      transform: translateY(-12px) scale(1.045);
+      box-shadow: 0 34px 68px -14px rgba(36, 33, 30, 0.24), 0 14px 30px -10px rgba(36, 33, 30, 0.12);
+      background-color: #FFFFFF;
+      border-color: rgba(36, 33, 30, 0.08);
+      outline: none !important;
+      z-index: 20;
+    }
+    .event-wave-card:focus,
+    .event-wave-card:focus-visible {
+      outline: none !important;
+      border-color: rgba(36, 33, 30, 0.12);
+    }
+    .event-wave-card:active {
+      transform: translateY(-4px) scale(1.01);
     }
 
     /* 3D Perspective Card Tilt */
@@ -241,18 +261,19 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    /* Fail-safe visibility for scroll-animated elements */
-    .scroll-fade-up, .reveal-headline .word-inner, .journey-step {
+    /* Fail-safe visibility for scroll-animated elements and pages */
+    .scroll-fade-up, .reveal-headline .word-inner, .journey-step, .page-view {
       opacity: 1;
     }
 
-    /* Hide Scrollbars for Horizontal Strip */
+    /* Hide Scrollbars for Horizontal Strip while preserving native touch swipe */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     /* Sticky Navbar Shrink & Scroll Shadow */
@@ -266,7 +287,7 @@
       height: 4rem !important;
     }
     #main-navbar.has-scroll-shadow {
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
     }
 
     /* Highlight Reading Text */
@@ -355,23 +376,6 @@
     <span id="page-transition-label" class="font-serif italic text-3xl sm:text-5xl text-cream">Navigating</span>
   </div>
 
-  <!-- Right-Edge Section Indicator Dots & Fluid Tube -->
-  <div id="side-section-dots" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3.5" aria-label="Section progress indicator">
-    <div class="w-[3px] h-14 rounded-full bg-cream/15 overflow-hidden mb-1">
-      <div id="side-fluid-tube" class="w-full h-0 bg-burnt transition-all duration-150"></div>
-    </div>
-    <button onclick="scrollToSection('hero')" data-dot-target="hero" aria-label="Scroll to Hero" class="side-dot w-2.5 h-2.5 rounded-full bg-burnt scale-125 transition-all duration-300"></button>
-    <button onclick="scrollToSection('about-section')" data-dot-target="about-section" aria-label="Scroll to About" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('focus-section')" data-dot-target="focus-section" aria-label="Scroll to Focus Areas" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('mission-section')" data-dot-target="mission-section" aria-label="Scroll to Mission" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('vision-section')" data-dot-target="vision-section" aria-label="Scroll to Vision" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('events-section')" data-dot-target="events-section" aria-label="Scroll to Events" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('team-preview-section')" data-dot-target="team-preview-section" aria-label="Scroll to Team" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('journey-section')" data-dot-target="journey-section" aria-label="Scroll to Journey" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-    <button onclick="scrollToSection('join-section')" data-dot-target="join-section" aria-label="Scroll to Join Us" class="side-dot w-2.5 h-2.5 rounded-full border border-burnt/80 bg-transparent hover:bg-burnt/50 transition-all duration-300"></button>
-  </div>
-
-  <!-- Back-to-Top Floating Button -->
   <!-- Brand Introduction Preloader (Cinematic Opening Screen Before Entering Website) -->
   <div id="preloader" class="fixed inset-0 z-[100] bg-[#0D0A08] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
     <div class="absolute inset-0 bg-blueprint-dark opacity-40 pointer-events-none"></div>
@@ -393,7 +397,7 @@
       <div class="w-56 sm:w-72 h-[2px] bg-cream/15 mt-8 rounded-full overflow-hidden">
         <div id="preloader-bar" class="h-full bg-burnt w-0"></div>
       </div>
-      <button id="preloader-enter-btn" onclick="dismissPreloaderNow()" class="mt-7 px-6 py-2.5 rounded-full border border-burnt/60 bg-burnt/15 hover:bg-burnt text-cream font-mono text-[11px] uppercase tracking-[0.2em] transition-all opacity-0">
+      <button id="preloader-enter-btn" onclick="dismissPreloaderNow()" class="mt-7 px-6 py-2.5 rounded-full bg-cream/10 hover:bg-cream/20 border border-cream/20 hover:border-cream/35 backdrop-blur-md text-cream font-mono text-[11px] uppercase tracking-[0.2em] transition-all duration-300 opacity-0 focus:outline-none focus:ring-2 focus:ring-cream/40">
         Enter Experience ↗
       </button>
     </div>
@@ -465,22 +469,22 @@
     <div id="mobile-menu-drawer" class="hidden lg:hidden bg-charcoal text-cream border-t border-cream/10 px-6 py-8">
       <div class="flex flex-col gap-5 font-serif text-3xl">
         <button onclick="switchView('home'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>01. Home</span><span class="font-mono text-xs text-burnt">STORY</span>
+          <span>Home</span><span class="font-mono text-xs text-burnt">STORY</span>
         </button>
         <button onclick="switchView('about'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>02. About I.N.D.U.S</span><span class="font-mono text-xs text-stone">DTC</span>
+          <span>About I.N.D.U.S</span><span class="font-mono text-xs text-stone">DTC</span>
         </button>
         <button onclick="scrollToSection('focus-section'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>03. Focus Areas</span><span class="font-mono text-xs text-stone">06 PILLARS</span>
+          <span>Focus Areas</span><span class="font-mono text-xs text-stone">SIX PILLARS</span>
         </button>
         <button onclick="switchView('events'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>04. Events Archive</span><span class="font-mono text-xs text-stone">08 EVENTS</span>
+          <span>Events Archive</span><span class="font-mono text-xs text-stone">INITIATIVES</span>
         </button>
         <button onclick="switchView('team'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>05. Our Team</span><span class="font-mono text-xs text-burnt">2025–2026</span>
+          <span>Our Team</span><span class="font-mono text-xs text-burnt">2025–2026</span>
         </button>
         <button onclick="scrollToSection('mission-section'); toggleMobileMenu()" class="text-left hover:text-burnt transition-colors flex items-center justify-between">
-          <span>06. Mission &amp; Vision</span><span class="font-mono text-xs text-stone">PURPOSE</span>
+          <span>Mission &amp; Vision</span><span class="font-mono text-xs text-stone">PURPOSE</span>
         </button>
         <button onclick="switchView('join'); toggleMobileMenu()" class="mt-3 py-3.5 px-6 rounded-full bg-burnt text-cream font-sans text-base font-semibold text-center">
           Join I.N.D.U.S RISE ↗
@@ -510,26 +514,6 @@
       <!-- Directional Cinematic Scrim & Subtle Vignette -->
       <div class="hero-directional-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
       <div class="hero-cinematic-vignette absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
-
-      <!-- Top Beat Progress & Screen Counter HUD -->
-      <div class="relative z-10 max-w-[1440px] w-full mx-auto pt-2 flex flex-wrap items-center justify-between gap-4 pointer-events-auto">
-        <div class="liquid-glass-pill inline-flex items-center gap-3 px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-cream/85">
-          <span class="w-2 h-2 rounded-full bg-burnt animate-pulse"></span>
-          <span id="hero-beat-tag">BEAT 01 // IDEA</span>
-        </div>
-
-        <div class="flex items-center gap-4 font-mono text-xs text-cream/75">
-          <span id="hero-screen-counter" class="tracking-widest text-burnt font-bold">01 / 03</span>
-          <div class="w-28 sm:w-40 h-[2px] bg-cream/15 rounded-full overflow-hidden">
-            <div id="hero-beat-progress" class="h-full bg-burnt w-[33%] transition-all duration-150"></div>
-          </div>
-          <div class="hidden sm:flex items-center gap-1.5">
-            <button onclick="jumpHeroBeat(0)" aria-label="Beat 1 Idea" class="hero-beat-dot w-2 h-2 rounded-full bg-burnt transition-all"></button>
-            <button onclick="jumpHeroBeat(1)" aria-label="Beat 2 Innovation" class="hero-beat-dot w-2 h-2 rounded-full bg-cream/30 hover:bg-burnt/70 transition-all"></button>
-            <button onclick="jumpHeroBeat(2)" aria-label="Beat 3 Impact" class="hero-beat-dot w-2 h-2 rounded-full bg-cream/30 hover:bg-burnt/70 transition-all"></button>
-          </div>
-        </div>
-      </div>
 
       <!-- Three Synchronized Caption Screens (Scrubbed by Scroll on Desktop) -->
       <div id="hero-editorial-content" class="relative z-10 max-w-[1440px] w-full mx-auto my-auto py-8 pointer-events-none">
@@ -570,9 +554,6 @@
 
             <!-- CAPTION SCREEN 02: BEAT II — INNOVATION (NETWORK & ECOSYSTEM) -->
             <div id="hero-caption-1" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
-              <span class="block font-mono text-xs tracking-[0.24em] uppercase text-burnt font-bold mb-5">
-                02 / 03 // CONNECTED INNOVATION ECOSYSTEM
-              </span>
               <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
                 From raw curiosity to <span class="italic text-burnt font-normal">engineered</span> ventures.
               </h2>
@@ -588,9 +569,6 @@
 
             <!-- CAPTION SCREEN 03: BEAT III — IMPACT (SELF-RELIANCE & EXECUTION) -->
             <div id="hero-caption-2" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
-              <span class="block font-mono text-xs tracking-[0.24em] uppercase text-burnt font-bold mb-5">
-                03 / 03 // NATIONAL DEVELOPMENT &amp; SELF-RELIANCE
-              </span>
               <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
                 Architecting solutions that scale <span class="italic text-burnt font-normal">beyond campus.</span>
               </h2>
@@ -628,8 +606,7 @@
 
       <div class="max-w-[1440px] mx-auto relative z-10">
         <!-- Section Eyebrow -->
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">02 // ABOUT I.N.D.U.S RISE</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <span class="font-mono text-xs uppercase tracking-widest text-stone">DELHI TECHNICAL CAMPUS</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
@@ -646,8 +623,8 @@
               what comes next.
             </h2>
 
-            <!-- Interactive 3-Mode Architectural Explorer Card (No Dark Blocking Overlay) -->
-            <div id="about-visual-card" class="reveal-curtain relative rounded-3xl border border-ink/15 bg-creamDark p-6 sm:p-8 shadow-sm transition-all duration-500">
+            <!-- Interactive 3-Mode Architectural Explorer Card (Clean Editorial Schematic, No Repeated Photo Placeholder) -->
+            <div id="about-visual-card" class="reveal-curtain relative rounded-3xl bg-creamDark/90 p-6 sm:p-8 shadow-md transition-all duration-500">
               <div class="reveal-curtain-cover"></div>
 
               <!-- Interactive Mode Switcher Tabs -->
@@ -655,33 +632,33 @@
                 <button type="button" onclick="setAboutLens(0)" data-about-tab="0" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-charcoal text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
                   01 · Ecosystem
                 </button>
-                <button type="button" onclick="setAboutLens(1)" data-about-tab="1" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cream text-ink/75 hover:text-ink border border-ink/10 font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                <button type="button" onclick="setAboutLens(1)" data-about-tab="1" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cardWarm text-ink/75 hover:text-ink font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
                   02 · Ventures
                 </button>
-                <button type="button" onclick="setAboutLens(2)" data-about-tab="2" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cream text-ink/75 hover:text-ink border border-ink/10 font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                <button type="button" onclick="setAboutLens(2)" data-about-tab="2" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cardWarm text-ink/75 hover:text-ink font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
                   03 · India First
                 </button>
               </div>
 
-              <div id="about-lens-canvas" class="aspect-[4/3] rounded-2xl border border-dashed border-ink/25 bg-cream/95 flex flex-col items-center justify-center p-6 text-center transition-all duration-300">
+              <div id="about-lens-canvas" class="aspect-[4/3] rounded-2xl bg-cardWarm/95 shadow-inner flex flex-col items-center justify-center p-6 text-center transition-all duration-300">
                 <svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.3" />
+                  <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.22" />
                   <path d="M26 82 L62 56 L94 66 L146 28" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
                   <path d="M134 28 H146 V40" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
                   <circle cx="62" cy="56" r="4" fill="#D9541E" />
-                  <circle cx="94" cy="66" r="4" fill="#161513" />
+                  <circle cx="94" cy="66" r="4" fill="#24211E" />
                   <circle cx="146" cy="28" r="4.5" fill="#D9541E" />
                 </svg>
-                <span class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold">
-                  [ PHOTOGRAPH PLACEHOLDER · CAMPUS ECOSYSTEM ]
+                <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">
+                  ECOSYSTEM ARCHITECTURE · DTC
                 </span>
-                <span class="text-xs text-stone mt-1 max-w-xs">
+                <span class="text-xs text-stone mt-1.5 max-w-xs leading-relaxed">
                   Where creativity meets opportunity and ideas transform into meaningful action at Delhi Technical Campus.
                 </span>
               </div>
 
               <!-- Overlapping Editorial Accent Tag -->
-              <div data-float="-28" class="parallax-float mt-5 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-charcoal text-cream px-5 py-4 rounded-2xl shadow-xl border border-cream/10 max-w-[260px]">
+              <div data-float="-28" class="parallax-float mt-5 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-charcoal text-cream px-5 py-4 rounded-2xl shadow-xl max-w-[260px]">
                 <p class="font-mono text-[10px] text-burnt uppercase tracking-widest mb-1">FULL FORM</p>
                 <p class="text-xs leading-relaxed text-cream/90">
                   Innovative National Development &amp; Unity for Self-Reliance
@@ -762,8 +739,7 @@
 
       <div class="max-w-[1440px] mx-auto relative z-10">
         <!-- Header & Eye-Scroll Compass Dial -->
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">03 // OUR FOCUS AREAS</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <div class="flex items-center gap-3">
             <span class="font-mono text-xs uppercase tracking-widest text-stone">SIX PILLARS OF EXCELLENCE</span>
             <div id="compass-dial" class="w-8 h-8 rounded-full border border-cream/25 flex items-center justify-center" title="Scroll orientation dial">
@@ -862,8 +838,7 @@
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">04 // OUR MISSION</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <span class="font-mono text-xs uppercase tracking-widest text-stone">ACTION &amp; EXECUTION</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
@@ -890,7 +865,7 @@
 
           <!-- Right: 5 Official Mission Pillars (Staggered Stack Cards) -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="mission-stack-card p-7 rounded-2xl bg-cream border border-ink/15 hover:border-burnt transition-colors shadow-sm">
+            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
               <span class="font-mono text-xs text-burnt font-bold">01 // PROMOTE INNOVATION</span>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Promote Innovation</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
@@ -898,7 +873,7 @@
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cream border border-ink/15 hover:border-burnt transition-colors sm:translate-y-6 shadow-sm">
+            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 sm:translate-y-6">
               <span class="font-mono text-xs text-burnt font-bold">02 // FOSTER ENTREPRENEURSHIP</span>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Foster Entrepreneurship</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
@@ -906,7 +881,7 @@
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cream border border-ink/15 hover:border-burnt transition-colors shadow-sm">
+            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
               <span class="font-mono text-xs text-burnt font-bold">03 // DEVELOP LEADERSHIP</span>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Develop Leadership</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
@@ -914,7 +889,7 @@
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cream border border-ink/15 hover:border-burnt transition-colors sm:translate-y-6 shadow-sm">
+            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 sm:translate-y-6">
               <span class="font-mono text-xs text-burnt font-bold">04 // ENCOURAGE COLLABORATION</span>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Encourage Collaboration</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
@@ -922,7 +897,7 @@
               </p>
             </div>
 
-            <div class="mission-stack-card sm:col-span-2 sm:mt-4 p-7 sm:p-8 rounded-2xl bg-charcoal text-cream border border-ink/15 shadow-lg">
+            <div class="mission-stack-card sm:col-span-2 sm:mt-4 p-7 sm:p-8 rounded-2xl bg-charcoal text-cream shadow-lg">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span class="font-mono text-xs text-burnt font-bold">05 // STRENGTHEN SELF-RELIANCE</span>
@@ -964,8 +939,7 @@
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">05 // OUR VISION</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <span class="font-mono text-xs uppercase tracking-widest text-cream/75">SELF-RELIANT TOMORROW</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/25"></div>
         </div>
@@ -1002,7 +976,7 @@
 
           <!-- Right: Interactive 3D Interconnected Idea-to-Growth Sculpture -->
           <div class="lg:col-span-5">
-            <div class="relative rounded-3xl border border-cream/20 bg-[#1B1815] p-6 sm:p-8 aspect-square flex flex-col justify-between overflow-hidden shadow-2xl">
+            <div class="relative rounded-3xl border border-cream/15 bg-[#1B1815] p-6 sm:p-8 aspect-square flex flex-col justify-between overflow-hidden shadow-2xl">
               <div class="flex items-center justify-between z-10">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-cream/80">ECOSYSTEM TOPOLOGY</span>
                 <span class="inline-flex items-center gap-2 font-mono text-[10px] text-burnt uppercase">
@@ -1010,14 +984,7 @@
                 </span>
               </div>
 
-              <!-- Architectural SVG Underlay + Live 3D WebGL Layer -->
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-45" aria-hidden="true">
-                <svg class="w-72 h-72 text-burnt" viewBox="0 0 240 240" fill="none">
-                  <circle cx="120" cy="120" r="95" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" />
-                  <circle cx="120" cy="120" r="64" stroke="#F6F2EA" stroke-width="0.9" stroke-opacity="0.45" />
-                  <polygon points="120,28 200,120 120,212 40,120" stroke="currentColor" stroke-width="1.3" />
-                </svg>
-              </div>
+              <!-- Live 3D WebGL Layer -->
               <div id="vision-3d-container" class="absolute inset-0 z-[1]" aria-hidden="true"></div>
 
               <div class="relative z-10 mt-auto pt-4 border-t border-cream/15 flex items-center justify-between text-xs font-mono text-cream/85">
@@ -1031,7 +998,7 @@
     </section>
 
     <!-- =====================================================
-         SECTION 06 — EVENTS & EXPERIENCES (WARM CREAM + PINNED HORIZONTAL GALLERY)
+         SECTION 06 — EVENTS & EXPERIENCES (WARM CREAM + SMOOTH HORIZONTAL GALLERY)
     ====================================================== -->
     <section id="events-section" data-theme="light" data-fx="06,15,28,30,34,38" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
       <div class="scroll-watermark top-10 right-0 text-outline-ink" data-speed="115" aria-hidden="true">
@@ -1039,9 +1006,8 @@
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-12">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">06 // EVENTS &amp; EXPERIENCES</span>
-          <span class="font-mono text-xs uppercase tracking-widest text-stone">08 OFFICIAL INITIATIVES</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">OFFICIAL INITIATIVES</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
 
@@ -1053,27 +1019,27 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button onclick="scrollEventsTrack(-1)" aria-label="Scroll Events Left" class="w-11 h-11 rounded-full border border-ink/20 hover:border-burnt hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
+            <button type="button" onclick="scrollEventsTrack(-1)" aria-label="Scroll Events Left" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
               ←
             </button>
-            <button onclick="scrollEventsTrack(1)" aria-label="Scroll Events Right" class="w-11 h-11 rounded-full border border-ink/20 hover:border-burnt hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
+            <button type="button" onclick="scrollEventsTrack(1)" aria-label="Scroll Events Right" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
               →
             </button>
-            <button onclick="switchView('events')" data-cursor="ARCHIVE" class="magnetic-btn ml-2 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-burnt text-cream text-xs sm:text-sm font-semibold transition-colors">
+            <button type="button" onclick="switchView('events')" data-cursor="ARCHIVE" class="magnetic-btn ml-2 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-burnt text-cream text-xs sm:text-sm font-semibold transition-colors shadow-sm">
               <span>Full Events Archive</span>
               <span>↗</span>
             </button>
           </div>
         </div>
 
-        <!-- Horizontal Scrolling Events Gallery -->
-        <div id="events-horizontal-wrapper" data-cursor="DRAG" class="overflow-x-auto no-scrollbar pb-4 cursor-grab active:cursor-grabbing">
+        <!-- Horizontal Scrolling Events Gallery (Free Vertical + Touch Swipe + Drag + Wheel) -->
+        <div id="events-horizontal-wrapper" data-cursor="DRAG" class="overflow-x-auto no-scrollbar py-4 px-1 -mx-1 cursor-grab active:cursor-grabbing touch-pan-x">
           <div id="events-horizontal-track" class="flex gap-6 sm:gap-8 w-max py-2 will-change-transform"></div>
         </div>
 
         <!-- Scroll Progress Indicator for Horizontal Track -->
         <div class="mt-6 flex items-center gap-4">
-          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">GALLERY TRACK</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">SWIPE OR DRAG GALLERY</span>
           <div class="flex-1 h-[2px] bg-ink/10 rounded-full overflow-hidden">
             <div id="events-track-bar" class="h-full bg-burnt w-[12%] transition-all duration-150"></div>
           </div>
@@ -1091,8 +1057,7 @@
       </div>
 
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">07 // THE PEOPLE BEHIND THE IDEAS</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <span class="font-mono text-xs uppercase tracking-widest text-stone">2026 CORE LEADERSHIP &amp; ARCHIVE</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/15"></div>
         </div>
@@ -1130,8 +1095,7 @@
     ====================================================== -->
     <section id="journey-section" data-theme="light" data-fx="36,50" class="relative py-24 sm:py-36 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
       <div class="max-w-[1440px] mx-auto relative z-10">
-        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">08 // THE INDUS JOURNEY</span>
+        <div class="relative flex flex-wrap items-center justify-end gap-4 pb-5 mb-14">
           <span class="font-mono text-xs uppercase tracking-widest text-stone">ECOSYSTEM PROGRESSION</span>
           <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
         </div>
@@ -1147,7 +1111,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-            <div class="journey-step group p-6 rounded-2xl border border-ink/15 bg-cream hover:border-burnt transition-all duration-300 shadow-sm">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
                 01
               </div>
@@ -1157,7 +1121,7 @@
               </p>
             </div>
 
-            <div class="journey-step group p-6 rounded-2xl border border-ink/15 bg-cream hover:border-burnt transition-all duration-300 shadow-sm">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
                 02
               </div>
@@ -1167,7 +1131,7 @@
               </p>
             </div>
 
-            <div class="journey-step group p-6 rounded-2xl border border-ink/15 bg-cream hover:border-burnt transition-all duration-300 shadow-sm">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
                 03
               </div>
@@ -1177,7 +1141,7 @@
               </p>
             </div>
 
-            <div class="journey-step group p-6 rounded-2xl border border-ink/15 bg-cream hover:border-burnt transition-all duration-300 shadow-sm">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
                 04
               </div>
@@ -1187,7 +1151,7 @@
               </p>
             </div>
 
-            <div class="journey-step group p-6 rounded-2xl border border-ink/15 bg-cream hover:border-burnt transition-all duration-300 shadow-sm">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">
                 05
               </div>
@@ -1197,7 +1161,7 @@
               </p>
             </div>
 
-            <div class="journey-step group p-6 rounded-2xl border border-burnt/40 bg-charcoal text-cream transition-all duration-300 shadow-md">
+            <div class="journey-step group p-6 rounded-2xl bg-charcoal text-cream transition-all duration-300 shadow-md hover:-translate-y-1">
               <div class="w-12 h-12 rounded-full bg-burnt text-cream flex items-center justify-center font-mono text-xs font-bold mb-6">
                 06
               </div>
@@ -1218,7 +1182,7 @@
       <div class="max-w-[1440px] mx-auto relative z-10">
         <div class="rounded-[2.25rem] border border-cream/15 bg-charcoalSoft/90 p-8 sm:p-14 lg:p-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">09 // JOIN I.N.D.U.S RISE</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">JOIN I.N.D.U.S RISE</span>
             <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl leading-[1.04]">
               Have an idea? Give it somewhere to <span class="italic text-burnt font-normal">grow.</span>
             </h2>
@@ -1271,8 +1235,7 @@
   ====================================================================== -->
   <section id="view-about" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex items-center justify-between border-b border-ink/15 pb-5 mb-12">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">DEDICATED VIEW // ABOUT I.N.D.U.S RISE</span>
+      <div class="flex items-center justify-end border-b border-ink/15 pb-5 mb-12">
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
       </div>
 
@@ -1321,19 +1284,34 @@
   ====================================================================== -->
   <section id="view-events" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex items-center justify-between border-b border-ink/15 pb-5 mb-12">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">DEDICATED ARCHIVE // EVENTS &amp; EXPERIENCES</span>
+      <div class="flex items-center justify-end border-b border-ink/15 pb-5 mb-12">
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
       </div>
 
       <h1 class="font-serif font-semibold text-5xl sm:text-7xl leading-[1.03] text-ink max-w-4xl mb-6">
         Where ideas leave the room and enter the <span class="italic text-burnt font-normal">real world.</span>
       </h1>
-      <p class="text-stone max-w-2xl mb-14 text-base sm:text-lg">
-        Complete record of all eight official I.N.D.U.S RISE CLUB initiatives, sessions, bootcamps, and technical exposures.
+      <p class="text-stone max-w-2xl mb-10 text-base sm:text-lg">
+        Complete record of all eight official I.N.D.U.S RISE CLUB initiatives, sessions, bootcamps, and technical exposures. Select a filter or click any event card to inspect its gallery frame and details.
       </p>
 
-      <div id="full-events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      <!-- Interactive Category Filter Bar -->
+      <div id="events-filter-bar" class="flex flex-wrap items-center gap-2.5 mb-12">
+        <button type="button" onclick="filterEventsArchive('all')" data-ev-filter="all" class="ev-filter-btn px-5 py-2.5 rounded-full bg-charcoal text-cream font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          All Initiatives (08)
+        </button>
+        <button type="button" onclick="filterEventsArchive('ai')" data-ev-filter="ai" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          AI &amp; Data
+        </button>
+        <button type="button" onclick="filterEventsArchive('business')" data-ev-filter="business" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          Business &amp; Strategy
+        </button>
+        <button type="button" onclick="filterEventsArchive('tech')" data-ev-filter="tech" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          Tech &amp; Indigenous Innovation
+        </button>
+      </div>
+
+      <div id="full-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </div>
   </section>
 
@@ -1342,8 +1320,7 @@
   ====================================================================== -->
   <section id="view-team" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-dark text-cream">
     <div class="max-w-[1440px] mx-auto">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cream/15 pb-5 mb-12">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">07 // THE PEOPLE BEHIND THE IDEAS</span>
+      <div class="flex flex-wrap items-center justify-end gap-4 border-b border-cream/15 pb-5 mb-12">
         <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-cream/75 hover:text-burnt">← Back to Full Story</button>
       </div>
 
@@ -1389,14 +1366,14 @@
       <div class="mb-24">
         <div class="flex items-center justify-between border-b border-cream/15 pb-4 mb-10">
           <h2 class="font-serif text-3xl sm:text-5xl font-semibold">2026 Core Team</h2>
-          <span class="font-mono text-xs text-burnt uppercase tracking-widest">19 OFFICIAL MEMBERS</span>
+          <span class="font-mono text-xs text-burnt uppercase tracking-widest">20 OFFICIAL MEMBERS</span>
         </div>
 
         <div id="full-2026-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
 
       <!-- 2025 CORE TEAM — 2025–2026 ARCHIVE (VISUALLY DISTINCT WARM CREAM EDITORIAL PANEL) -->
-      <div class="rounded-[2.25rem] bg-blueprint-cream text-ink p-8 sm:p-14 border border-ink/10">
+      <div class="rounded-[2.25rem] bg-blueprint-cream text-ink p-8 sm:p-14 shadow-xl mb-12">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">FOUNDATIONAL LEGACY</span>
@@ -1407,86 +1384,68 @@
 
         <div id="full-2025-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- =====================================================================
-       DEDICATED PAGE VIEW 05: JOIN I.N.D.U.S RISE
-  ====================================================================== -->
-  <section id="view-join" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-dark text-cream">
-    <div class="max-w-4xl mx-auto">
-      <div class="flex items-center justify-between border-b border-cream/15 pb-5 mb-12">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">JOIN I.N.D.U.S RISE CLUB</span>
-        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-cream/75 hover:text-burnt">← Back to Full Story</button>
-      </div>
-
-      <h1 class="font-serif font-semibold text-5xl sm:text-7xl leading-[1.03] mb-6">
-        Have an idea? Give it somewhere to <span class="italic text-burnt font-normal">grow.</span>
-      </h1>
-      <p class="text-lg text-cream/80 leading-relaxed mb-12">
-        Connect with curious minds, explore new opportunities, develop your skills and become part of a community that believes in building the future at Delhi Technical Campus.
-      </p>
-
-      <div class="rounded-3xl border border-dashed border-burnt/60 bg-charcoalSoft p-8 sm:p-12 space-y-6">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-burnt uppercase tracking-widest font-bold">OFFICIAL MEMBERSHIP REGISTRATION FORM PLACEHOLDER</span>
-          <span class="font-mono text-xs text-stone">DTC · 2026</span>
+      <!-- 2024 CORE TEAM — HISTORICAL ARCHIVE -->
+      <div class="rounded-[2.25rem] bg-creamDark text-ink p-8 sm:p-14 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">INAUGURAL COHORT</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mt-1">2024 Core Team</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">12 HISTORICAL MEMBERS</span>
         </div>
 
-        <form onsubmit="handleDedicatedJoinSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-cream/75 mb-2">Full Name</label>
-            <input type="text" required placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-cream/15 text-cream focus:outline-none focus:border-burnt" />
-          </div>
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-cream/75 mb-2">Email Address</label>
-            <input type="email" required placeholder="Enter your email" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-cream/15 text-cream focus:outline-none focus:border-burnt" />
-          </div>
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-cream/75 mb-2">Branch &amp; Year</label>
-            <input type="text" required placeholder="e.g., CSE / AI&ML · 2nd Year" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-cream/15 text-cream focus:outline-none focus:border-burnt" />
-          </div>
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-cream/75 mb-2">Primary Area of Interest</label>
-            <select class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-cream/15 text-cream focus:outline-none focus:border-burnt">
-              <option>Entrepreneurship &amp; Business Development</option>
-              <option>Artificial Intelligence in Business &amp; Management</option>
-              <option>Startups &amp; Innovation</option>
-              <option>Technology &amp; Research</option>
-              <option>Indigenous Innovation &amp; Self-Reliance</option>
-              <option>Leadership &amp; Professional Development</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block font-mono text-xs uppercase tracking-wider text-cream/75 mb-2">What do you want to build with I.N.D.U.S RISE?</label>
-            <textarea rows="3" placeholder="Share an idea, skill, or venture curiosity..." class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-cream/15 text-cream focus:outline-none focus:border-burnt"></textarea>
-          </div>
-          <div class="sm:col-span-2">
-            <button type="submit" class="px-8 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm transition-colors">
-              Submit Membership Interest ↗
-            </button>
-          </div>
-        </form>
-        <p id="dedicated-join-feedback" class="hidden font-mono text-xs text-burnt pt-2"></p>
+        <div id="full-2024-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       EVENT DETAIL MODAL (CLICK ANY EVENT CARD TO INSPECT)
+       EVENT DETAIL POPUP CARD (ENLARGED RATIOS & DEDICATED EVENT PHOTO SPACE)
   ====================================================================== -->
-  <div id="event-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-5" onclick="closeEventModal()">
-    <div class="bg-cream text-ink rounded-3xl max-w-2xl w-full p-7 sm:p-10 relative border border-ink/15 shadow-2xl" onclick="event.stopPropagation()">
-      <button onclick="closeEventModal()" aria-label="Close modal" class="absolute top-6 right-6 w-10 h-10 rounded-full border border-ink/20 hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">
-        ✕
-      </button>
-      <span id="modal-event-meta" class="font-mono text-xs uppercase tracking-widest text-burnt font-bold"></span>
-      <h3 id="modal-event-title" class="font-serif text-3xl sm:text-5xl font-semibold text-ink mt-2 mb-4"></h3>
-      <div class="aspect-[16/8] rounded-2xl border border-dashed border-ink/25 bg-creamDark/60 flex flex-col items-center justify-center p-4 text-center mb-6">
-        <span class="font-mono text-xs uppercase tracking-widest text-ink font-bold">[ OFFICIAL EVENT PHOTOGRAPH PLACEHOLDER ]</span>
-        <span class="text-xs text-stone mt-1">Reserved for verified event photography</span>
+  <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto" onclick="closeEventModal()">
+    <div id="event-modal-card" class="bg-cardWarm text-ink rounded-[2rem] max-w-3xl w-full max-h-[92vh] overflow-y-auto p-7 sm:p-11 relative shadow-2xl my-auto border border-ink/10" onclick="event.stopPropagation()">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <span id="modal-event-meta" class="font-mono text-xs uppercase tracking-widest text-burnt font-bold"></span>
+        <button id="event-modal-close" type="button" onclick="closeEventModal()" aria-label="Close modal" class="shrink-0 w-11 h-11 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors focus:outline-none">
+          ✕
+        </button>
       </div>
-      <p id="modal-event-desc" class="text-base sm:text-lg text-ink/85 leading-relaxed"></p>
+
+      <!-- Dedicated Event Photo Showcase Space Inside Popup (Enlarged 16:9 Stage) -->
+      <div id="modal-event-photo-stage" class="relative w-full aspect-[16/9] min-h-[220px] sm:min-h-[300px] rounded-2xl bg-creamDark/90 border border-ink/10 mb-7 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-cardWarm shadow-sm flex items-center justify-center text-ink/70 mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="8.5" cy="9.5" r="1.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5a1.5 1.5 0 00-2.12 0L6 19" />
+          </svg>
+        </div>
+        <span id="modal-event-photo-label" class="font-mono text-xs uppercase tracking-[0.2em] text-ink/80 font-bold">
+          [ EVENT PHOTO SPACE ]
+        </span>
+        <span class="text-xs sm:text-sm text-stone mt-1.5 max-w-md">
+          Reserved frame for verified I.N.D.U.S RISE event photography
+        </span>
+      </div>
+
+      <h3 id="modal-event-title" class="font-serif text-3xl sm:text-5xl font-semibold text-ink leading-tight mb-4"></h3>
+
+      <div id="modal-event-details" class="flex flex-wrap gap-2.5 mb-6"></div>
+
+      <p id="modal-event-desc" class="text-base sm:text-xl text-ink/85 leading-relaxed"></p>
+
+      <!-- Interactive Prev / Next Event Switcher Inside Popup -->
+      <div class="mt-9 pt-6 border-t border-ink/10 flex items-center justify-between gap-3">
+        <button type="button" onclick="navigateEventModal(-1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          ← Prev Event
+        </button>
+        <span id="modal-event-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 08</span>
+        <button type="button" onclick="navigateEventModal(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          Next Event →
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1702,6 +1661,7 @@
     const eventsData = [
       {
         num: "01",
+        filterKey: "ai",
         date: "26 September 2026",
         category: "AI & Entrepreneurship",
         title: "PROMPT & PROFIT",
@@ -1709,6 +1669,7 @@
       },
       {
         num: "02",
+        filterKey: "ai",
         date: "Official Event",
         category: "Data Analytics & Technology",
         title: "DATAVERSE – Where Data Decides",
@@ -1716,6 +1677,7 @@
       },
       {
         num: "03",
+        filterKey: "tech",
         date: "2026 Edition",
         category: "Technology & Innovation",
         title: "VERTEX 2K26",
@@ -1723,6 +1685,7 @@
       },
       {
         num: "04",
+        filterKey: "business",
         date: "Official Bootcamp",
         category: "Business, Finance & Entrepreneurship",
         title: "ARTHASHASTRA BOOTCAMP",
@@ -1730,6 +1693,7 @@
       },
       {
         num: "05",
+        filterKey: "business",
         date: "Workshop & Quiz",
         category: "Entrepreneurship & Business Strategy",
         title: "INDUS VISIONARY – Forge the Future",
@@ -1737,6 +1701,7 @@
       },
       {
         num: "06",
+        filterKey: "tech",
         date: "National Exposure",
         category: "Defence Technology & Innovation",
         title: "DEFCONNECT 4.0",
@@ -1744,6 +1709,7 @@
       },
       {
         num: "07",
+        filterKey: "tech",
         date: "Tech Exposure",
         category: "Emerging Technology & Indigenous Manufacturing",
         title: "DRONE EXPO",
@@ -1751,6 +1717,7 @@
       },
       {
         num: "08",
+        filterKey: "tech",
         date: "Applied Projects",
         category: "Innovation & Engineering",
         title: "HACKATHONS & COLLABORATIVE PROJECTS",
@@ -1759,25 +1726,26 @@
     ];
 
     const team2026Data = [
-      { name: "Akshit Panwar", role: "President", phone: "9717874300", email: "akshitpanwar1304@gmail.com" },
-      { name: "Divyansh Sharma", role: "Vice President", phone: "7906070919", email: "divyansh.sharma07112007@gmail.com" },
-      { name: "Dwij Jalali", role: "Operations Head", phone: "9599093677", email: "dwij_csecs25@delhitechnicalcampus.ac.in" },
-      { name: "Saina Das Adhikari", role: "Operations Head", phone: "9667789822", email: "saina.adhikari8@gmail.com" },
-      { name: "Manish Yadav", role: "Event Manager", phone: "7056251012", email: "manishbhatotiaa@gmail.com" },
-      { name: "Shrishti", role: "Event Manager", phone: "9643356050", email: "shrishti_csecs25@delhitechnicalcampus.ac.in" },
-      { name: "Satyapriya Sinha", role: "Public Speaker", phone: "8929588619", email: "satyapriya_aiml25@delhitechnicalcampus.ac.in" },
-      { name: "Harshita", role: "Public Speaker", phone: "9654135478", email: "harshita.pari08@gmail.com" },
-      { name: "Adhya Kulshreshtha", role: "PR & Outreach", phone: "76698 77705", email: "adhya_cse25@delhitechnicalcampus.ac.in" },
-      { name: "Vivan Mittal", role: "Treasurer", phone: "9725873534", email: "vivan_csecs25@delhitechnicalcampus.ac.in" },
-      { name: "Saksham Beniwal", role: "GenAI Lead", phone: "8192920303", email: "imsakshambeniwal@gmail.com" },
-      { name: "Manasvi Chugh", role: "AI Systems Lead", phone: "9711149903", email: "manasviii007@gmail.com" },
-      { name: "Riya Arora", role: "Data Science Lead", phone: "8447995032", email: "arora11riya@gmail.com" },
-      { name: "Akshay Kumar", role: "Social Media Lead", phone: "9310435114", email: "akshaykkumar2006@gmail.com" },
-      { name: "Srishti Gupta", role: "Graphic Designer", phone: "9958902655", email: "guptasrishti325@gmail.com" },
-      { name: "Lakshay Rajoria", role: "Content Creation Lead", phone: "7303624797", email: "lakshyarajoria2006@gmail.com" },
-      { name: "Yashika", role: "Graphic Designer", phone: "99997 88115", email: "yashikat.230807@gmail.com" },
-      { name: "Priya", role: "Photographer", phone: "70111 93821", email: "r.priyasways123@gmail.com" },
-      { name: "Prisha", role: "Video Editor", phone: "98689 90650", email: null }
+      { name: "Akshit Panwar", role: "President", phone: "9717874300", email: "akshitpanwar1304@gmail.com", linkedin: "https://www.linkedin.com/in/akshit-panwar-204128381?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+      { name: "Divyansh Sharma", role: "Vice President", phone: "7906070919", email: "divyansh.sharma07112007@gmail.com", linkedin: "https://www.linkedin.com/in/divyansh-sharma-69717821a/" },
+      { name: "Dwij Jalali", role: "Operations Head", phone: "9599093677", email: "dwij_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/dwij-jalali-99a6a12a2?utm_source=share_via&utm_content=profile&utm_medium=member_ios" },
+      { name: "Saina Das Adhikari", role: "Operations Head", phone: "9667789822", email: "saina.adhikari8@gmail.com", linkedin: null },
+      { name: "Manish Yadav", role: "Event Manager", phone: "7056251012", email: "manishbhatotiaa@gmail.com", linkedin: "https://www.linkedin.com/in/manish-yadav-704a72368?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+      { name: "Shrishti", role: "Event Manager", phone: "9643356050", email: "shrishti_csecs25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/shrishti-b74465380?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" },
+      { name: "Satyapriya Sinha", role: "Public Speaker", phone: "8929588619", email: "satyapriya_aiml25@delhitechnicalcampus.ac.in", linkedin: "https://www.linkedin.com/in/satyapriya-sinha-00686b386/" },
+      { name: "Harshita", role: "Public Speaker", phone: "9654135478", email: "harshita.pari08@gmail.com", linkedin: "https://www.linkedin.com/in/harshita-b0258a381?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+      { name: "Adhya Kulshreshtha", role: "PR & Outreach", phone: "76698 77705", email: "adhya_cse25@delhitechnicalcampus.ac.in", linkedin: null },
+      { name: "Vivan Mittal", role: "Treasurer", phone: "9725873534", email: "vivan_csecs25@delhitechnicalcampus.ac.in", linkedin: null },
+      { name: "Saksham Beniwal", role: "GenAI Lead", phone: "8192920303", email: "imsakshambeniwal@gmail.com", linkedin: null },
+      { name: "Manasvi Chugh", role: "AI Systems Lead", phone: "9711149903", email: "manasviii007@gmail.com", linkedin: "https://www.linkedin.com/in/manasvi-chugh-5b0729364/" },
+      { name: "Riya Arora", role: "Data Science Lead", phone: "8447995032", email: "arora11riya@gmail.com", linkedin: "https://www.linkedin.com/in/riya-arora-a84112381" },
+      { name: "Akshay Kumar", role: "Social Media Lead", phone: "9310435114", email: "akshaykkumar2006@gmail.com", linkedin: null },
+      { name: "Srishti Gupta", role: "Graphic Designer", phone: "9958902655", email: "guptasrishti325@gmail.com", linkedin: null },
+      { name: "Lakshay Rajoria", role: "Content Creation Lead", phone: "7303624797", email: "lakshyarajoria2006@gmail.com", linkedin: null },
+      { name: "Yashika Titoria", role: "Graphic Designer", phone: "99997 88115", email: "yashikat.230807@gmail.com", linkedin: null },
+      { name: "Priya Rani", role: "Photographer", phone: "70111 93821", email: "r.priyasways123@gmail.com", linkedin: null },
+      { name: "Prisha Dewan", role: "Video Editor", phone: "98689 90650", email: null, linkedin: null },
+      { name: "Aksh Rastogi", role: "Community Manager", phone: "9999783520", email: "akshrastogi.100@gmail.com", linkedin: null }
     ];
 
     const team2025Data = [
@@ -1791,38 +1759,53 @@
       { name: "Shubham Yadav", role: "Photographer / Videographer" }
     ];
 
+    const team2024Data = [
+      { name: "Piyush Nayak", role: "President" },
+      { name: "Shital Kashyap", role: "Vice President" },
+      { name: "Gaurav Dubey", role: "Business Analytic" },
+      { name: "Ashutosh Chourasiya", role: "Marketing Team" },
+      { name: "Arjun Aggarwal", role: "Finance Team" },
+      { name: "Aditya Tomar", role: "Research Team" },
+      { name: "Vivek Thapa", role: "Technical Team" },
+      { name: "MD Ziya", role: "Social Media Team" },
+      { name: "Vanshika Singhwal", role: "Executive Team" },
+      { name: "Diksha", role: "Executive Team" },
+      { name: "Anchal Tiwari", role: "PR & Outreach" },
+      { name: "Alok", role: "PR & Outreach" }
+    ];
+
     // ---------------------------------------------------------
     // 2. RENDER FOCUS AREAS, EVENTS & TEAM
     // ---------------------------------------------------------
     const aboutLenses = [
       {
-        badge: "[ PHOTOGRAPH PLACEHOLDER · CAMPUS ECOSYSTEM ]",
+        badge: "ECOSYSTEM ARCHITECTURE · DTC",
         caption: "Where creativity meets opportunity and ideas transform into meaningful action at Delhi Technical Campus.",
         svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.3" />
+          <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.22" />
           <path d="M26 82 L62 56 L94 66 L146 28" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
           <path d="M134 28 H146 V40" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
           <circle cx="62" cy="56" r="4" fill="#D9541E" />
-          <circle cx="94" cy="66" r="4" fill="#161513" />
+          <circle cx="94" cy="66" r="4" fill="#24211E" />
           <circle cx="146" cy="28" r="4.5" fill="#D9541E" />
         </svg>`
       },
       {
-        badge: "[ PHOTOGRAPH PLACEHOLDER · WORKSHOPS & VENTURES ]",
+        badge: "WORKSHOPS & VENTURES · DTC",
         caption: "Interactive workshops, competitions, and industry interactions turning student aspirations into achievements.",
         svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="56" cy="55" r="26" stroke="#161513" stroke-opacity="0.55" />
+          <circle cx="56" cy="55" r="26" stroke="#24211E" stroke-opacity="0.45" />
           <circle cx="90" cy="55" r="26" stroke="#D9541E" stroke-width="2" />
-          <circle cx="124" cy="55" r="26" stroke="#161513" stroke-opacity="0.55" />
+          <circle cx="124" cy="55" r="26" stroke="#24211E" stroke-opacity="0.45" />
           <circle cx="90" cy="55" r="6" fill="#D9541E" />
         </svg>`
       },
       {
-        badge: "[ PHOTOGRAPH PLACEHOLDER · SELF-RELIANT INDIA ]",
+        badge: "SELF-RELIANT INDIA · DTC",
         caption: "Nurturing confident innovators and responsible leaders contributing to India's technological and economic growth.",
         svg: `<svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
           <polygon points="90,14 148,92 32,92" stroke="#D9541E" stroke-width="2" fill="#D9541E" fill-opacity="0.1" />
-          <line x1="90" y1="14" x2="90" y2="92" stroke="#161513" stroke-dasharray="3 3" />
+          <line x1="90" y1="14" x2="90" y2="92" stroke="#24211E" stroke-opacity="0.5" stroke-dasharray="3 3" />
           <circle cx="90" cy="58" r="8" fill="#D9541E" />
         </svg>`
       }
@@ -1836,19 +1819,19 @@
       document.querySelectorAll(".about-lens-tab").forEach((btn, i) => {
         if (i === index) {
           btn.classList.add("bg-charcoal", "text-cream");
-          btn.classList.remove("bg-cream", "text-ink/75", "border", "border-ink/10");
+          btn.classList.remove("bg-cardWarm", "text-ink/75");
         } else {
           btn.classList.remove("bg-charcoal", "text-cream");
-          btn.classList.add("bg-cream", "text-ink/75", "border", "border-ink/10");
+          btn.classList.add("bg-cardWarm", "text-ink/75");
         }
       });
 
       canvas.innerHTML = `
         ${lens.svg}
-        <span class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">
           ${lens.badge}
         </span>
-        <span class="text-xs text-stone mt-1 max-w-xs">
+        <span class="text-xs text-stone mt-1.5 max-w-xs leading-relaxed">
           ${lens.caption}
         </span>
       `;
@@ -1920,8 +1903,8 @@
         `;
       } else {
         graphicEl.innerHTML = `
-          <div class="w-full p-5 rounded-2xl bg-charcoal border border-burnt/35 text-left space-y-2">
-            <span class="font-mono text-[10px] uppercase tracking-widest text-burnt font-bold">ECOSYSTEM SYNERGY</span>
+          <div class="w-full p-5 rounded-2xl bg-charcoal border border-cream/10 text-left space-y-2">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-burnt font-bold">CROSS-PILLAR SYNERGY</span>
             <p class="text-xs sm:text-sm text-cream/85 leading-relaxed">${item.synergyNote}</p>
           </div>
         `;
@@ -1942,34 +1925,18 @@
       renderFocusStageVisual();
     }
 
-    function stepFocusPillar(delta) {
-      const next = (activeFocusIndex + delta + focusAreasData.length) % focusAreasData.length;
-      activateFocusPillar(next);
+    function stepFocusPillar(step) {
+      const nextIdx = (activeFocusIndex + step + focusAreasData.length) % focusAreasData.length;
+      activateFocusPillar(nextIdx);
     }
 
-    function activateFocusPillar(index) {
-      const item = focusAreasData[index];
+    function activateFocusPillar(idx) {
+      const item = focusAreasData[idx];
       if (!item) return;
-      activeFocusIndex = index;
-
-      document.getElementById("focus-stage-index").textContent = `PILLAR ${item.num} / 06`;
-      document.getElementById("focus-stage-tag").textContent = item.tag;
-      document.getElementById("focus-stage-title").textContent = item.title;
-      document.getElementById("focus-stage-desc").textContent = item.desc;
-      renderFocusStageVisual();
-
-      document.querySelectorAll(".focus-dot").forEach((dot, i) => {
-        if (i === index) {
-          dot.classList.add("bg-burnt", "scale-125");
-          dot.classList.remove("bg-cream/25");
-        } else {
-          dot.classList.remove("bg-burnt", "scale-125");
-          dot.classList.add("bg-cream/25");
-        }
-      });
+      activeFocusIndex = idx;
 
       document.querySelectorAll(".focus-row").forEach((row, i) => {
-        if (i === index) {
+        if (i === idx) {
           row.classList.add("border-burnt", "bg-charcoalSoft");
           row.classList.remove("border-cream/10", "bg-charcoalSoft/40");
         } else {
@@ -1977,95 +1944,221 @@
           row.classList.add("border-cream/10", "bg-charcoalSoft/40");
         }
       });
+
+      document.querySelectorAll(".focus-dot").forEach((dot, i) => {
+        if (i === idx) {
+          dot.classList.add("bg-burnt", "w-5");
+          dot.classList.remove("bg-cream/25", "w-2");
+        } else {
+          dot.classList.remove("bg-burnt", "w-5");
+          dot.classList.add("bg-cream/25", "w-2");
+        }
+      });
+
+      const idxEl = document.getElementById("focus-stage-index");
+      const tagEl = document.getElementById("focus-stage-tag");
+      const titleEl = document.getElementById("focus-stage-title");
+      const descEl = document.getElementById("focus-stage-desc");
+
+      if (idxEl) idxEl.textContent = `PILLAR ${item.num} / 06`;
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      renderFocusStageVisual();
     }
 
-    function renderEvents() {
-      const horizontalTrack = document.getElementById("events-horizontal-track");
-      const fullGrid = document.getElementById("full-events-grid");
+    let activeEventFilter = "all";
 
-      const createCardHTML = (ev, idx, isHorizontal) => `
+    function createEventCardHTML(ev, idx, isHorizontal) {
+      return `
         <article
+          role="button"
+          tabindex="0"
           onclick="openEventModal(${idx})"
-          data-cursor="VIEW"
-          class="event-wave-card group cursor-pointer rounded-3xl border border-ink/15 hover:border-burnt bg-cream p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-sm ${
-            isHorizontal ? "w-[320px] sm:w-[410px] shrink-0" : "w-full"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventModal(${idx});}"
+          data-cursor="OPEN"
+          class="event-wave-card group cursor-pointer rounded-3xl bg-cardWarm p-5 sm:p-6 flex flex-col justify-between shadow-sm select-none focus:outline-none ${
+            isHorizontal ? "w-[310px] sm:w-[400px] shrink-0 snap-center" : "w-full"
           }"
         >
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
+            <!-- Dedicated Event Photo Space -->
+            <div class="relative w-full aspect-[16/10] rounded-2xl bg-creamDark/90 mb-5 overflow-hidden flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-10 h-10 rounded-xl bg-cardWarm/90 shadow-sm flex items-center justify-center text-ink/65 group-hover:scale-110 transition-transform duration-500 mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5a1.5 1.5 0 00-2.12 0L6 19" />
+                </svg>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/75 font-bold">
+                [ EVENT PHOTO SPACE ]
+              </span>
+              <span class="font-mono text-[9px] text-stone mt-0.5">${ev.num} · ${ev.date}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="font-mono text-xs font-bold text-burnt">${ev.num} // ${ev.date}</span>
               <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[10px] uppercase tracking-wider text-ink/80">
                 ${ev.category}
               </span>
             </div>
 
-            <!-- Event Photograph Placeholder with Mask Hover Scale -->
-            <div class="aspect-[16/9] rounded-2xl border border-dashed border-ink/25 bg-creamDark/70 mb-6 flex flex-col items-center justify-center p-4 text-center overflow-hidden group-hover:border-burnt/60 transition-colors">
-              <div class="transition-transform duration-500 group-hover:scale-105">
-                <span class="block font-mono text-[11px] font-bold uppercase tracking-widest text-ink/75">
-                  [ PHOTO PLACEHOLDER · EVENT ${ev.num} ]
-                </span>
-                <span class="block text-[11px] text-stone mt-1">
-                  Official event photography pending upload
-                </span>
-              </div>
-            </div>
-
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink group-hover:text-burnt transition-colors mb-3">
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink group-hover:text-burnt transition-colors mb-2.5">
               ${ev.title}
             </h3>
-            <p class="text-sm text-ink/80 leading-relaxed">
+            <p class="text-sm text-ink/80 leading-relaxed line-clamp-3">
               ${ev.desc}
             </p>
           </div>
 
-          <div class="pt-5 mt-6 border-t border-ink/10 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-ink group-hover:text-burnt">
-            <span>Inspect Event Brief</span>
-            <span>↗</span>
+          <div class="pt-4 mt-5 border-t border-ink/10 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-ink">
+            <span>Open Event Card</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
           </div>
         </article>
       `;
+    }
+
+    function filterEventsArchive(filterKey) {
+      activeEventFilter = filterKey;
+      document.querySelectorAll(".ev-filter-btn").forEach((btn) => {
+        if (btn.dataset.evFilter === filterKey) {
+          btn.classList.add("bg-charcoal", "text-cream");
+          btn.classList.remove("bg-cardWarm", "text-ink/80");
+        } else {
+          btn.classList.remove("bg-charcoal", "text-cream");
+          btn.classList.add("bg-cardWarm", "text-ink/80");
+        }
+      });
+
+      const fullGrid = document.getElementById("full-events-grid");
+      if (!fullGrid) return;
+
+      const filtered = eventsData
+        .map((ev, idx) => ({ ev, idx }))
+        .filter(({ ev }) => filterKey === "all" || ev.filterKey === filterKey);
+
+      fullGrid.innerHTML = filtered.map(({ ev, idx }) => createEventCardHTML(ev, idx, false)).join("");
+
+      if (typeof gsap !== "undefined") {
+        gsap.fromTo(
+          fullGrid.querySelectorAll(".event-wave-card"),
+          { y: 20, scale: 0.94, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.42, stagger: 0.05, ease: "back.out(1.35)" }
+        );
+      }
+    }
+
+    function renderEvents() {
+      const horizontalTrack = document.getElementById("events-horizontal-track");
+      const fullGrid = document.getElementById("full-events-grid");
 
       if (horizontalTrack) {
-        horizontalTrack.innerHTML = eventsData.map((ev, i) => createCardHTML(ev, i, true)).join("");
+        horizontalTrack.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, true)).join("");
       }
       if (fullGrid) {
-        fullGrid.innerHTML = eventsData.map((ev, i) => createCardHTML(ev, i, false)).join("");
+        fullGrid.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, false)).join("");
       }
 
       const wrapper = document.getElementById("events-horizontal-wrapper");
       const bar = document.getElementById("events-track-bar");
       if (wrapper && bar) {
-        wrapper.addEventListener("scroll", () => {
+        const updateGalleryPopFocus = () => {
           const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
           const pct = maxScroll > 0 ? Math.min(100, Math.max(12, (wrapper.scrollLeft / maxScroll) * 100)) : 12;
           bar.style.width = `${pct}%`;
-        });
+
+          // Pop-out focus transition for cards near the horizontal viewport center
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const centerX = wrapperRect.left + wrapperRect.width * 0.42;
+          const cards = wrapper.querySelectorAll(".event-wave-card");
+          cards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const cardCenter = rect.left + rect.width / 2;
+            const dist = Math.abs(centerX - cardCenter);
+            if (dist < rect.width * 0.62) {
+              card.classList.add("is-popped");
+            } else {
+              card.classList.remove("is-popped");
+            }
+          });
+        };
+
+        wrapper.addEventListener("scroll", updateGalleryPopFocus, { passive: true });
+        setTimeout(updateGalleryPopFocus, 120);
       }
     }
 
     function scrollEventsTrack(direction) {
       const wrapper = document.getElementById("events-horizontal-wrapper");
       if (!wrapper) return;
-      wrapper.scrollBy({ left: direction * 430, behavior: "smooth" });
+      wrapper.scrollBy({ left: direction * 410, behavior: "smooth" });
     }
+
+    let lastFocusedBeforeModal = null;
+    let savedScrollPosition = 0;
+    let currentEventModalIndex = 0;
 
     function openEventModal(index) {
       const ev = eventsData[index];
       if (!ev) return;
-      document.getElementById("modal-event-meta").textContent = `${ev.num} · ${ev.date} · ${ev.category}`;
-      document.getElementById("modal-event-title").textContent = ev.title;
-      document.getElementById("modal-event-desc").textContent = ev.desc;
+      currentEventModalIndex = index;
+
       const modal = document.getElementById("event-modal");
+      const wasAlreadyOpen = modal && !modal.classList.contains("hidden");
+      if (!wasAlreadyOpen) {
+        lastFocusedBeforeModal = document.activeElement;
+        savedScrollPosition = window.scrollY;
+      }
+
+      document.getElementById("modal-event-meta").textContent = `${ev.num} // ${ev.date}`;
+      document.getElementById("modal-event-photo-label").textContent = `[ EVENT PHOTO SPACE — ${ev.title} ]`;
+      document.getElementById("modal-event-title").textContent = ev.title;
+      document.getElementById("modal-event-details").innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-ink/85">${ev.category}</span>
+        <span class="px-3 py-1 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-stone">I.N.D.U.S RISE · DTC</span>
+      `;
+      document.getElementById("modal-event-desc").textContent = ev.desc;
+      document.getElementById("modal-event-counter").textContent = `${ev.num} / 08`;
+
+      const card = document.getElementById("event-modal-card");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+
+      if (typeof gsap !== "undefined" && card) {
+        gsap.fromTo(
+          card,
+          { y: 30, scale: 0.9, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }
+        );
+      }
+      const closeBtn = document.getElementById("event-modal-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function navigateEventModal(step) {
+      const nextIdx = (currentEventModalIndex + step + eventsData.length) % eventsData.length;
+      openEventModal(nextIdx);
     }
 
     function closeEventModal() {
       const modal = document.getElementById("event-modal");
+      if (!modal || modal.classList.contains("hidden")) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      window.scrollTo({ top: savedScrollPosition, behavior: "instant" });
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+      }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeEventModal();
+        closeTeamModal();
+      }
+    });
 
     function getInitials(name) {
       return name
@@ -2110,6 +2203,7 @@
       const homeSpotEl = document.getElementById("home-team-spotlight");
       const grid2026 = document.getElementById("full-2026-team-grid");
       const grid2025 = document.getElementById("full-2025-team-grid");
+      const grid2024 = document.getElementById("full-2024-team-grid");
       const masks = ["team-mask-arch", "team-mask-chamfer", "team-mask-pill"];
 
       // Homepage Section 07 Executive Spotlight (Top 6 Leads)
@@ -2124,7 +2218,7 @@
               <div
                 onclick="openTeamModal(${idx})"
                 data-cursor="INSPECT"
-                class="tilt-card group rounded-3xl border border-cream/15 hover:border-burnt bg-[#1A1816] p-6 sm:p-7 cursor-pointer flex flex-col justify-between transition-all duration-300 shadow-lg ${idx % 2 === 1 ? "lg:translate-y-6" : ""}"
+                class="tilt-card group rounded-3xl border border-cream/15 hover:border-cream/35 bg-[#1A1816] p-6 sm:p-7 cursor-pointer flex flex-col justify-between transition-all duration-300 shadow-lg ${idx % 2 === 1 ? "lg:translate-y-6" : ""}"
               >
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-5">
@@ -2132,7 +2226,7 @@
                     <span class="px-3 py-1 rounded-full bg-cream/5 border border-cream/10 font-mono text-[10px] text-cream/80 uppercase tracking-wider">${member.role}</span>
                   </div>
 
-                  <div class="${maskClass} relative aspect-[4/3] bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-burnt/60 p-5 mb-6 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
+                  <div class="${maskClass} relative aspect-[4/3] bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-cream/35 p-5 mb-6 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
                     ${getMemberPortraitArt(initials, idx)}
                   </div>
 
@@ -2165,7 +2259,7 @@
                 onclick="openTeamModal(${idx})"
                 onmouseenter="selectTeamMember(${idx})"
                 data-cursor="OPEN"
-                class="tilt-card group rounded-3xl border border-cream/15 hover:border-burnt bg-[#1A1816] p-5 sm:p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between shadow-md"
+                class="tilt-card group rounded-3xl border border-cream/15 hover:border-cream/35 bg-[#1A1816] p-5 sm:p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between shadow-md"
               >
                 <div>
                   <div class="flex items-center justify-between mb-4">
@@ -2174,7 +2268,7 @@
                   </div>
 
                   <!-- Creative Asymmetric Portrait Placeholder -->
-                  <div class="${maskClass} relative aspect-square bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-burnt/60 p-4 mb-5 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
+                  <div class="${maskClass} relative aspect-square bg-gradient-to-br from-[#231E1A] via-[#151311] to-[#0D0A08] border border-cream/15 group-hover:border-cream/35 p-4 mb-5 flex flex-col items-center justify-center text-center overflow-hidden transition-colors">
                     ${getMemberPortraitArt(initials, idx)}
                   </div>
 
@@ -2195,6 +2289,11 @@
                       ? `<a href="mailto:${member.email}" onclick="event.stopPropagation()" class="block font-sans text-cream/70 hover:text-burnt truncate transition-colors">✉ ${member.email}</a>`
                       : `<span class="block font-mono text-[11px] text-cream/45">✉ Email: Not provided</span>`
                   }
+                  ${
+                    member.linkedin
+                      ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-cream/75 hover:text-burnt transition-colors pt-0.5">in LinkedIn ↗</a>`
+                      : `<span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-cream/40 pt-0.5">in LinkedIn: Not provided</span>`
+                  }
                 </div>
               </div>
             `;
@@ -2206,7 +2305,7 @@
         grid2025.innerHTML = team2025Data
           .map(
             (member, idx) => `
-            <div class="p-6 rounded-2xl border border-ink/15 bg-creamDark/65 flex flex-col justify-between">
+            <div class="p-6 rounded-2xl bg-cardWarm shadow-sm flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
                   <span class="font-mono text-[10px] uppercase tracking-widest text-stone">2025–2026 // 0${idx + 1}</span>
@@ -2219,7 +2318,32 @@
                 <p class="font-mono text-xs uppercase tracking-wider text-burnt mt-1">${member.role}</p>
               </div>
               <p class="font-mono text-[10px] uppercase tracking-widest text-stone mt-5 pt-3 border-t border-ink/10">
-                [ ARCHIVE PHOTO PLACEHOLDER ]
+                2025–2026 TENURE
+              </p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      if (grid2024) {
+        grid2024.innerHTML = team2024Data
+          .map(
+            (member, idx) => `
+            <div class="p-6 rounded-2xl bg-cardWarm/90 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-stone">2024 // ${String(idx + 1).padStart(2, "0")}</span>
+                  <span class="w-2 h-2 rounded-full bg-ink/40"></span>
+                </div>
+                <div class="w-14 h-14 rounded-full bg-creamDark text-ink border border-ink/15 font-serif text-xl font-semibold flex items-center justify-center mb-4">
+                  ${getInitials(member.name)}
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-ink">${member.name}</h3>
+                <p class="font-mono text-xs uppercase tracking-wider text-burnt mt-1">${member.role}</p>
+              </div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-stone mt-5 pt-3 border-t border-ink/10">
+                2024 CORE TEAM
               </p>
             </div>
           `
@@ -2231,6 +2355,14 @@
     }
 
     let currentTeamModalIndex = 0;
+
+    function getLinkedInBadgeHTML(linkedinUrl, isModal) {
+      const iconSVG = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>`;
+      if (linkedinUrl) {
+        return `<a href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 ${isModal ? "px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40" : ""} text-cream/90 hover:text-burnt transition-colors">${iconSVG} <span>LinkedIn Profile ↗</span></a>`;
+      }
+      return `<span class="inline-flex items-center gap-2 ${isModal ? "px-4 py-2 rounded-xl bg-charcoal border border-cream/10" : ""} text-stone">${iconSVG} <span>LinkedIn: Not provided</span></span>`;
+    }
 
     function selectTeamMember(idx) {
       const m = team2026Data[idx];
@@ -2253,6 +2385,7 @@
         spotContacts.innerHTML = `
           <a href="tel:${cleanTel}" class="block text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
           ${emailHTML}
+          <div class="pt-0.5">${getLinkedInBadgeHTML(m.linkedin, false)}</div>
         `;
       }
     }
@@ -2271,14 +2404,15 @@
       document.getElementById("team-modal-avatar").innerHTML = getMemberPortraitArt(initials, idx);
 
       const emailHTML = m.email
-        ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-burnt text-cream/90 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
+        ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream/90 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
         : `<span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/10 text-stone">✉ Email: Not provided</span>`;
 
       document.getElementById("team-modal-contacts").innerHTML = `
         <div>
-          <a href="tel:${cleanTel}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-burnt text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
+          <a href="tel:${cleanTel}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
         </div>
         <div>${emailHTML}</div>
+        <div>${getLinkedInBadgeHTML(m.linkedin, true)}</div>
       `;
 
       const modal = document.getElementById("team-member-modal");
@@ -2315,23 +2449,29 @@
     };
 
     function performViewSwap(viewName) {
-      document.querySelectorAll(".page-view").forEach((el) => el.classList.add("hidden"));
+      // Ensure mobile menu drawer & transition curtain never remain stuck open
+      const drawer = document.getElementById("mobile-menu-drawer");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      if (drawer && !drawer.classList.contains("hidden")) {
+        drawer.classList.add("hidden");
+        if (openIcon) openIcon.classList.remove("hidden");
+        if (closeIcon) closeIcon.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".page-view").forEach((el) => {
+        el.classList.add("hidden");
+        el.style.opacity = "1";
+        el.style.visibility = "visible";
+      });
+
       const target = document.getElementById(`view-${viewName}`);
       if (target) {
         target.classList.remove("hidden");
+        target.style.opacity = "1";
+        target.style.visibility = "visible";
+        target.style.transform = "none";
         window.scrollTo({ top: 0, behavior: "instant" });
-        if (typeof gsap !== "undefined") {
-          gsap.fromTo(target, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" });
-        }
-      }
-
-      const sideDots = document.getElementById("side-section-dots");
-      if (sideDots) {
-        if (viewName === "home") {
-          sideDots.classList.remove("xl:hidden");
-        } else {
-          sideDots.classList.add("xl:hidden");
-        }
       }
 
       document.querySelectorAll(".nav-link").forEach((btn) => {
@@ -2348,72 +2488,78 @@
       const navbar = document.getElementById("main-navbar");
       if (viewName === "about" || viewName === "events") {
         navbar.classList.remove("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.add("bg-[#F6F2EA]/90", "text-ink", "border-ink/10");
+        navbar.classList.add("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
       } else {
         navbar.classList.add("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.remove("bg-[#F6F2EA]/90", "text-ink", "border-ink/10");
+        navbar.classList.remove("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
       }
 
       if (window.ScrollTrigger) {
-        setTimeout(() => ScrollTrigger.refresh(), 120);
+        setTimeout(() => ScrollTrigger.refresh(), 100);
+      }
+
+      if (viewName === "events") {
+        const archiveCards = document.querySelectorAll("#full-events-grid .event-wave-card");
+        if (archiveCards.length && typeof gsap !== "undefined") {
+          gsap.fromTo(
+            archiveCards,
+            { y: 26, scale: 0.93, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.52, stagger: 0.06, ease: "back.out(1.4)", clearProps: "transform" }
+          );
+        }
       }
     }
 
-    function switchView(viewName, afterSwapCallback) {
+    function switchView(viewName) {
+      if (viewName === "join") {
+        const homeView = document.getElementById("view-home");
+        if (homeView && homeView.classList.contains("hidden")) {
+          performViewSwap("home");
+          setTimeout(() => scrollToSection("join-section"), 120);
+        } else {
+          scrollToSection("join-section");
+        }
+        return;
+      }
+
       const curtain = document.getElementById("page-transition-curtain");
       const label = document.getElementById("page-transition-label");
       if (label) label.textContent = viewLabels[viewName] || "I.N.D.U.S RISE";
 
       if (curtain && typeof gsap !== "undefined") {
-        curtain.style.pointerEvents = "auto";
+        gsap.killTweensOf(curtain);
         gsap.to(curtain, {
           opacity: 1,
-          duration: 0.24,
-          ease: "power2.inOut",
+          duration: 0.22,
+          ease: "power2.out",
           onComplete: () => {
             performViewSwap(viewName);
-            if (typeof afterSwapCallback === "function") afterSwapCallback();
             gsap.to(curtain, {
               opacity: 0,
               duration: 0.32,
-              delay: 0.05,
-              ease: "power2.out",
-              onComplete: () => {
-                curtain.style.pointerEvents = "none";
-              }
+              delay: 0.06,
+              ease: "power2.inOut"
             });
           }
         });
       } else {
         performViewSwap(viewName);
-        if (typeof afterSwapCallback === "function") afterSwapCallback();
-      }
-    }
-
-    function smoothScrollToElement(el) {
-      if (!el) return;
-      const targetY = el.getBoundingClientRect().top + window.scrollY - 68;
-      if (typeof gsap !== "undefined") {
-        const proxy = { y: window.scrollY };
-        gsap.to(proxy, {
-          y: targetY,
-          duration: 0.95,
-          ease: "power3.inOut",
-          onUpdate: () => window.scrollTo(0, proxy.y)
-        });
-      } else {
-        el.scrollIntoView({ behavior: "smooth" });
       }
     }
 
     function scrollToSection(sectionId) {
       const homeView = document.getElementById("view-home");
-      if (homeView.classList.contains("hidden")) {
-        switchView("home", () => {
-          setTimeout(() => smoothScrollToElement(document.getElementById(sectionId)), 80);
-        });
-      } else {
-        smoothScrollToElement(document.getElementById(sectionId));
+      if (homeView && homeView.classList.contains("hidden")) {
+        performViewSwap("home");
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+        return;
+      }
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -2421,160 +2567,165 @@
       const drawer = document.getElementById("mobile-menu-drawer");
       const openIcon = document.getElementById("menu-icon-open");
       const closeIcon = document.getElementById("menu-icon-close");
-      drawer.classList.toggle("hidden");
-      openIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
+      if (!drawer) return;
+      const isHidden = drawer.classList.contains("hidden");
+      if (isHidden) {
+        drawer.classList.remove("hidden");
+        if (openIcon) openIcon.classList.add("hidden");
+        if (closeIcon) closeIcon.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+        if (openIcon) openIcon.classList.remove("hidden");
+        if (closeIcon) closeIcon.classList.add("hidden");
+      }
     }
 
-    function handleInterestSubmit(e) {
-      e.preventDefault();
-      const fb = document.getElementById("home-join-feedback");
-      fb.textContent = "✓ Interest recorded. Official Delhi Technical Campus registration link will be shared upon cohort launch.";
-      fb.classList.remove("hidden");
-      e.target.reset();
-    }
-
-    function handleDedicatedJoinSubmit(e) {
-      e.preventDefault();
-      const fb = document.getElementById("dedicated-join-feedback");
-      fb.textContent = "✓ Thank you! Your interest in I.N.D.U.S RISE CLUB has been logged for the official registration portal.";
-      fb.classList.remove("hidden");
-      e.target.reset();
+    function handleInterestSubmit(event) {
+      event.preventDefault();
+      const feedback = document.getElementById("home-join-feedback");
+      if (feedback) {
+        feedback.textContent = "✓ Interest recorded for Delhi Technical Campus cohort intake.";
+        feedback.classList.remove("hidden");
+      }
+      event.target.reset();
     }
 
     // ---------------------------------------------------------
-    // 4. PURPOSEFUL THREE.JS 3D SCULPTURES (4-MEDALLION CONSTELLATION NETWORK & VISION)
+    // 4. THREE.JS 3D SCENES (HERO 4-MEDALLION CONSTELLATION & VISION TOPOLOGY)
     // ---------------------------------------------------------
-    function createMedallionTexture(type) {
+    let heroScrollBeatProgress = 0;
+
+    function updateHeroBeatUI(progress) {
+      const captions = [
+        document.getElementById("hero-caption-0"),
+        document.getElementById("hero-caption-1"),
+        document.getElementById("hero-caption-2")
+      ];
+      if (!captions[0]) return;
+
+      if (window.innerWidth < 1024) {
+        captions[0].style.opacity = "1";
+        return;
+      }
+
+      let activeIdx = 0;
+      if (progress >= 0.66) activeIdx = 2;
+      else if (progress >= 0.33) activeIdx = 1;
+
+      captions.forEach((cap, idx) => {
+        if (!cap) return;
+        if (idx === activeIdx) {
+          cap.style.opacity = "1";
+          cap.style.pointerEvents = "auto";
+          cap.style.transform = "translateY(0px)";
+        } else {
+          cap.style.opacity = "0";
+          cap.style.pointerEvents = "none";
+          cap.style.transform = "translateY(14px)";
+        }
+      });
+    }
+
+    function createMedallionTexture(symbolType) {
       const canvas = document.createElement("canvas");
       canvas.width = 256;
       canvas.height = 256;
       const ctx = canvas.getContext("2d");
 
-      // Dark translucent glass medallion base
-      const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 120);
-      grad.addColorStop(0, "rgba(46, 26, 15, 0.92)");
-      grad.addColorStop(0.78, "rgba(22, 14, 10, 0.94)");
+      // Dark translucent medallion fill + warm burnt-orange rim
+      const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 122);
+      grad.addColorStop(0, "rgba(42, 31, 24, 0.92)");
+      grad.addColorStop(0.75, "rgba(22, 17, 14, 0.95)");
       grad.addColorStop(1, "rgba(217, 84, 30, 0.45)");
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(128, 128, 118, 0, Math.PI * 2);
+      ctx.arc(128, 128, 120, 0, Math.PI * 2);
       ctx.fill();
 
-      // Double luminous bronze-cream rim
-      ctx.strokeStyle = "#F6D4B8";
+      ctx.strokeStyle = "#E88B5A";
       ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.arc(128, 128, 118, 0, Math.PI * 2);
+      ctx.arc(128, 128, 116, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(217, 84, 30, 0.85)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(128, 128, 108, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = "#F5DEC9";
-      ctx.strokeStyle = "#F5DEC9";
+      ctx.strokeStyle = "#F4E4D4";
+      ctx.fillStyle = "#F4E4D4";
+      ctx.lineWidth = 7;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      if (type === "community") {
-        // 3 Leadership / Community silhouettes (Top medallion)
+      if (symbolType === "community") {
+        // Three silhouettes representing Community & Leadership
         ctx.beginPath();
-        ctx.arc(128, 96, 19, 0, Math.PI * 2);
+        ctx.arc(128, 102, 18, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(86, 106, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(170, 106, 14, 0, Math.PI * 2);
+        ctx.arc(128, 162, 34, Math.PI, 0);
         ctx.fill();
 
-        // Shoulders
         ctx.beginPath();
-        ctx.arc(128, 164, 34, Math.PI, 0, false);
+        ctx.arc(84, 114, 13, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(84, 164, 24, Math.PI, 0, false);
+        ctx.arc(84, 160, 23, Math.PI, 0);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(172, 114, 13, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(172, 164, 24, Math.PI, 0, false);
+        ctx.arc(172, 160, 23, Math.PI, 0);
         ctx.fill();
-      } else if (type === "growth") {
-        // Ascending Bar Chart + Growth Arrow (Left medallion)
-        const bars = [
-          { x: 74, y: 142, w: 18, h: 32 },
-          { x: 102, y: 128, w: 18, h: 46 },
-          { x: 130, y: 112, w: 18, h: 62 },
-          { x: 158, y: 94, w: 18, h: 80 }
-        ];
-        bars.forEach((b) => {
-          ctx.beginPath();
-          ctx.roundRect(b.x, b.y, b.w, b.h, 4);
-          ctx.fill();
-        });
-        ctx.lineWidth = 7;
+      } else if (symbolType === "growth") {
+        // Ascending bars + growth arrow
+        ctx.fillRect(76, 144, 18, 32);
+        ctx.fillRect(106, 128, 18, 48);
+        ctx.fillRect(136, 112, 18, 64);
+        ctx.fillRect(166, 94, 18, 82);
         ctx.beginPath();
-        ctx.moveTo(74, 122);
-        ctx.lineTo(116, 98);
-        ctx.lineTo(138, 104);
-        ctx.lineTo(174, 72);
+        ctx.moveTo(74, 126);
+        ctx.lineTo(122, 96);
+        ctx.lineTo(146, 104);
+        ctx.lineTo(182, 72);
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(156, 70);
-        ctx.lineTo(176, 70);
-        ctx.lineTo(176, 90);
+        ctx.moveTo(164, 72);
+        ctx.lineTo(182, 72);
+        ctx.lineTo(182, 90);
         ctx.stroke();
-      } else if (type === "idea") {
-        // Luminous Lightbulb + Radial Rays (Right medallion)
-        ctx.lineWidth = 5;
+      } else if (symbolType === "idea") {
+        // Radiant lightbulb
         ctx.beginPath();
-        ctx.arc(128, 114, 30, Math.PI * 0.78, Math.PI * 0.22, false);
-        ctx.lineTo(142, 152);
-        ctx.lineTo(114, 152);
+        ctx.arc(128, 116, 30, Math.PI * 0.78, Math.PI * 2.22);
+        ctx.lineTo(142, 156);
+        ctx.lineTo(114, 156);
         ctx.closePath();
         ctx.stroke();
-
         ctx.beginPath();
-        ctx.moveTo(116, 162);
-        ctx.lineTo(140, 162);
-        ctx.moveTo(120, 171);
-        ctx.lineTo(136, 171);
+        ctx.moveTo(116, 170);
+        ctx.lineTo(140, 170);
+        ctx.moveTo(120, 182);
+        ctx.lineTo(136, 182);
         ctx.stroke();
-
-        // Rays
-        const rayAngles = [-Math.PI / 2, -Math.PI * 0.8, -Math.PI * 0.2, 0, Math.PI];
-        rayAngles.forEach((ang) => {
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI) / 4;
           ctx.beginPath();
-          ctx.moveTo(128 + Math.cos(ang) * 42, 114 + Math.sin(ang) * 42);
-          ctx.lineTo(128 + Math.cos(ang) * 54, 114 + Math.sin(ang) * 54);
+          ctx.moveTo(128 + Math.cos(ang) * 44, 116 + Math.sin(ang) * 44);
+          ctx.lineTo(128 + Math.cos(ang) * 56, 116 + Math.sin(ang) * 56);
           ctx.stroke();
-        });
-      } else if (type === "handshake") {
-        // Partnership / Handshake Emblem (Bottom medallion)
-        ctx.lineWidth = 6;
+        }
+      } else {
+        // Handshake collaboration emblem
         ctx.beginPath();
-        ctx.moveTo(70, 126);
-        ctx.lineTo(102, 102);
-        ctx.lineTo(128, 122);
-        ctx.lineTo(154, 102);
-        ctx.lineTo(186, 126);
+        ctx.roundRect(84, 108, 54, 34, 12);
         ctx.stroke();
-
         ctx.beginPath();
-        ctx.roundRect(96, 116, 64, 34, 14);
-        ctx.fill();
-
-        ctx.strokeStyle = "#1E120B";
-        ctx.lineWidth = 3.5;
+        ctx.roundRect(118, 116, 54, 34, 12);
+        ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(112, 126);
-        ctx.lineTo(112, 142);
-        ctx.moveTo(128, 126);
-        ctx.lineTo(128, 142);
-        ctx.moveTo(144, 126);
-        ctx.lineTo(144, 142);
+        ctx.moveTo(96, 148);
+        ctx.lineTo(128, 166);
+        ctx.lineTo(160, 148);
         ctx.stroke();
       }
 
@@ -2583,320 +2734,207 @@
       return tex;
     }
 
-    let heroScrollBeatProgress = 0;
+    function initHeroConstellation3D() {
+      const container = document.getElementById("hero-3d-container");
+      if (!container || typeof THREE === "undefined") return;
 
-    function updateHeroBeatUI(progress) {
-      const p = Math.max(0, Math.min(1, progress));
-      const beatIdx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-      const beatTags = ["BEAT 01 // IDEA", "BEAT 02 // INNOVATION", "BEAT 03 // IMPACT"];
-      const counters = ["01 / 03", "02 / 03", "03 / 03"];
+      const scene = new THREE.Scene();
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+      camera.position.set(0, 0, 8.2);
 
-      const tagEl = document.getElementById("hero-beat-tag");
-      const counterEl = document.getElementById("hero-screen-counter");
-      const barEl = document.getElementById("hero-beat-progress");
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch (e) {
+        return;
+      }
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
 
-      if (tagEl) tagEl.textContent = beatTags[beatIdx];
-      if (counterEl) counterEl.textContent = counters[beatIdx];
-      if (barEl) barEl.style.width = `${Math.max(15, p * 100)}%`;
+      const group = new THREE.Group();
+      group.position.set(window.innerWidth >= 1024 ? 1.85 : 0, -0.1, 0);
+      scene.add(group);
 
-      document.querySelectorAll(".hero-beat-dot").forEach((dot, i) => {
-        if (i === beatIdx) {
-          dot.classList.add("bg-burnt", "scale-125");
-          dot.classList.remove("bg-cream/30");
-        } else {
-          dot.classList.remove("bg-burnt", "scale-125");
-          dot.classList.add("bg-cream/30");
-        }
+      const ambient = new THREE.AmbientLight(0xfff2e6, 0.9);
+      scene.add(ambient);
+      const warmKey = new THREE.PointLight(0xd9541e, 3.8, 22);
+      warmKey.position.set(3, 2.5, 5);
+      scene.add(warmKey);
+
+      // Constellation internal glowing nodes
+      const nodeCoords = [
+        [-1.1, 1.0, 0.3], [1.0, 1.1, -0.2], [-0.4, 0.3, 0.7], [0.6, 0.2, 0.6],
+        [-1.3, -0.4, -0.3], [1.2, -0.5, 0.2], [-0.3, -0.9, 0.5], [0.5, -1.1, -0.4],
+        [0.0, 1.6, 0.1], [-1.7, 0.2, 0.1], [1.7, 0.1, -0.1], [0.0, -1.6, 0.2]
+      ];
+
+      const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
+      const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf48c42 });
+      const nodeMeshes = nodeCoords.map((pos) => {
+        const m = new THREE.Mesh(nodeGeo, nodeMat);
+        m.position.set(pos[0], pos[1], pos[2]);
+        group.add(m);
+        return m;
       });
 
-      if (window.innerWidth >= 1024) {
-        [0, 1, 2].forEach((i) => {
-          const cap = document.getElementById(`hero-caption-${i}`);
-          if (!cap) return;
-          if (i === beatIdx) {
-            cap.style.opacity = "1";
-            cap.style.transform = "translateY(0px)";
-            cap.style.pointerEvents = "auto";
-          } else {
-            cap.style.opacity = "0";
-            cap.style.transform = i < beatIdx ? "translateY(-24px)" : "translateY(24px)";
-            cap.style.pointerEvents = "none";
+      // Connecting network lattice lines
+      const linePoints = [];
+      for (let i = 0; i < nodeCoords.length; i++) {
+        for (let j = i + 1; j < nodeCoords.length; j++) {
+          const dx = nodeCoords[i][0] - nodeCoords[j][0];
+          const dy = nodeCoords[i][1] - nodeCoords[j][1];
+          const dz = nodeCoords[i][2] - nodeCoords[j][2];
+          if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 1.95) {
+            linePoints.push(new THREE.Vector3(...nodeCoords[i]), new THREE.Vector3(...nodeCoords[j]));
           }
-        });
+        }
       }
+      const latticeGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+      const latticeMat = new THREE.LineBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.42 });
+      group.add(new THREE.LineSegments(latticeGeo, latticeMat));
+
+      // Four Signature Circular Medallions (Top: Community, Left: Growth, Right: Idea, Bottom: Collaboration)
+      const medallionSpecs = [
+        { type: "community", pos: [0, 1.85, 0.45] },
+        { type: "growth", pos: [-2.05, 0.05, 0.35] },
+        { type: "idea", pos: [2.05, 0.05, 0.35] },
+        { type: "handshake", pos: [0, -1.85, 0.45] }
+      ];
+
+      const medallions = medallionSpecs.map((spec) => {
+        const tex = createMedallionTexture(spec.type);
+        const geo = new THREE.CircleGeometry(0.66, 48);
+        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        mesh.userData.basePos = new THREE.Vector3(...spec.pos);
+        group.add(mesh);
+        return mesh;
+      });
+
+      let targetRotX = 0;
+      let targetRotY = 0;
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          targetRotY = nx * 0.28;
+          targetRotX = -ny * 0.2;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", () => {
+        if (!container) return;
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        group.position.x = window.innerWidth >= 1024 ? 1.85 : 0;
+      });
+
+      const clock = new THREE.Clock();
+      function animateHero() {
+        requestAnimationFrame(animateHero);
+        const t = clock.getElapsedTime();
+
+        // Respond smoothly to 3-Beat Scroll Progress & Pointer
+        const zoomTarget = 8.2 - heroScrollBeatProgress * 1.65;
+        camera.position.z += (zoomTarget - camera.position.z) * 0.08;
+        warmKey.intensity = 3.6 + heroScrollBeatProgress * 2.0;
+
+        group.rotation.y += (targetRotY + heroScrollBeatProgress * 0.45 - group.rotation.y) * 0.05;
+        group.rotation.x += (targetRotX - group.rotation.x) * 0.05;
+
+        const expand = 1 + heroScrollBeatProgress * 0.14;
+        medallions.forEach((m, idx) => {
+          const bp = m.userData.basePos;
+          m.position.x = bp.x * expand;
+          m.position.y = bp.y * expand + Math.sin(t * 1.5 + idx) * 0.06;
+          m.lookAt(camera.position);
+        });
+
+        nodeMeshes.forEach((n, idx) => {
+          const s = 0.88 + Math.sin(t * 2.4 + idx) * 0.22;
+          n.scale.set(s, s, s);
+        });
+
+        renderer.render(scene, camera);
+      }
+      animateHero();
     }
 
-    function jumpHeroBeat(beatIndex) {
-      const heroEl = document.getElementById("hero");
-      if (!heroEl) return;
-      const targetProgress = beatIndex === 0 ? 0.05 : beatIndex === 1 ? 0.5 : 0.88;
-      const heroTop = heroEl.offsetTop;
-      const pinSpan = window.innerWidth >= 1024 ? window.innerHeight * 1.6 : 0;
-      window.scrollTo({ top: heroTop + pinSpan * targetProgress, behavior: "smooth" });
+    function initVisionTopology3D() {
+      const container = document.getElementById("vision-3d-container");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const w = container.clientWidth || 380;
+      const h = container.clientHeight || 380;
+      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      camera.position.set(0, 0, 5.2);
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch (e) {
+        return;
+      }
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      const coreGeo = new THREE.IcosahedronGeometry(1.45, 1);
+      const wireGeo = new THREE.WireframeGeometry(coreGeo);
+      const wireMat = new THREE.LineBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.65 });
+      const wireMesh = new THREE.LineSegments(wireGeo, wireMat);
+      scene.add(wireMesh);
+
+      const innerGeo = new THREE.OctahedronGeometry(0.75, 0);
+      const innerMat = new THREE.MeshBasicMaterial({ color: 0xf4f0e8, wireframe: true, transparent: true, opacity: 0.45 });
+      const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(innerMesh);
+
+      // Orbiting innovation pulse
+      const pulseGeo = new THREE.SphereGeometry(0.09, 16, 16);
+      const pulseMat = new THREE.MeshBasicMaterial({ color: 0xff9e66 });
+      const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
+      scene.add(pulseMesh);
+
+      window.addEventListener("resize", () => {
+        if (!container) return;
+        const nw = container.clientWidth || 380;
+        const nh = container.clientHeight || 380;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      });
+
+      const clock = new THREE.Clock();
+      function animateVision() {
+        requestAnimationFrame(animateVision);
+        const t = clock.getElapsedTime();
+        wireMesh.rotation.y = t * 0.28;
+        wireMesh.rotation.x = Math.sin(t * 0.2) * 0.25;
+        innerMesh.rotation.y = -t * 0.45;
+        innerMesh.rotation.z = t * 0.3;
+
+        pulseMesh.position.set(Math.cos(t * 1.4) * 1.85, Math.sin(t * 1.4) * 0.95, Math.sin(t * 1.4) * 1.4);
+        renderer.render(scene, camera);
+      }
+      animateVision();
     }
 
     function initThreeScenes() {
-      if (typeof THREE === "undefined") return;
-
-      // SCENE A: Hero Interconnected Node Constellation + 4 Circular Ecosystem Medallions
-      const heroContainer = document.getElementById("hero-3d-container");
-      if (heroContainer) {
-        try {
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(40, heroContainer.clientWidth / heroContainer.clientHeight, 0.1, 100);
-          camera.position.set(0, 0.05, 8.2);
-
-          const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-          renderer.setSize(heroContainer.clientWidth, heroContainer.clientHeight);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-          heroContainer.appendChild(renderer.domElement);
-
-          const ambientLight = new THREE.AmbientLight(0xfff1e6, 0.85);
-          scene.add(ambientLight);
-
-          const warmKey = new THREE.PointLight(0xff7b33, 3.8, 18);
-          warmKey.position.set(2.2, 1.5, 4.5);
-          scene.add(warmKey);
-
-          const sculptureGroup = new THREE.Group();
-          sculptureGroup.position.set(1.75, -0.05, 0);
-          scene.add(sculptureGroup);
-
-          // 1. Interconnected Golden-Orange Constellation Polyhedron & Glowing Nodes
-          const networkGroup = new THREE.Group();
-          const baseIco = new THREE.IcosahedronGeometry(1.65, 1);
-          const posAttr = baseIco.attributes.position;
-          const uniqueVertices = [];
-          const threshold = 0.05;
-
-          for (let i = 0; i < posAttr.count; i++) {
-            const v = new THREE.Vector3().fromBufferAttribute(posAttr, i);
-            v.x *= 1.15;
-            v.y *= 1.05;
-            if (!uniqueVertices.some((u) => u.distanceTo(v) < threshold)) {
-              uniqueVertices.push(v);
-            }
-          }
-
-          const nodeGeo = new THREE.SphereGeometry(0.068, 16, 16);
-          const nodeMat = new THREE.MeshBasicMaterial({ color: 0xff8c42 });
-          const haloMat = new THREE.MeshBasicMaterial({ color: 0xd9541e, transparent: true, opacity: 0.35 });
-          const haloGeo = new THREE.SphereGeometry(0.14, 16, 16);
-
-          uniqueVertices.forEach((v, idx) => {
-            const node = new THREE.Mesh(nodeGeo, nodeMat);
-            node.position.copy(v);
-            networkGroup.add(node);
-
-            if (idx % 2 === 0) {
-              const halo = new THREE.Mesh(haloGeo, haloMat);
-              halo.position.copy(v);
-              networkGroup.add(halo);
-            }
-          });
-
-          const linePositions = [];
-          for (let i = 0; i < uniqueVertices.length; i++) {
-            for (let j = i + 1; j < uniqueVertices.length; j++) {
-              const dist = uniqueVertices[i].distanceTo(uniqueVertices[j]);
-              if (dist < 1.38) {
-                linePositions.push(
-                  uniqueVertices[i].x, uniqueVertices[i].y, uniqueVertices[i].z,
-                  uniqueVertices[j].x, uniqueVertices[j].y, uniqueVertices[j].z
-                );
-              }
-            }
-          }
-          const strutsGeo = new THREE.BufferGeometry();
-          strutsGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-          const strutsLines = new THREE.LineSegments(
-            strutsGeo,
-            new THREE.LineBasicMaterial({ color: 0xe67332, transparent: true, opacity: 0.55 })
-          );
-          networkGroup.add(strutsLines);
-          sculptureGroup.add(networkGroup);
-
-          // 2. Four Cardinal Circular Medallions (Top: Community, Left: Growth, Right: Idea, Bottom: Handshake)
-          const medallionSpecs = [
-            { type: "community", pos: new THREE.Vector3(0, 1.88, 0.72) },
-            { type: "growth", pos: new THREE.Vector3(-2.08, 0.12, 0.68) },
-            { type: "idea", pos: new THREE.Vector3(2.08, 0.12, 0.68) },
-            { type: "handshake", pos: new THREE.Vector3(0, -1.88, 0.72) }
-          ];
-
-          const medallionSprites = [];
-          const connectorLineCoords = [];
-
-          medallionSpecs.forEach((spec) => {
-            const tex = createMedallionTexture(spec.type);
-            const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.98 });
-            const sprite = new THREE.Sprite(spriteMat);
-            sprite.position.copy(spec.pos);
-            sprite.scale.set(1.12, 1.12, 1);
-            sculptureGroup.add(sprite);
-            medallionSprites.push({ sprite, basePos: spec.pos.clone() });
-
-            const nearest = [...uniqueVertices]
-              .sort((a, b) => a.distanceTo(spec.pos) - b.distanceTo(spec.pos))
-              .slice(0, 3);
-            nearest.forEach((nv) => {
-              connectorLineCoords.push(spec.pos.x, spec.pos.y, spec.pos.z, nv.x, nv.y, nv.z);
-            });
-          });
-
-          const medallionLinksGeo = new THREE.BufferGeometry();
-          medallionLinksGeo.setAttribute("position", new THREE.Float32BufferAttribute(connectorLineCoords, 3));
-          const medallionLinks = new THREE.LineSegments(
-            medallionLinksGeo,
-            new THREE.LineBasicMaterial({ color: 0xffa066, transparent: true, opacity: 0.45 })
-          );
-          sculptureGroup.add(medallionLinks);
-
-          // 3. Ambient Constellation Dust Particles
-          const dustCount = 65;
-          const dustPos = new Float32Array(dustCount * 3);
-          for (let i = 0; i < dustCount; i++) {
-            dustPos[i * 3] = (Math.random() - 0.5) * 6.4;
-            dustPos[i * 3 + 1] = (Math.random() - 0.5) * 4.8;
-            dustPos[i * 3 + 2] = (Math.random() - 0.5) * 2.5;
-          }
-          const dustGeo = new THREE.BufferGeometry();
-          dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-          const dustPoints = new THREE.Points(
-            dustGeo,
-            new THREE.PointsMaterial({ color: 0xffaa75, size: 0.036, transparent: true, opacity: 0.7 })
-          );
-          sculptureGroup.add(dustPoints);
-
-          let mouseX = 0;
-          let mouseY = 0;
-          window.addEventListener("mousemove", (e) => {
-            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-          });
-
-          function handleHeroResize() {
-            if (!heroContainer.clientWidth) return;
-            camera.aspect = heroContainer.clientWidth / heroContainer.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(heroContainer.clientWidth, heroContainer.clientHeight);
-            if (window.innerWidth < 1024) {
-              sculptureGroup.position.set(0, 0.25, -1.2);
-              sculptureGroup.scale.setScalar(0.76);
-            } else {
-              sculptureGroup.position.set(1.75, -0.05, 0);
-              sculptureGroup.scale.setScalar(1.0);
-            }
-          }
-          handleHeroResize();
-          window.addEventListener("resize", handleHeroResize);
-
-          let clockTime = 0;
-          function animateHero3D() {
-            requestAnimationFrame(animateHero3D);
-            clockTime += 0.015;
-            const beatP = heroScrollBeatProgress;
-
-            // Camera smoothly travels across Beat 1 (Idea), Beat 2 (Innovation), and Beat 3 (Impact)
-            const targetCamZ = 8.2 - Math.sin(beatP * Math.PI) * 1.45 - beatP * 0.45;
-            camera.position.z += (targetCamZ - camera.position.z) * 0.06;
-            warmKey.intensity = 3.2 + beatP * 2.4;
-
-            networkGroup.rotation.y += 0.004 + beatP * 0.004;
-            networkGroup.rotation.x = Math.sin(clockTime * 0.4) * 0.12 + beatP * 0.35;
-
-            medallionSprites.forEach((item, i) => {
-              const expansion = 1 + Math.sin(beatP * Math.PI) * 0.12;
-              item.sprite.position.x = item.basePos.x * expansion;
-              item.sprite.position.y = item.basePos.y * expansion + Math.sin(clockTime + i * 1.4) * 0.045;
-            });
-
-            sculptureGroup.rotation.y += (mouseX * 0.26 + beatP * Math.PI * 0.75 - sculptureGroup.rotation.y) * 0.06;
-            sculptureGroup.rotation.x += (mouseY * 0.14 + beatP * 0.22 - sculptureGroup.rotation.x) * 0.06;
-            renderer.render(scene, camera);
-          }
-          animateHero3D();
-        } catch (err) {
-          console.warn("WebGL fallback active for Hero 3D:", err);
-        }
-      }
-
-      // SCENE B: Vision Section Interconnected Ideas Sculpture + Motion-Path Orbiting Node
-      const visionContainer = document.getElementById("vision-3d-container");
-      if (visionContainer) {
-        try {
-          const vScene = new THREE.Scene();
-          const vCamera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-          vCamera.position.z = 5.2;
-
-          const vRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-          const vSize = Math.max(visionContainer.clientWidth || 360, 320);
-          vRenderer.setSize(vSize, vSize);
-          vRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-          visionContainer.appendChild(vRenderer.domElement);
-
-          const vLight = new THREE.PointLight(0xee6322, 3, 12);
-          vLight.position.set(2, 2, 4);
-          vScene.add(vLight);
-
-          const dodecaGeo = new THREE.DodecahedronGeometry(1.75, 0);
-          const edges = new THREE.EdgesGeometry(dodecaGeo);
-          const lineMat = new THREE.LineBasicMaterial({ color: 0xee6322, transparent: true, opacity: 0.92 });
-          const wireSculpture = new THREE.LineSegments(edges, lineMat);
-          vScene.add(wireSculpture);
-
-          const innerGeo = new THREE.OctahedronGeometry(0.95, 0);
-          const innerMat = new THREE.MeshStandardMaterial({
-            color: 0xd9541e,
-            emissive: 0xd9541e,
-            emissiveIntensity: 0.35,
-            roughness: 0.3,
-            metalness: 0.7,
-            transparent: true,
-            opacity: 0.35
-          });
-          const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-          const innerWire = new THREE.LineSegments(
-            new THREE.EdgesGeometry(innerGeo),
-            new THREE.LineBasicMaterial({ color: 0xf6f2ea, transparent: true, opacity: 0.75 })
-          );
-          innerMesh.add(innerWire);
-          vScene.add(innerMesh);
-
-          // Purposeful Motion-Path Innovation Pulse Orbiting the Vision Sculpture
-          const pulseNode = new THREE.Mesh(
-            new THREE.SphereGeometry(0.11, 16, 16),
-            new THREE.MeshBasicMaterial({ color: 0xfff0e0 })
-          );
-          vScene.add(pulseNode);
-
-          window.addEventListener("resize", () => {
-            if (!visionContainer.clientWidth) return;
-            vRenderer.setSize(visionContainer.clientWidth, visionContainer.clientHeight);
-          });
-
-          let vOrbit = 0;
-          function animateVision3D() {
-            requestAnimationFrame(animateVision3D);
-            vOrbit += 0.022;
-            const s = window.scrollY * 0.0015;
-            wireSculpture.rotation.y += 0.0045;
-            wireSculpture.rotation.x = s;
-            innerMesh.rotation.y -= 0.0065;
-            innerMesh.rotation.z += 0.0035;
-
-            pulseNode.position.set(
-              Math.cos(vOrbit + s) * 1.95,
-              Math.sin(vOrbit * 1.5) * 0.85,
-              Math.sin(vOrbit + s) * 1.95
-            );
-            vRenderer.render(vScene, vCamera);
-          }
-          animateVision3D();
-        } catch (err) {
-          console.warn("WebGL fallback active for Vision 3D:", err);
-        }
-      }
+      initHeroConstellation3D();
+      initVisionTopology3D();
     }
 
     // ---------------------------------------------------------
@@ -2940,9 +2978,14 @@
       const quoteEl = document.getElementById("mission-highlight-quote");
       if (!quoteEl || quoteEl.dataset.prepared) return;
       quoteEl.dataset.prepared = "true";
+      const accentKeys = ["curiosity", "creativity", "innovation", "impact"];
       const words = quoteEl.textContent.trim().split(/\s+/);
       quoteEl.innerHTML = words
-        .map((w) => `<span class="mission-highlight-word opacity-30">${w}</span>`)
+        .map((w) => {
+          const clean = w.toLowerCase().replace(/[^a-z]/g, "");
+          const isAccent = accentKeys.includes(clean);
+          return `<span class="mission-highlight-word opacity-30 ${isAccent ? "italic font-semibold" : ""}" data-accent="${isAccent ? "true" : "false"}">${w}</span>`;
+        })
         .join(" ");
     }
 
@@ -3189,7 +3232,7 @@
         });
       });
 
-      // 10. Mission Stacked Cards & Progressive Reading Highlight
+      // 10. Mission Stacked Cards & Progressive Reading Color Highlight
       gsap.utils.toArray(".mission-stack-card").forEach((card, i) => {
         gsap.fromTo(
           card,
@@ -3210,52 +3253,76 @@
         );
       });
 
-      const highlightWords = gsap.utils.toArray(".mission-highlight-word");
+      const highlightWords = document.querySelectorAll(".mission-highlight-word");
       if (highlightWords.length) {
-        gsap.to(highlightWords, {
-          opacity: 1,
-          color: "#D9541E",
-          stagger: 0.08,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#mission-reading-banner",
-            start: "top 82%",
-            end: "bottom 48%",
-            scrub: 0.3
+        ScrollTrigger.create({
+          trigger: "#mission-reading-banner",
+          start: "top 88%",
+          end: "bottom 42%",
+          scrub: 0.4,
+          onUpdate: (self) => {
+            const p = self.progress;
+            highlightWords.forEach((wordEl, idx) => {
+              const threshold = idx / highlightWords.length;
+              const isAccent = wordEl.dataset.accent === "true";
+              if (p >= threshold) {
+                wordEl.style.opacity = "1";
+                wordEl.style.color = isAccent ? "#D9541E" : "#24211E";
+              } else {
+                wordEl.style.opacity = "0.28";
+                wordEl.style.color = "#24211E";
+              }
+            });
           }
         });
       }
 
-      // 11. Pinned Scroll-Driven Horizontal Events Gallery on Desktop
-      const eventsSection = document.getElementById("events-section");
-      const eventsWrapper = document.getElementById("events-horizontal-wrapper");
+      // 11. Smooth Pop-In Entrance for Events Gallery (No Scroll-Trapping Pin)
       const eventsTrack = document.getElementById("events-horizontal-track");
-      const eventsBar = document.getElementById("events-track-bar");
-
-      if (eventsSection && eventsWrapper && eventsTrack && window.innerWidth >= 1024) {
-        const getScrollDistance = () => Math.max(0, eventsTrack.scrollWidth - eventsWrapper.clientWidth);
-
-        gsap.to(eventsTrack, {
-          x: () => -getScrollDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: eventsSection,
-            start: "top 12%",
-            end: () => `+=${getScrollDistance() * 0.95}`,
-            pin: true,
-            scrub: 0.75,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (eventsBar) {
-                eventsBar.style.width = `${Math.max(12, self.progress * 100)}%`;
-              }
-              const vel = Math.max(-4, Math.min(4, self.getVelocity() / 450));
-              document.querySelectorAll(".event-wave-card").forEach((c) => {
-                c.style.transform = `skewX(${-vel}deg)`;
-              });
+      if (eventsTrack) {
+        const eventCards = eventsTrack.querySelectorAll(".event-wave-card");
+        gsap.fromTo(
+          eventCards,
+          { y: 32, scale: 0.92, opacity: 0.85 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: "back.out(1.35)",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#events-section",
+              start: "top 82%",
+              once: true
             }
           }
-        });
+        );
+      }
+
+      // 11b. Staggered Pop-In Entrance for Full Events Archive Page
+      const fullEventsGrid = document.getElementById("full-events-grid");
+      if (fullEventsGrid) {
+        const archiveCards = fullEventsGrid.querySelectorAll(".event-wave-card");
+        gsap.fromTo(
+          archiveCards,
+          { y: 28, scale: 0.94, opacity: 0.9 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.07,
+            ease: "back.out(1.3)",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: "#full-events-grid",
+              start: "top 88%",
+              once: true
+            }
+          }
+        );
       }
 
       // 12. Journey 6-Stage Timeline Progression
@@ -3309,263 +3376,215 @@
         );
       }
 
-      // 13. Theme-Adaptive Sticky Navbar & Side Section Dots
+      // 13. Theme-Adaptive Sticky Navbar
       const navbar = document.getElementById("main-navbar");
-      const sideDots = document.querySelectorAll(".side-dot");
-
-      const updateActiveDot = (id) => {
-        sideDots.forEach((dot) => {
-          if (dot.dataset.dotTarget === id) {
-            dot.classList.add("bg-burnt", "scale-125");
-            dot.classList.remove("bg-transparent");
-          } else {
-            dot.classList.remove("bg-burnt", "scale-125");
-            dot.classList.add("bg-transparent");
-          }
-        });
-      };
 
       document.querySelectorAll("section[data-theme]").forEach((sec) => {
         ScrollTrigger.create({
           trigger: sec,
-          start: "top 45%",
-          end: "bottom 45%",
-          onEnter: () => {
-            applyNavbarTheme(sec.dataset.theme, navbar);
-            if (sec.id) updateActiveDot(sec.id);
-          },
-          onEnterBack: () => {
-            applyNavbarTheme(sec.dataset.theme, navbar);
-            if (sec.id) updateActiveDot(sec.id);
-          }
+          start: "top 85px",
+          end: "bottom 85px",
+          onEnter: () => applyNavbarTheme(sec.dataset.theme, navbar),
+          onEnterBack: () => applyNavbarTheme(sec.dataset.theme, navbar)
         });
-      });
-
-      // 14. Global Scroll Bar, Shrinking Navbar, Marquee Direction & Compass Dial
-      let lastScrollY = window.scrollY;
-      const marqueeEl = document.getElementById("scroll-marquee-track");
-      const compassNeedle = document.getElementById("compass-dial-needle");
-      const sideTube = document.getElementById("side-fluid-tube");
-      const bttBtn = document.getElementById("back-to-top-btn");
-
-      window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY;
-        const scrollingDown = scrollTop >= lastScrollY;
-        lastScrollY = scrollTop;
-
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-
-        const bar = document.getElementById("scroll-progress-bar");
-        if (bar) bar.style.width = `${pct}%`;
-        if (sideTube) sideTube.style.height = `${pct}%`;
-
-        if (navbar) {
-          if (scrollTop > 70) {
-            navbar.classList.add("nav-condensed", "has-scroll-shadow");
-          } else {
-            navbar.classList.remove("nav-condensed", "has-scroll-shadow");
-          }
-        }
-
-        if (marqueeEl) {
-          marqueeEl.classList.toggle("reverse-dir", !scrollingDown);
-        }
-
-        if (compassNeedle) {
-          compassNeedle.style.transform = `rotate(${scrollTop * 0.25}deg)`;
-        }
-
-        if (bttBtn) {
-          if (scrollTop > 550) {
-            bttBtn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
-          } else {
-            bttBtn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
-          }
-        }
       });
     }
 
     function applyNavbarTheme(theme, navbar) {
-      if (!navbar || document.getElementById("view-home").classList.contains("hidden")) return;
+      if (!navbar) return;
+      const homeView = document.getElementById("view-home");
+      if (homeView && homeView.classList.contains("hidden")) return;
+
       if (theme === "light") {
         navbar.classList.remove("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.add("bg-[#F6F2EA]/92", "text-ink", "border-ink/10");
+        navbar.classList.add("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
       } else {
         navbar.classList.add("bg-[#121211]/90", "text-cream", "border-cream/10");
-        navbar.classList.remove("bg-[#F6F2EA]/92", "text-ink", "border-ink/10");
+        navbar.classList.remove("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
       }
     }
 
     // ---------------------------------------------------------
-    // 6. INTERACTIVE CURSOR LABELS, MAGNETIC BUTTONS, 3D TILT & DRAG GALLERY
+    // 6. PRELOADER, CUSTOM CURSOR, MAGNETIC BUTTONS & BOOTSTRAP
     // ---------------------------------------------------------
-    function initInteractiveMicroMotion() {
-      const ring = document.getElementById("cursor-ring");
-      const dot = document.getElementById("cursor-dot");
-      if (ring && dot && window.matchMedia("(pointer: fine)").matches) {
-        window.addEventListener("mousemove", (e) => {
-          dot.style.left = `${e.clientX}px`;
-          dot.style.top = `${e.clientY}px`;
-          ring.style.left = `${e.clientX}px`;
-          ring.style.top = `${e.clientY}px`;
-        });
-
-        document.addEventListener("mouseover", (e) => {
-          const cursorEl = e.target.closest("[data-cursor]");
-          if (cursorEl) {
-            ring.textContent = cursorEl.dataset.cursor || "";
-            ring.classList.add("active");
-          } else {
-            ring.textContent = "";
-            ring.classList.remove("active");
-          }
-        });
-      }
-
-      // Magnetic Buttons & Nav Links
-      document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-        btn.addEventListener("mousemove", (e) => {
-          const rect = btn.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-          const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
-        });
-        btn.addEventListener("mouseleave", () => {
-          btn.style.transform = "translate(0px, 0px)";
-        });
-      });
-
-      // 3D Perspective Card Tilt on Team Cards
-      document.querySelectorAll(".tilt-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-4px)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-
-      // Drag-to-Scroll Horizontal Events Gallery
-      const wrapper = document.getElementById("events-horizontal-wrapper");
-      if (wrapper) {
-        let isDown = false;
-        let startX = 0;
-        let scrollLeft = 0;
-        wrapper.addEventListener("mousedown", (e) => {
-          isDown = true;
-          startX = e.pageX - wrapper.offsetLeft;
-          scrollLeft = wrapper.scrollLeft;
-        });
-        wrapper.addEventListener("mouseleave", () => { isDown = false; });
-        wrapper.addEventListener("mouseup", () => { isDown = false; });
-        wrapper.addEventListener("mousemove", (e) => {
-          if (!isDown) return;
-          e.preventDefault();
-          const x = e.pageX - wrapper.offsetLeft;
-          wrapper.scrollLeft = scrollLeft - (x - startX) * 1.4;
-        });
-      }
-    }
-
-    // ---------------------------------------------------------
-    // 7. FAIL-SAFE INITIALIZATION & PRELOADER EXIT
-    // ---------------------------------------------------------
-    // 7. CINEMATIC OPENING INTRO & FAIL-SAFE INITIALIZATION
-    // ---------------------------------------------------------
-    let appInitialized = false;
-    let preloaderTimeline = null;
+    let preloaderDismissed = false;
 
     function dismissPreloaderNow() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
       const preloader = document.getElementById("preloader");
-      if (!preloader || preloader.style.display === "none") return;
-      if (preloaderTimeline) preloaderTimeline.kill();
+      if (!preloader) return;
 
       if (typeof gsap !== "undefined") {
         gsap.to(preloader, {
           yPercent: -100,
-          duration: 0.7,
+          duration: 0.85,
           ease: "power4.inOut",
           onComplete: () => {
             preloader.style.display = "none";
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
           }
-        });
-        gsap.from(".hero-stagger", {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.07,
-          ease: "power3.out"
         });
       } else {
         preloader.style.display = "none";
       }
     }
 
-    function playOpeningIntro() {
+    function runPreloaderSequence() {
       const preloader = document.getElementById("preloader");
-      if (!preloader || preloader.style.display === "none") return;
+      if (!preloader) return;
 
       if (typeof gsap !== "undefined") {
-        preloaderTimeline = gsap.timeline({
-          onComplete: () => {
-            preloader.style.display = "none";
-          }
-        });
-
-        preloaderTimeline
-          .to("#preloader-sub", { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" })
-          .to("#preloader-title", { y: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, "-=0.25")
-          .to("#preloader-desc", { opacity: 1, duration: 0.45, ease: "power2.out" }, "-=0.3")
-          .to("#preloader-enter-btn", { opacity: 1, duration: 0.35, ease: "power2.out" }, "-=0.25")
-          .to("#preloader-bar", { width: "100%", duration: 1.45, ease: "power2.inOut" }, "-=0.3")
-          .to(preloader, {
-            yPercent: -100,
-            duration: 0.8,
-            ease: "power4.inOut"
-          })
-          .from(
-            ".hero-stagger",
-            {
-              y: 28,
-              opacity: 0,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "power3.out"
-            },
-            "-=0.4"
-          );
+        const tl = gsap.timeline();
+        tl.to("#preloader-sub", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" })
+          .to("#preloader-title", { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, "-=0.3")
+          .to("#preloader-desc", { opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.35")
+          .to("#preloader-bar", { width: "100%", duration: 1.15, ease: "power2.inOut" }, "-=0.25")
+          .to("#preloader-enter-btn", { opacity: 1, duration: 0.4, ease: "power2.out" }, "-=0.55");
       } else {
-        setTimeout(() => {
-          preloader.style.opacity = "0";
-          setTimeout(() => {
-            preloader.style.display = "none";
-          }, 450);
-        }, 1600);
+        const bar = document.getElementById("preloader-bar");
+        if (bar) bar.style.width = "100%";
       }
+
+      // Failsafe auto-reveal after 3.2s so visitors are never blocked
+      setTimeout(dismissPreloaderNow, 3200);
     }
+
+    function initInteractiveMicroDetails() {
+      // Top scroll progress bar, navbar condense & shadow
+      const progressBar = document.getElementById("scroll-progress-bar");
+      const navbar = document.getElementById("main-navbar");
+      const compassNeedle = document.getElementById("compass-dial-needle");
+      const marqueeTrack = document.getElementById("scroll-marquee-track");
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+          if (progressBar) progressBar.style.width = `${pct}%`;
+
+          if (navbar) {
+            if (scrollTop > 70) {
+              navbar.classList.add("nav-condensed", "has-scroll-shadow");
+            } else {
+              navbar.classList.remove("nav-condensed", "has-scroll-shadow");
+            }
+          }
+
+          if (compassNeedle) {
+            compassNeedle.style.transform = `rotate(${scrollTop * 0.25}deg)`;
+          }
+
+          if (marqueeTrack) {
+            if (scrollTop < lastScrollY) {
+              marqueeTrack.classList.add("reverse-dir");
+            } else if (scrollTop > lastScrollY) {
+              marqueeTrack.classList.remove("reverse-dir");
+            }
+          }
+          lastScrollY = scrollTop;
+        },
+        { passive: true }
+      );
+
+      // Horizontal Events Track Drag-to-Scroll
+      const eventsWrapper = document.getElementById("events-horizontal-wrapper");
+      if (eventsWrapper) {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        eventsWrapper.addEventListener("mousedown", (e) => {
+          isDown = true;
+          startX = e.pageX - eventsWrapper.offsetLeft;
+          scrollLeft = eventsWrapper.scrollLeft;
+        });
+        eventsWrapper.addEventListener("mouseleave", () => {
+          isDown = false;
+        });
+        eventsWrapper.addEventListener("mouseup", () => {
+          isDown = false;
+        });
+        eventsWrapper.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - eventsWrapper.offsetLeft;
+          const walk = (x - startX) * 1.4;
+          eventsWrapper.scrollLeft = scrollLeft - walk;
+        });
+      }
+
+      // Custom Desktop Cursor & Magnetic Buttons
+      if (window.matchMedia("(pointer: fine)").matches) {
+        const ring = document.getElementById("cursor-ring");
+        const dot = document.getElementById("cursor-dot");
+        if (ring && dot) {
+          window.addEventListener(
+            "mousemove",
+            (e) => {
+              dot.style.left = `${e.clientX}px`;
+              dot.style.top = `${e.clientY}px`;
+              ring.style.left = `${e.clientX}px`;
+              ring.style.top = `${e.clientY}px`;
+
+              const interactiveTarget = e.target.closest("[data-cursor]");
+              if (interactiveTarget) {
+                ring.classList.add("active");
+                ring.textContent = interactiveTarget.dataset.cursor || "";
+              } else {
+                ring.classList.remove("active");
+                ring.textContent = "";
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const relX = e.clientX - rect.left - rect.width / 2;
+            const relY = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${relX * 0.16}px, ${relY * 0.16}px)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "";
+          });
+        });
+      }
+
+      // 3D Card Tilt on Team Cards
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    let appBootstrapped = false;
 
     function bootstrapApp() {
-      if (appInitialized) return;
-      appInitialized = true;
+      if (appBootstrapped) return;
+      appBootstrapped = true;
 
-      try { renderFocusAreas(); } catch (e) { console.error(e); }
-      try { renderEvents(); } catch (e) { console.error(e); }
-      try { renderTeam(); } catch (e) { console.error(e); }
-      try { initThreeScenes(); } catch (e) { console.error(e); }
-      try { initScrollAnimations(); } catch (e) { console.error(e); }
-      try { initInteractiveMicroMotion(); } catch (e) { console.error(e); }
-
-      playOpeningIntro();
+      renderFocusAreas();
+      renderEvents();
+      renderTeam();
+      initThreeScenes();
+      initScrollAnimations();
+      initInteractiveMicroDetails();
+      runPreloaderSequence();
     }
-
-    // Hard guarantee: preloader can never permanently block the page
-    setTimeout(() => {
-      dismissPreloaderNow();
-    }, 4500);
 
     if (document.readyState === "complete" || document.readyState === "interactive") {
       setTimeout(bootstrapApp, 30);
