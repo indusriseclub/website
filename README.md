@@ -290,26 +290,7 @@ public/
 
 This is a suggested organisation only. Match asset paths to the actual project and verify every referenced file. Provide a poster image and fallback for the hero media.
 
----
 
-## ✅ Launch checklist
-
-- [ ] Official club name, full form and tagline are correct.
-- [ ] All club content is authentic and approved.
-- [ ] Every major section has its own visual identity.
-- [ ] Hero playback is genuinely scroll-controlled.
-- [ ] Reverse, fast and slow scrolling work correctly.
-- [ ] Captions and progress stay synchronised.
-- [ ] All navigation links and CTAs work.
-- [ ] Team details and contact links are accurate.
-- [ ] No broken images, videos or 3D assets.
-- [ ] No blank sections or critical console errors.
-- [ ] Desktop, tablet and mobile have been tested.
-- [ ] Reduced-motion and fallback experiences work.
-- [ ] All 50 scroll techniques have individual audit entries.
-- [ ] All 20 UI concepts have individual audit entries.
-- [ ] Only browser-tested effects are marked complete.
-- [ ] Production build succeeds.
 
 ---
 
@@ -319,7 +300,5 @@ This is a suggested organisation only. Match asset paths to the actual project a
 
 **I.N.D.U.S RISE CLUB**  
 Delhi Technical Campus
-
-<sub>Project status, framework version, deployment URL and asset credits should be updated as the project evolves.</sub>
 
 </div>
