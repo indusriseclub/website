@@ -1,0 +1,57 @@
+/* Sticky Navbar Shrink, Scroll Shadow & Smooth Sliding Active Indicator */
+#main-navbar {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#main-navbar #navbar-inner {
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#main-navbar.nav-condensed #navbar-inner {
+  height: 4rem !important;
+}
+
+#main-navbar.has-scroll-shadow {
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
+}
+
+#desktop-nav {
+  position: relative;
+}
+
+/* Smooth animated sliding underline indicator */
+#nav-sliding-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #D9541E;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(0px);
+  width: 0px;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+#desktop-nav .nav-link {
+  position: relative;
+}
+
+#desktop-nav .nav-link.is-active {
+  color: #D9541E;
+}
+
+/* Subtle Join Us CTA active state without extra orange border */
+#nav-join-btn.is-active {
+  background-color: #B84212;
+  box-shadow: 0 8px 24px -6px rgba(217, 84, 30, 0.45);
+}
+
+.mobile-nav-link.is-active {
+  color: #D9541E;
+}

@@ -1,0 +1,45 @@
+/* Creative Geometric Masks for Team Portraits */
+.team-mask-arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+.team-mask-chamfer {
+  clip-path: polygon(12% 0%, 100% 0%, 100% 88%, 88% 100%, 0% 100%, 0% 12%);
+}
+
+.team-mask-pill {
+  border-radius: 36px;
+}
+
+/* 3D Perspective Card Tilt */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Collapsible Historical Team Accordions */
+.team-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.team-accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.team-accordion-inner {
+  overflow: hidden;
+}
+
+.team-accordion-chevron {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-accordion-trigger[aria-expanded="true"] .team-accordion-chevron {
+  transform: rotate(180deg);
+}

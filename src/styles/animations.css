@@ -1,0 +1,197 @@
+/* Custom Desktop Cursor with Dynamic Label */
+@media (pointer: fine) {
+  .custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #D9541E;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Space Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #F4F0E8;
+    font-weight: 700;
+  }
+
+  .custom-cursor-ring.active {
+    width: 78px;
+    height: 78px;
+    background-color: rgba(217, 84, 30, 0.92);
+    border-color: #D9541E;
+  }
+
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: #D9541E;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* Word-by-word Masked Reveal Typography */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Giant Scrubbed Architectural Watermark Typography (Grid-Aligned) */
+.scroll-watermark {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  right: 0;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: clamp(4.25rem, 12vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .scroll-watermark {
+    top: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 240, 232, 0.07);
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(36, 33, 30, 0.065);
+}
+
+/* Kinetic Drawing Line */
+.scroll-draw-line {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Image Mask Reveal */
+.reveal-curtain {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-curtain-cover {
+  position: absolute;
+  inset: 0;
+  background-color: #D9541E;
+  transform-origin: top center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Fail-safe visibility for scroll-animated elements and pages */
+.scroll-fade-up,
+.reveal-headline .word-inner,
+.journey-step,
+.page-view {
+  opacity: 1;
+}
+
+/* Highlight Reading Text */
+.mission-highlight-word {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee.reverse-dir {
+  animation-direction: reverse;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Footer Moving & Glowing Signature Effect */
+@keyframes footerGlowSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.footer-glow-signature {
+  background: linear-gradient(
+    110deg,
+    rgba(246, 242, 234, 0.14) 0%,
+    rgba(246, 242, 234, 0.24) 30%,
+    rgba(217, 84, 30, 0.92) 48%,
+    rgba(255, 174, 120, 0.98) 52%,
+    rgba(217, 84, 30, 0.85) 56%,
+    rgba(246, 242, 234, 0.16) 75%,
+    rgba(246, 242, 234, 0.14) 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: footerGlowSweep 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 28px rgba(217, 84, 30, 0.28));
+  will-change: transform, background-position;
+}

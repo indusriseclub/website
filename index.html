@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I.N.D.U.S RISE CLUB — Where Business Meets Technology, and Ideas Become Impact</title>
+  <link rel="icon" type="image/png" href="images/indus-favicon.png" />
+
+  <!-- Editorial Typography: Cormorant Garamond (Serif), Plus Jakarta Sans (Body), Space Mono (Technical Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F4F0E8",
+            creamDark: "#EDE7DC",
+            cardWarm: "#F8F5EF",
+            charcoal: "#121211",
+            charcoalSoft: "#1B1A18",
+            burnt: "#D9541E",
+            burntHover: "#B84212",
+            stone: "#777168",
+            ink: "#24211E"
+          },
+          fontFamily: {
+            serif: ["Cormorant Garamond", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            mono: ["Space Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="src/styles/global.css" />
+  <link rel="stylesheet" href="src/styles/animations.css" />
+  <link rel="stylesheet" href="src/styles/navbar.css" />
+  <link rel="stylesheet" href="src/styles/events.css" />
+  <link rel="stylesheet" href="src/styles/team.css" />
+</head>
+
+<body class="selection:bg-burnt selection:text-cream">
+  <!-- Custom Desktop Cursor with Dynamic Labels -->
+  <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-burnt w-0"></div>
+  </div>
+
+  <!-- Cinematic Page-to-Page Transition Curtain -->
+  <div id="page-transition-curtain" class="fixed inset-0 z-[90] bg-charcoal pointer-events-none opacity-0 flex flex-col items-center justify-center transition-opacity duration-300" aria-hidden="true">
+    <span class="font-mono text-[10px] tracking-[0.28em] uppercase text-burnt mb-2">I.N.D.U.S RISE</span>
+    <span id="page-transition-label" class="font-serif italic text-3xl sm:text-5xl text-cream">Navigating</span>
+  </div>
+
+  <!-- Brand Introduction Preloader (Cinematic Opening Screen Before Entering Website) -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-[#0D0A08] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+    <div class="absolute inset-0 bg-blueprint-dark opacity-40 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(217,84,30,0.22)_0%,transparent_64%)] pointer-events-none"></div>
+    <div class="relative z-10 flex flex-col items-center max-w-2xl">
+      <img src="images/indus-mark.png" alt="I.N.D.U.S RISE logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain mb-4 drop-shadow-[0_0_24px_rgba(217,84,30,0.35)]" />
+      <div class="overflow-hidden mb-3">
+        <p id="preloader-sub" class="font-mono text-xs tracking-[0.28em] uppercase text-burnt translate-y-full opacity-0">
+          DELHI TECHNICAL CAMPUS · EST. 2024
+        </p>
+      </div>
+      <div class="overflow-hidden py-1">
+        <h1 id="preloader-title" class="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-cream translate-y-full opacity-0">
+          I.N.D.U.S <span class="italic text-burnt">RISE</span>
+        </h1>
+      </div>
+      <p id="preloader-desc" class="mt-4 text-xs sm:text-sm tracking-[0.2em] uppercase text-cream/80 max-w-lg opacity-0">
+        Innovative National Development &amp; Unity for Self-Reliance
+      </p>
+      <div class="w-56 sm:w-72 h-[2px] bg-cream/15 mt-8 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-burnt w-0"></div>
+      </div>
+      <button id="preloader-enter-btn" onclick="dismissPreloaderNow()" class="mt-7 px-6 py-2.5 rounded-full bg-cream/10 hover:bg-cream/20 border border-cream/20 hover:border-cream/35 backdrop-blur-md text-cream font-mono text-[11px] uppercase tracking-[0.2em] transition-all duration-300 opacity-0 focus:outline-none focus:ring-2 focus:ring-cream/40">
+        Enter Experience ↗
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Responsive Navigation Bar -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-cream/10 bg-[#121211]/90 backdrop-blur-md text-cream">
+    <div id="navbar-inner" class="max-w-[1440px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <button onclick="switchView('home')" class="group flex items-center gap-3 text-left focus:outline-none">
+        <span class="inline-flex items-center justify-center w-9 h-9">
+          <img src="images/indus-mark.png" alt="I.N.D.U.S RISE logo" class="w-9 h-9 object-contain group-hover:scale-110 transition-transform" />
+        </span>
+        <div>
+          <span class="block font-sans font-bold tracking-[0.06em] text-sm sm:text-base leading-none">I.N.D.U.S</span>
+          <span class="block font-sans font-bold tracking-[0.06em] text-sm sm:text-base leading-tight text-burnt">RISE</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links + Sliding Active Indicator -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide" aria-label="Primary Navigation">
+        <button onclick="switchView('home')" data-nav="home" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors is-active" aria-current="page">
+          <span>Home</span>
+        </button>
+        <button onclick="switchView('about')" data-nav="about" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
+          <span>About</span>
+        </button>
+        <button onclick="scrollToSection('focus-section')" data-nav="focus" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
+          <span>Focus Areas</span>
+        </button>
+        <button onclick="switchView('events')" data-nav="events" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
+          <span>Events</span>
+        </button>
+        <button onclick="switchView('team')" data-nav="team" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
+          <span>Our Team</span>
+        </button>
+        <button onclick="scrollToSection('mission-section')" data-nav="mission" class="magnetic-btn nav-link py-1.5 hover:text-burnt transition-colors">
+          <span>Mission &amp; Vision</span>
+        </button>
+        <span id="nav-sliding-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <!-- Desktop Join CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button id="nav-join-btn" onclick="switchView('join')" data-nav="join" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-burnt hover:bg-burntHover text-cream text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm">
+          <span>Join Us</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-full border border-current/20 hover:border-burnt transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M10 17h10" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Full-Screen Editorial Drawer -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-charcoal text-cream border-t border-cream/10 px-6 py-8">
+      <div class="flex flex-col gap-5 font-serif text-3xl">
+        <button onclick="switchView('home')" data-nav="home" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between is-active">
+          <span>Home</span><span class="font-mono text-xs text-burnt">STORY</span>
+        </button>
+        <button onclick="switchView('about')" data-nav="about" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>About I.N.D.U.S</span><span class="font-mono text-xs text-stone">DTC</span>
+        </button>
+        <button onclick="scrollToSection('focus-section')" data-nav="focus" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>Focus Areas</span><span class="font-mono text-xs text-stone">SIX PILLARS</span>
+        </button>
+        <button onclick="switchView('events')" data-nav="events" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>Events Archive</span><span class="font-mono text-xs text-stone">INITIATIVES</span>
+        </button>
+        <button onclick="switchView('team')" data-nav="team" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>Our Team</span><span class="font-mono text-xs text-burnt">CORE TEAM</span>
+        </button>
+        <button onclick="scrollToSection('mission-section')" data-nav="mission" class="mobile-nav-link text-left hover:text-burnt transition-colors flex items-center justify-between">
+          <span>Mission &amp; Vision</span><span class="font-mono text-xs text-stone">PURPOSE</span>
+        </button>
+        <button onclick="switchView('join')" data-nav="join" class="mobile-nav-link mt-3 py-3.5 px-6 rounded-full bg-burnt text-cream font-sans text-base font-semibold text-center">
+          Join I.N.D.U.S RISE ↗
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PRIMARY VIEW: COMPLETE LONG-FORM SCROLLING STORYTELLING HOMEPAGE
+  ====================================================================== -->
+  <main id="view-home" class="page-view">
+
+    <!-- SECTION 01 — PINNED 3-BEAT 3D SCROLL EXPERIENCE -->
+    <section id="hero" data-theme="dark" data-fx="01,02,03,06,16,25,26,41,45" class="relative min-h-screen pt-24 pb-10 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#0D0A08] text-cream">
+      <div id="hero-parallax-grid" class="absolute inset-0 bg-blueprint-dark opacity-45 pointer-events-none" aria-hidden="true"></div>
+      <div id="hero-ambient-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_72%_52%,rgba(217,84,30,0.24)_0%,rgba(217,84,30,0.06)_38%,transparent_70%)] pointer-events-none" aria-hidden="true"></div>
+      <div id="hero-3d-container" class="absolute inset-0 z-0 opacity-95 pointer-events-auto" aria-label="Interactive 3D Innovation Ecosystem"></div>
+      <div class="hero-directional-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-cinematic-vignette absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+      <div id="hero-editorial-content" class="relative z-10 max-w-[1440px] w-full mx-auto my-auto py-8 pointer-events-none">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[390px] flex items-center pointer-events-auto">
+            <!-- CAPTION SCREEN 01: IDEA -->
+            <div id="hero-caption-0" class="hero-caption-screen w-full transition-opacity duration-300">
+              <div class="hero-stagger flex flex-wrap items-center gap-2.5 sm:gap-3.5 font-mono text-[11px] sm:text-xs tracking-[0.22em] uppercase text-cream/75 mb-6">
+                <span>THINK</span>
+                <span class="text-burnt font-bold">/</span>
+                <span>BUILD</span>
+                <span class="text-burnt font-bold">/</span>
+                <span>COLLABORATE</span>
+                <span class="text-burnt font-bold">/</span>
+                <span>GROW</span>
+              </div>
+
+              <h1 class="hero-stagger font-serif font-semibold text-[3rem] sm:text-6xl md:text-7xl xl:text-[5.1rem] leading-[1.03] tracking-[-0.02em] text-cream">
+                Where Business Meets Technology, and Ideas Become
+                <span class="text-burnt block mt-1">Impact.</span>
+              </h1>
+
+              <p class="hero-stagger mt-6 text-base sm:text-lg md:text-[1.15rem] text-cream/80 max-w-lg leading-relaxed">
+                An ecosystem for thinkers, builders, innovators and future entrepreneurs at Delhi Technical Campus.
+              </p>
+
+              <div class="hero-stagger mt-8 flex flex-wrap items-center gap-4">
+                <button onclick="scrollToSection('about-section')" data-cursor="EXPLORE" class="magnetic-btn group inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm sm:text-base transition-all duration-300 shadow-lg shadow-burnt/25">
+                  <span>Explore I.N.D.U.S</span>
+                  <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                </button>
+                <button onclick="scrollToSection('journey-section')" data-cursor="JOURNEY" class="magnetic-btn liquid-glass-pill inline-flex items-center gap-2 px-6 py-4 rounded-full hover:border-burnt text-cream text-sm sm:text-base font-medium transition-colors">
+                  <span>Discover Our Journey</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- CAPTION SCREEN 02: INNOVATION -->
+            <div id="hero-caption-1" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
+              <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
+                From raw curiosity to <span class="italic text-burnt font-normal">engineered</span> ventures.
+              </h2>
+              <p class="mt-6 text-base sm:text-lg text-cream/80 max-w-lg leading-relaxed">
+                Uniting artificial intelligence, applied research, product design, and entrepreneurial strategy into one collaborative student launchpad.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <button onclick="scrollToSection('focus-section')" data-cursor="PILLARS" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cream text-ink hover:bg-burnt hover:text-cream font-semibold text-sm transition-colors">
+                  <span>Inspect Six Focus Areas ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- CAPTION SCREEN 03: IMPACT -->
+            <div id="hero-caption-2" class="hero-caption-screen hidden lg:block lg:opacity-0 lg:pointer-events-none lg:absolute lg:inset-0 w-full mt-10 lg:mt-0">
+              <h2 class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
+                Architecting solutions that scale <span class="italic text-burnt font-normal">beyond campus.</span>
+              </h2>
+              <p class="mt-6 text-base sm:text-lg text-cream/80 max-w-lg leading-relaxed">
+                Innovative National Development &amp; Unity for Self-Reliance — empowering young leaders to turn bold ideas into measurable real-world impact.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <button onclick="switchView('events')" data-cursor="EVENTS" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm transition-colors">
+                  <span>Enter Events Archive ↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full flex flex-col items-center justify-center pt-4 pointer-events-auto">
+        <button onclick="scrollToSection('about-section')" class="group flex flex-col items-center gap-2 focus:outline-none" aria-label="Scroll down to About section">
+          <span class="font-mono text-[10px] tracking-[0.26em] uppercase text-cream/65 group-hover:text-burnt transition-colors">SCROLL TO SCRUB 3D JOURNEY</span>
+          <span class="w-[1px] h-7 bg-gradient-to-b from-burnt to-transparent"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — ABOUT I.N.D.U.S RISE -->
+    <section id="about-section" data-theme="light" data-fx="04,05,07,10,15,20,22,27,31,32,33" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="scroll-watermark text-outline-ink" data-speed="-90" aria-hidden="true">
+        SELF-RELIANCE
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">ABOUT I.N.D.U.S RISE</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">DELHI TECHNICAL CAMPUS</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[1.03] text-ink mb-8">
+              Not just a club. A space to
+              <span class="relative inline-block">
+                <span class="italic text-burnt font-normal">build</span>
+                <span aria-hidden="true" class="split-echo-ghost pointer-events-none select-none absolute inset-0 italic font-normal text-outline-ink opacity-0">build</span>
+              </span>
+              what comes next.
+            </h2>
+
+            <div id="about-visual-card" class="reveal-curtain relative rounded-3xl bg-creamDark/90 p-6 sm:p-8 shadow-md transition-all duration-500">
+              <div class="reveal-curtain-cover"></div>
+
+              <div class="flex items-center gap-2 mb-4">
+                <button type="button" onclick="setAboutLens(0)" data-about-tab="0" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-charcoal text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  01 · Ecosystem
+                </button>
+                <button type="button" onclick="setAboutLens(1)" data-about-tab="1" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cardWarm text-ink/75 hover:text-ink font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  02 · Ventures
+                </button>
+                <button type="button" onclick="setAboutLens(2)" data-about-tab="2" class="about-lens-tab flex-1 py-2 px-3 rounded-xl bg-cardWarm text-ink/75 hover:text-ink font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  03 · India First
+                </button>
+              </div>
+
+              <div id="about-lens-canvas" class="aspect-[4/3] rounded-2xl bg-cardWarm/95 shadow-inner flex flex-col items-center justify-center p-6 text-center transition-all duration-300">
+                <svg class="w-40 h-28 text-burnt mb-3" viewBox="0 0 180 110" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="12" y="14" width="156" height="82" rx="10" stroke-opacity="0.22" />
+                  <path d="M26 82 L62 56 L94 66 L146 28" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M134 28 H146 V40" stroke="#D9541E" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="62" cy="56" r="4" fill="#D9541E" />
+                  <circle cx="94" cy="66" r="4" fill="#24211E" />
+                  <circle cx="146" cy="28" r="4.5" fill="#D9541E" />
+                </svg>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">
+                  ECOSYSTEM ARCHITECTURE · DTC
+                </span>
+                <span class="text-xs text-stone mt-1.5 max-w-xs leading-relaxed">
+                  Where creativity meets opportunity and ideas transform into meaningful action at Delhi Technical Campus.
+                </span>
+              </div>
+
+              <div data-float="-28" class="parallax-float mt-5 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-charcoal text-cream px-5 py-4 rounded-2xl shadow-xl max-w-[260px]">
+                <p class="font-mono text-[10px] text-burnt uppercase tracking-widest mb-1">FULL FORM</p>
+                <p class="text-xs leading-relaxed text-cream/90">
+                  Innovative National Development &amp; Unity for Self-Reliance
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-7 text-base sm:text-lg text-ink/85 leading-[1.78]">
+            <p class="scroll-fade-up font-medium text-xl sm:text-2xl text-ink leading-relaxed">
+              I.N.D.U.S – Innovative National Development &amp; Unity for Self-Reliance is a student-driven platform at Delhi Technical Campus, dedicated to fostering innovation, entrepreneurship, leadership and a spirit of self-reliance among young minds.
+            </p>
+
+            <p class="scroll-fade-up">
+              The club serves as a dynamic ecosystem where creativity meets opportunity and ideas transform into meaningful action. It encourages students to think beyond conventional boundaries, explore entrepreneurial possibilities, develop practical skills and create solutions to real-world challenges.
+            </p>
+
+            <p class="scroll-fade-up">
+              Through collaborative initiatives, interactive workshops, competitions, industry interactions and innovation-driven activities, INDUS provides students with opportunities to discover their potential, strengthen their capabilities and turn their aspirations into achievements.
+            </p>
+
+            <p class="scroll-fade-up">
+              Rooted in the belief that young minds are the architects of tomorrow, INDUS strives to nurture a generation of confident innovators and responsible leaders who contribute not only to their personal growth but also to India's progress.
+            </p>
+
+            <blockquote class="scroll-fade-up mt-10 p-7 sm:p-9 rounded-3xl bg-creamDark/80 border-l-4 border-burnt">
+              <p class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug">
+                “At INDUS, we believe that the power to shape India's future lies in the ideas, innovation and determination of today's youth.”
+              </p>
+              <footer class="mt-4 font-mono text-xs uppercase tracking-widest text-burnt">
+                — I.N.D.U.S RISE CLUB · DELHI TECHNICAL CAMPUS
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Moving Typography Marquee Transition Band -->
+    <div data-fx="24" class="bg-charcoal border-y border-cream/10 py-4 overflow-hidden select-none">
+      <div id="scroll-marquee-track" class="animate-marquee items-center gap-8 font-mono text-xs uppercase tracking-[0.25em] text-cream/70">
+        <span>Entrepreneurship &amp; Business Development</span>
+        <span class="text-burnt">✦</span>
+        <span>Artificial Intelligence in Business</span>
+        <span class="text-burnt">✦</span>
+        <span>Startups &amp; Innovation</span>
+        <span class="text-burnt">✦</span>
+        <span>Technology &amp; Research</span>
+        <span class="text-burnt">✦</span>
+        <span>Indigenous Innovation &amp; Self-Reliance</span>
+        <span class="text-burnt">✦</span>
+        <span>Leadership &amp; Professional Development</span>
+        <span class="text-burnt">✦</span>
+        <span>Entrepreneurship &amp; Business Development</span>
+        <span class="text-burnt">✦</span>
+        <span>Artificial Intelligence in Business</span>
+        <span class="text-burnt">✦</span>
+        <span>Startups &amp; Innovation</span>
+        <span class="text-burnt">✦</span>
+        <span>Technology &amp; Research</span>
+        <span class="text-burnt">✦</span>
+        <span>Indigenous Innovation &amp; Self-Reliance</span>
+        <span class="text-burnt">✦</span>
+        <span>Leadership &amp; Professional Development</span>
+        <span class="text-burnt">✦</span>
+      </div>
+    </div>
+
+    <!-- SECTION 03 — OUR FOCUS AREAS -->
+    <section id="focus-section" data-theme="dark" data-fx="06,10,11,17,19,21,35,46" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="scroll-watermark text-outline-cream" data-speed="100" aria-hidden="true">
+        ARCHITECTURE
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">FOCUS AREAS</span>
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-stone">SIX PILLARS OF EXCELLENCE</span>
+            <div id="compass-dial" class="w-8 h-8 rounded-full border border-cream/25 flex items-center justify-center" title="Scroll orientation dial">
+              <span id="compass-dial-needle" class="block w-0.5 h-3.5 bg-burnt rounded-full origin-center"></span>
+            </div>
+          </div>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/15"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+          <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.5rem] leading-[1.03]">
+            Six directions. <span class="italic text-burnt font-normal">One vision.</span>
+          </h2>
+          <p class="scroll-fade-up text-cream/70 max-w-md text-sm sm:text-base leading-relaxed">
+            Explore the six foundational pillars uniting business acumen, emerging technology, and Indian self-reliance. Scroll or hover any pillar to inspect its architectural focus.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28 order-2 lg:order-1">
+            <div id="focus-visual-stage" class="rounded-3xl border border-cream/15 bg-charcoalSoft p-7 sm:p-9 min-h-[450px] flex flex-col justify-between transition-all duration-500 relative overflow-hidden">
+              <div id="focus-stage-glow" class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-burnt/15 blur-3xl pointer-events-none transition-all duration-500"></div>
+
+              <div class="flex items-center justify-between relative z-10">
+                <span id="focus-stage-index" class="font-mono text-xs tracking-widest text-burnt font-bold">PILLAR 01 / 06</span>
+                <span id="focus-stage-tag" class="px-3 py-1 rounded-full bg-cream/5 border border-cream/10 font-mono text-[10px] uppercase tracking-widest text-cream/80">VENTURE DESIGN</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 mt-4 p-1 rounded-xl bg-charcoal/90 border border-cream/10 relative z-10">
+                <button type="button" onclick="setFocusSubView('blueprint')" data-focus-sub="blueprint" class="focus-sub-btn py-1.5 px-2 rounded-lg bg-burnt text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  Blueprint
+                </button>
+                <button type="button" onclick="setFocusSubView('outcomes')" data-focus-sub="outcomes" class="focus-sub-btn py-1.5 px-2 rounded-lg text-cream/70 hover:text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  Key Focus
+                </button>
+                <button type="button" onclick="setFocusSubView('synergy')" data-focus-sub="synergy" class="focus-sub-btn py-1.5 px-2 rounded-lg text-cream/70 hover:text-cream font-mono text-[10px] uppercase tracking-wider font-bold transition-all">
+                  Ecosystem
+                </button>
+              </div>
+
+              <div id="focus-stage-graphic" class="my-6 min-h-[155px] flex items-center justify-center relative z-10 transition-all duration-300"></div>
+
+              <div class="relative z-10">
+                <h3 id="focus-stage-title" class="font-serif text-2xl sm:text-3xl font-semibold text-cream mb-2">
+                  Entrepreneurship &amp; Business Development
+                </h3>
+                <p id="focus-stage-desc" class="text-sm text-cream/75 leading-relaxed mb-5">
+                  Encouraging students to develop entrepreneurial thinking, understand business opportunities, build business models and transform innovative ideas into practical ventures.
+                </p>
+
+                <div class="pt-4 border-t border-cream/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="stepFocusPillar(-1)" aria-label="Previous Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">←</button>
+                    <button type="button" onclick="stepFocusPillar(1)" aria-label="Next Pillar" class="w-9 h-9 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center text-xs transition-colors">→</button>
+                  </div>
+
+                  <div id="focus-stage-dots" class="flex items-center gap-1.5">
+                    <button type="button" onclick="activateFocusPillar(0)" aria-label="Pillar 1" class="focus-dot w-2 h-2 rounded-full bg-burnt transition-all"></button>
+                    <button type="button" onclick="activateFocusPillar(1)" aria-label="Pillar 2" class="focus-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-burnt/60 transition-all"></button>
+                    <button type="button" onclick="activateFocusPillar(2)" aria-label="Pillar 3" class="focus-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-burnt/60 transition-all"></button>
+                    <button type="button" onclick="activateFocusPillar(3)" aria-label="Pillar 4" class="focus-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-burnt/60 transition-all"></button>
+                    <button type="button" onclick="activateFocusPillar(4)" aria-label="Pillar 5" class="focus-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-burnt/60 transition-all"></button>
+                    <button type="button" onclick="activateFocusPillar(5)" aria-label="Pillar 6" class="focus-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-burnt/60 transition-all"></button>
+                  </div>
+
+                  <button type="button" onclick="scrollToSection('join-section')" class="font-mono text-[10px] uppercase tracking-widest text-burnt hover:underline">
+                    Build Here ↗
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="focus-areas-list" class="lg:col-span-7 order-1 lg:order-2 space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — OUR MISSION -->
+    <section id="mission-section" data-theme="light" data-fx="08,13,14,20,23,42" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="scroll-watermark text-outline-ink" data-speed="-85" aria-hidden="true">
+        CURIOSITY → IMPACT
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR MISSION</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">ACTION &amp; EXECUTION</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl leading-[1.04] text-ink">
+              Turning curiosity into <span class="italic text-burnt font-normal">impact.</span>
+            </h2>
+
+            <p class="scroll-fade-up text-lg text-ink/90 leading-relaxed font-medium">
+              Our mission is to empower students with the knowledge, skills, exposure and entrepreneurial mindset required to transform innovative ideas into practical solutions and meaningful ventures.
+            </p>
+
+            <p class="scroll-fade-up text-base text-ink/80 leading-relaxed">
+              We are committed to creating opportunities that bridge the gap between academic learning and real-world experience while fostering creativity, collaboration, leadership and problem-solving abilities.
+            </p>
+
+            <p class="scroll-fade-up font-mono text-xs uppercase tracking-widest text-burnt pt-2">
+              Through innovation-driven initiatives, entrepreneurship development, workshops, competitions, industry interactions and collaborative projects, we strive to:
+            </p>
+
+            <div id="mission-interactive-lens" class="p-6 rounded-2xl bg-cardWarm shadow-sm border border-ink/10 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="mission-lens-step" class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">PILLAR 01 / 05 · ACTIVE</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepMissionPillar(-1)" aria-label="Previous Mission Pillar" class="w-8 h-8 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center text-xs transition-colors">←</button>
+                  <button type="button" onclick="stepMissionPillar(1)" aria-label="Next Mission Pillar" class="w-8 h-8 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center text-xs transition-colors">→</button>
+                </div>
+              </div>
+              <div>
+                <h3 id="mission-lens-title" class="font-serif text-2xl font-semibold text-ink">Promote Innovation</h3>
+                <p id="mission-lens-detail" class="text-sm text-ink/80 leading-relaxed mt-1">
+                  Encourage creative thinking, experimentation and the development of indigenous solutions.
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-1">
+                <button type="button" onclick="selectMissionPillar(0)" data-mission-dot="0" class="mission-lens-dot h-1.5 w-8 rounded-full bg-burnt transition-all" aria-label="Mission 01"></button>
+                <button type="button" onclick="selectMissionPillar(1)" data-mission-dot="1" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 02"></button>
+                <button type="button" onclick="selectMissionPillar(2)" data-mission-dot="2" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 03"></button>
+                <button type="button" onclick="selectMissionPillar(3)" data-mission-dot="3" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 04"></button>
+                <button type="button" onclick="selectMissionPillar(4)" data-mission-dot="4" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 05"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div onclick="selectMissionPillar(0)" onmouseenter="selectMissionPillar(0)" data-mission-card="0" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-md -translate-y-1 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">01 // PROMOTE INNOVATION</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-burnt font-bold">ACTIVE</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Promote Innovation</h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                Encourage creative thinking, experimentation and the development of indigenous solutions.
+              </p>
+            </div>
+
+            <div onclick="selectMissionPillar(1)" onmouseenter="selectMissionPillar(1)" data-mission-card="1" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300 sm:translate-y-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">02 // FOSTER ENTREPRENEURSHIP</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Foster Entrepreneurship</h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                Inspire students to identify opportunities, develop business ideas and transform them into sustainable ventures.
+              </p>
+            </div>
+
+            <div onclick="selectMissionPillar(2)" onmouseenter="selectMissionPillar(2)" data-mission-card="2" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">03 // DEVELOP LEADERSHIP</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Develop Leadership</h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                Build confidence, communication, teamwork and decision-making capabilities.
+              </p>
+            </div>
+
+            <div onclick="selectMissionPillar(3)" onmouseenter="selectMissionPillar(3)" data-mission-card="3" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300 sm:translate-y-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">04 // ENCOURAGE COLLABORATION</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Encourage Collaboration</h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                Create a supportive environment where diverse perspectives come together to generate impactful ideas.
+              </p>
+            </div>
+
+            <div onclick="selectMissionPillar(4)" onmouseenter="selectMissionPillar(4)" data-mission-card="4" data-cursor="FOCUS" class="mission-stack-card cursor-pointer sm:col-span-2 sm:mt-4 p-7 sm:p-8 rounded-2xl bg-charcoal text-cream shadow-lg transition-all duration-300">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-burnt font-bold">05 // STRENGTHEN SELF-RELIANCE</span>
+                    <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-cream/60">INSPECT</span>
+                  </div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream mt-1 mb-2">Strengthen Self-Reliance</h3>
+                  <p class="text-sm sm:text-base text-cream/85 leading-relaxed max-w-2xl">
+                    Motivate young innovators to contribute to India's technological, industrial and economic growth.
+                  </p>
+                </div>
+                <span class="font-mono text-3xl text-burnt/60 hidden sm:inline">05</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mission-reading-banner" class="mt-16 sm:mt-24 pt-10 border-t border-ink/15 text-center">
+          <p id="mission-highlight-quote" class="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-medium text-ink max-w-4xl mx-auto leading-tight">
+            “Transform curiosity into creativity, creativity into innovation and innovation into impact.”
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="selectMissionStageWord(0)" data-mword-btn="0" class="mword-pill px-4 py-1.5 rounded-full bg-charcoal text-cream font-mono text-[11px] uppercase tracking-wider transition-all">01 · Curiosity</button>
+            <button type="button" onclick="selectMissionStageWord(1)" data-mword-btn="1" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">02 · Creativity</button>
+            <button type="button" onclick="selectMissionStageWord(2)" data-mword-btn="2" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">03 · Innovation</button>
+            <button type="button" onclick="selectMissionStageWord(3)" data-mword-btn="3" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">04 · Impact</button>
+          </div>
+          <p id="mission-stage-caption" class="mt-4 font-mono text-xs text-stone max-w-xl mx-auto">
+            Stage 01 — Curiosity: Questioning conventional boundaries and discovering real-world opportunities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curved SVG Transition bridging Cream (Mission) to Dark (Vision) -->
+    <div data-fx="39" class="bg-blueprint-cream text-charcoal leading-none overflow-hidden" aria-hidden="true">
+      <svg class="w-full h-10 sm:h-16 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,0 Q720,80 1440,0 L1440,80 L0,80 Z" fill="#121211"></path>
+      </svg>
+    </div>
+
+    <!-- SECTION 05 — OUR VISION -->
+    <section id="vision-section" data-theme="dark" data-fx="36,39,40,45" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_76%_50%,rgba(217,84,30,0.18)_0%,rgba(246,242,234,0.03)_36%,transparent_72%)] pointer-events-none" aria-hidden="true"></div>
+      <div class="scroll-watermark text-outline-cream" data-speed="-90" aria-hidden="true">
+        VISION
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR VISION</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-cream/75">SELF-RELIANT TOMORROW</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/20"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[1.04] text-cream">
+              Innovate for India. <span class="italic text-burnt font-normal block sm:inline">Lead beyond boundaries.</span>
+            </h2>
+
+            <p class="scroll-fade-up text-lg sm:text-xl text-cream/95 leading-relaxed font-medium">
+              To establish INDUS as a leading platform for nurturing innovative thinkers, visionary entrepreneurs and responsible leaders who contribute to India's journey towards self-reliance and global excellence.
+            </p>
+
+            <p class="scroll-fade-up text-base sm:text-lg text-cream/85 leading-relaxed">
+              We envision creating an ecosystem where ideas are encouraged, innovation is empowered and opportunities are transformed into impactful solutions.
+            </p>
+
+            <p class="scroll-fade-up text-base sm:text-lg text-cream/85 leading-relaxed">
+              Our aspiration is to inspire young minds to move beyond conventional thinking, develop indigenous technologies, build sustainable ventures and address challenges that shape the nation's future.
+            </p>
+
+            <p class="scroll-fade-up text-base sm:text-lg text-cream/85 leading-relaxed">
+              We aim to cultivate a generation that does not simply adapt to change but leads it — a generation that believes in the potential of India, takes pride in indigenous innovation and possesses the courage to transform possibilities into reality.
+            </p>
+
+            <div class="pt-5 border-t border-cream/20">
+              <p class="font-serif italic text-2xl sm:text-3xl text-burnt">
+                “Our vision is to inspire minds that innovate for India and lead towards a self-reliant tomorrow.”
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl border border-cream/15 bg-[#1B1815] p-6 sm:p-8 aspect-square flex flex-col justify-between overflow-hidden shadow-2xl">
+              <div class="flex items-center justify-between z-10">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cream/80">ECOSYSTEM TOPOLOGY</span>
+                <span class="inline-flex items-center gap-2 font-mono text-[10px] text-burnt uppercase">
+                  <span class="w-2 h-2 rounded-full bg-burnt animate-pulse"></span> ACTIVE
+                </span>
+              </div>
+
+              <div id="vision-3d-container" class="absolute inset-0 z-[1]" aria-hidden="true"></div>
+
+              <div class="relative z-10 mt-auto pt-4 border-t border-cream/15 flex items-center justify-between text-xs font-mono text-cream/85">
+                <span>INDIGENOUS TECH</span>
+                <span>GLOBAL EXCELLENCE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — EVENTS & EXPERIENCES -->
+    <section id="events-section" data-theme="light" data-fx="06,15,28,30,34,38" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="scroll-watermark text-outline-ink" data-speed="95" aria-hidden="true">
+        EXPERIENCES
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">EVENTS &amp; EXPERIENCES</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">OFFICIAL INITIATIVES</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[1.04] text-ink">
+              Where ideas leave the room and enter the <span class="italic text-burnt font-normal">real world.</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="scrollEventsTrack(-1)" aria-label="Scroll Events Left" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">←</button>
+            <button type="button" onclick="scrollEventsTrack(1)" aria-label="Scroll Events Right" class="w-11 h-11 rounded-full bg-cardWarm shadow-sm hover:bg-burnt hover:text-cream flex items-center justify-center transition-colors">→</button>
+            <button type="button" onclick="switchView('events')" data-cursor="ARCHIVE" class="magnetic-btn ml-2 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-burnt text-cream text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+              <span>Full Events Archive</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="events-horizontal-wrapper" data-cursor="DRAG" class="overflow-x-auto no-scrollbar py-4 px-1 -mx-1 cursor-grab active:cursor-grabbing touch-pan-x">
+          <div id="events-horizontal-track" class="flex gap-6 sm:gap-8 w-max py-2 will-change-transform"></div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-4">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">SWIPE OR DRAG GALLERY</span>
+          <div class="flex-1 h-[2px] bg-ink/10 rounded-full overflow-hidden">
+            <div id="events-track-bar" class="h-full bg-burnt w-[12%] transition-all duration-150"></div>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-ink">01 — 08</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — LEADERSHIP SPOTLIGHT -->
+    <section id="team-preview-section" data-theme="dark" data-fx="21,29,44,48" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="scroll-watermark text-outline-cream" data-speed="-85" aria-hidden="true">
+        LEADERSHIP
+      </div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">LEADERSHIP</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">CORE TEAM &amp; ARCHIVE</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-cream/15"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.35rem] leading-[1.04]">
+              Architects of the <span class="italic text-burnt font-normal">ecosystem.</span>
+            </h2>
+            <p class="scroll-fade-up mt-4 text-cream/75 max-w-xl text-base leading-relaxed">
+              Meet the student leaders driving strategy, artificial intelligence, operations, and creative storytelling at Delhi Technical Campus.
+            </p>
+          </div>
+
+          <button onclick="switchView('team')" data-cursor="TEAM" class="magnetic-btn self-start lg:self-end inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream text-sm font-semibold transition-all shadow-lg">
+            <span>Explore Full Team</span>
+            <span>↗</span>
+          </button>
+        </div>
+
+        <div id="home-team-spotlight" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- Curved SVG Transition bridging Dark (Team Spotlight) to Warm Cream (Journey) -->
+    <div data-fx="39" class="bg-blueprint-dark text-cream leading-none overflow-hidden" aria-hidden="true">
+      <svg class="w-full h-10 sm:h-16 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,0 Q720,80 1440,0 L1440,80 L0,80 Z" fill="#F6F2EA"></path>
+      </svg>
+    </div>
+
+    <!-- SECTION 08 — THE INDUS JOURNEY -->
+    <section id="journey-section" data-theme="light" data-fx="36,50" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-cream text-ink overflow-hidden">
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="section-header-bar">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">THE INDUS JOURNEY</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-stone">ECOSYSTEM PROGRESSION</span>
+          <div class="scroll-draw-line absolute bottom-0 left-0 right-0 h-[1px] bg-ink/15"></div>
+        </div>
+
+        <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl leading-[1.05] text-ink max-w-3xl mb-16">
+          From initial spark to <span class="italic text-burnt font-normal">real-world impact.</span>
+        </h2>
+
+        <div class="relative">
+          <div class="hidden lg:block absolute top-9 left-0 right-0 h-[2px] bg-ink/15">
+            <div id="journey-progress-line" class="h-full bg-burnt w-0"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">01</div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Curiosity</h3>
+              <p class="text-xs text-ink/75 leading-relaxed">Questioning conventional boundaries and exploring emerging business and technology frontiers.</p>
+            </div>
+
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">02</div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Ideas</h3>
+              <p class="text-xs text-ink/75 leading-relaxed">Identifying real-world problems and structuring original, indigenous solution concepts.</p>
+            </div>
+
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">03</div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Collaboration</h3>
+              <p class="text-xs text-ink/75 leading-relaxed">Uniting multidisciplinary student builders, analysts, designers, and mentors at DTC.</p>
+            </div>
+
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">04</div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Innovation</h3>
+              <p class="text-xs text-ink/75 leading-relaxed">Applying AI, research, and entrepreneurial strategy to engineer scalable prototypes.</p>
+            </div>
+
+            <div class="journey-step group p-6 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-full bg-charcoal text-cream group-hover:bg-burnt flex items-center justify-center font-mono text-xs font-bold mb-6 transition-colors">05</div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-2">Execution</h3>
+              <p class="text-xs text-ink/75 leading-relaxed">Validating business models, building ventures, and competing in national ecosystems.</p>
+            </div>
+
+            <div class="journey-step group p-6 rounded-2xl bg-charcoal text-cream transition-all duration-300 shadow-md hover:-translate-y-1">
+              <div class="w-12 h-12 rounded-full bg-burnt text-cream flex items-center justify-center font-mono text-xs font-bold mb-6">06</div>
+              <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Impact</h3>
+              <p class="text-xs text-cream/80 leading-relaxed">Contributing meaningfully to India's self-reliance, industry, and future leadership.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09 — JOIN I.N.D.U.S RISE -->
+    <section id="join-section" data-theme="dark" data-fx="36,40" class="relative py-24 sm:py-32 px-5 sm:px-10 bg-blueprint-dark text-cream overflow-hidden">
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="rounded-[2.25rem] border border-cream/15 bg-charcoalSoft/90 p-8 sm:p-14 lg:p-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">JOIN I.N.D.U.S RISE</span>
+            <h2 class="reveal-headline font-serif font-semibold text-4xl sm:text-6xl leading-[1.04]">
+              Have an idea? Give it somewhere to <span class="italic text-burnt font-normal">grow.</span>
+            </h2>
+            <p class="scroll-fade-up text-base sm:text-lg text-cream/80 leading-relaxed max-w-xl">
+              Connect with curious minds, explore new opportunities, develop your skills and become part of a community that believes in building the future.
+            </p>
+
+            <div class="pt-3 flex flex-wrap items-center gap-4">
+              <button onclick="switchView('join')" data-cursor="JOIN" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm sm:text-base transition-all">
+                <span>Join the Community</span>
+                <span>↗</span>
+              </button>
+              <button onclick="switchView('team')" data-cursor="CONNECT" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-cream/25 hover:border-burnt text-cream font-medium text-sm sm:text-base transition-colors">
+                <span>Connect With Us</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-dashed border-burnt/50 bg-charcoal p-7 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">MEMBERSHIP PORTAL</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cream/10 font-mono text-[10px] text-cream/75">PLACEHOLDER</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-cream">Official Membership Registration Form</h3>
+              <p class="text-xs sm:text-sm text-cream/70 leading-relaxed">
+                This block is reserved for the official Delhi Technical Campus I.N.D.U.S RISE CLUB intake form. Register your interest below to be notified when cohort applications open.
+              </p>
+
+              <form onsubmit="handleInterestSubmit(event)" class="space-y-3 pt-1">
+                <input type="text" required placeholder="Full Name (DTC Student)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                <input type="email" required placeholder="Official or Personal Email" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-cream text-ink hover:bg-burnt hover:text-cream font-semibold text-sm transition-colors">
+                  Request Membership Link ↗
+                </button>
+              </form>
+              <p id="home-join-feedback" class="hidden font-mono text-xs text-burnt"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       DEDICATED PAGE VIEW 02: ABOUT I.N.D.U.S RISE
+  ====================================================================== -->
+  <section id="view-about" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="section-header-bar border-b border-ink/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">ABOUT I.N.D.U.S RISE</span>
+        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
+      </div>
+
+      <h1 class="font-serif font-semibold text-5xl sm:text-7xl leading-[1.03] text-ink max-w-4xl mb-10">
+        Not just a club. A space to <span class="italic text-burnt font-normal">build</span> what comes next.
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-8 space-y-6 text-lg text-ink/85 leading-relaxed">
+          <p class="font-medium text-2xl text-ink">
+            I.N.D.U.S – Innovative National Development &amp; Unity for Self-Reliance is a student-driven platform at Delhi Technical Campus, dedicated to fostering innovation, entrepreneurship, leadership and a spirit of self-reliance among young minds.
+          </p>
+          <p>
+            The club serves as a dynamic ecosystem where creativity meets opportunity and ideas transform into meaningful action. It encourages students to think beyond conventional boundaries, explore entrepreneurial possibilities, develop practical skills and create solutions to real-world challenges.
+          </p>
+          <p>
+            Through collaborative initiatives, interactive workshops, competitions, industry interactions and innovation-driven activities, INDUS provides students with opportunities to discover their potential, strengthen their capabilities and turn their aspirations into achievements.
+          </p>
+          <p>
+            Rooted in the belief that young minds are the architects of tomorrow, INDUS strives to nurture a generation of confident innovators and responsible leaders who contribute not only to their personal growth but also to India's progress.
+          </p>
+          <blockquote class="p-8 rounded-3xl bg-creamDark border-l-4 border-burnt font-serif italic text-2xl sm:text-3xl text-ink">
+            “At INDUS, we believe that the power to shape India's future lies in the ideas, innovation and determination of today's youth.”
+          </blockquote>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6">
+          <div class="p-7 rounded-3xl bg-charcoal text-cream space-y-4">
+            <span class="font-mono text-xs text-burnt uppercase tracking-widest">INSTITUTION</span>
+            <h2 class="font-serif text-3xl font-semibold">Delhi Technical Campus</h2>
+            <p class="text-sm text-cream/75 leading-relaxed">
+              Where Business Meets Technology, and Ideas Become Impact.
+            </p>
+            <div class="pt-4 border-t border-cream/10 flex flex-col gap-3">
+              <button onclick="switchView('team')" class="w-full py-3 rounded-full bg-burnt text-cream text-xs font-semibold uppercase tracking-wider">Meet Our Team ↗</button>
+              <button onclick="switchView('events')" class="w-full py-3 rounded-full border border-cream/20 text-cream text-xs font-semibold uppercase tracking-wider">Explore Events ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE VIEW 03: COMPLETE EVENTS ARCHIVE
+  ====================================================================== -->
+  <section id="view-events" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="section-header-bar border-b border-ink/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">EVENTS ARCHIVE</span>
+        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest hover:text-burnt">← Back to Full Story</button>
+      </div>
+
+      <h1 class="font-serif font-semibold text-5xl sm:text-7xl leading-[1.03] text-ink max-w-4xl mb-6">
+        Where ideas leave the room and enter the <span class="italic text-burnt font-normal">real world.</span>
+      </h1>
+      <p class="text-stone max-w-2xl mb-10 text-base sm:text-lg">
+        Complete record of all official I.N.D.U.S RISE CLUB initiatives, sessions, bootcamps, and technical exposures. Select a filter or click any event card to enter its dedicated detail page and gallery.
+      </p>
+
+      <div id="events-filter-bar" class="flex flex-wrap items-center gap-2.5 mb-12">
+        <button type="button" onclick="filterEventsArchive('all')" data-ev-filter="all" class="ev-filter-btn px-5 py-2.5 rounded-full bg-charcoal text-cream font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          All Initiatives
+        </button>
+        <button type="button" onclick="filterEventsArchive('ai')" data-ev-filter="ai" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          AI &amp; Data
+        </button>
+        <button type="button" onclick="filterEventsArchive('business')" data-ev-filter="business" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          Business &amp; Strategy
+        </button>
+        <button type="button" onclick="filterEventsArchive('tech')" data-ev-filter="tech" class="ev-filter-btn px-5 py-2.5 rounded-full bg-cardWarm text-ink/80 hover:bg-creamDark font-mono text-xs uppercase tracking-wider font-bold shadow-sm transition-all">
+          Tech &amp; Indigenous Innovation
+        </button>
+      </div>
+
+      <div id="full-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE VIEW 04: INDIVIDUAL EVENT DETAIL & MULTI-PHOTO GALLERY
+  ====================================================================== -->
+  <section id="view-event-detail" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-cream text-ink">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="section-header-bar border-b border-ink/15">
+        <button onclick="switchView('events')" class="font-mono text-xs uppercase tracking-widest text-burnt hover:underline font-bold">← Back to Events Archive</button>
+        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-stone hover:text-burnt">← Back to Story</button>
+      </div>
+
+      <!-- Event Detail Header & Authentic Metadata -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-16">
+        <div class="lg:col-span-8 space-y-6">
+          <span id="detail-event-meta" class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold block"></span>
+          <h1 id="detail-event-title" class="font-serif font-semibold text-4xl sm:text-6xl xl:text-[4.5rem] leading-[1.03] text-ink"></h1>
+          <div id="detail-event-badges" class="flex flex-wrap gap-2.5"></div>
+          <p id="detail-event-desc" class="text-base sm:text-xl text-ink/85 leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6">
+          <div id="detail-event-speakers-wrap" class="hidden rounded-3xl bg-cardWarm border border-ink/10 p-6 sm:p-7 space-y-3 shadow-sm">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold block">SPEAKERS &amp; GUESTS</span>
+            <ul id="detail-event-speakers" class="space-y-2.5"></ul>
+          </div>
+
+          <div class="rounded-3xl bg-creamDark/80 border border-ink/10 p-6 sm:p-7 space-y-4">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-stone font-bold block">EVENT HIGHLIGHTS</span>
+            <div id="detail-event-highlights" class="flex flex-wrap gap-2"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Dedicated Multi-Photo Event Gallery -->
+      <div class="rounded-[2.25rem] bg-cardWarm border border-ink/10 p-6 sm:p-10 lg:p-12 shadow-lg mb-14">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-ink/10">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-burnt font-bold">DEDICATED EVENT GALLERY</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">Visual Archive</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="stepEventGallerySlide(-1)" aria-label="Previous photo" class="w-10 h-10 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors">←</button>
+            <span id="event-gallery-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 03</span>
+            <button type="button" onclick="stepEventGallerySlide(1)" aria-label="Next photo" class="w-10 h-10 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center transition-colors">→</button>
+          </div>
+        </div>
+
+        <!-- Primary Interactive Slide Stage (Touch Swipe Enabled) -->
+        <div id="event-gallery-stage" class="gallery-stage-frame relative w-full aspect-[16/10] max-h-[560px] rounded-2xl bg-creamDark overflow-hidden mb-4"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <p id="event-gallery-caption" class="font-mono text-xs text-stone"></p>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">SWIPE ON MOBILE · CLICK PHOTO FOR LIGHTBOX</span>
+        </div>
+
+        <!-- Varied Proportions Editorial Thumbnail Strip -->
+        <div id="event-gallery-thumbs" class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-end mb-8"></div>
+
+        <!-- Honest Frontend-Only Local Photo Preview Tool -->
+        <div class="pt-6 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold block">ORGANIZER PHOTO PREVIEW (LOCAL BROWSER ONLY)</span>
+            <p id="event-local-upload-status" class="font-mono text-[11px] text-stone">
+              No backend upload API is connected yet; selected files preview in this browser session only.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal hover:bg-burnt text-cream font-mono text-[11px] uppercase tracking-wider font-bold transition-colors">
+              <span>+ Preview Event Photos</span>
+              <input id="event-local-upload-input" type="file" multiple accept="image/*" class="hidden" onchange="handleLocalEventPhotoUpload(event)" />
+            </label>
+            <button type="button" onclick="clearLocalEventPhotoPreviews()" class="px-4 py-2.5 rounded-full bg-creamDark hover:bg-ink hover:text-cream font-mono text-[11px] uppercase tracking-wider text-ink transition-colors">
+              Clear Preview
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Event Switcher -->
+      <div class="pt-6 border-t border-ink/15 flex items-center justify-between gap-3">
+        <button type="button" onclick="navigateEventDetail(-1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cardWarm hover:bg-charcoal hover:text-cream border border-ink/10 font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          ← Previous Event
+        </button>
+        <span id="detail-event-nav-counter" class="font-mono text-xs uppercase tracking-widest text-stone">01 / 08</span>
+        <button type="button" onclick="navigateEventDetail(1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cardWarm hover:bg-charcoal hover:text-cream border border-ink/10 font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+          Next Event →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE VIEW 05: OUR TEAM (NO YEAR/SERIAL NUMBERS + COLLAPSIBLE ARCHIVES)
+  ====================================================================== -->
+  <section id="view-team" class="page-view hidden min-h-screen pt-32 pb-24 px-5 sm:px-10 bg-blueprint-dark text-cream">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="section-header-bar border-b border-cream/15">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-burnt font-bold">OUR TEAM</span>
+        <button onclick="switchView('home')" class="font-mono text-xs uppercase tracking-widest text-cream/75 hover:text-burnt">← Back to Full Story</button>
+      </div>
+
+      <!-- Creative Portfolio Hero + Live Interactive Member Spotlight Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-burnt/40 bg-burnt/10 font-mono text-xs text-burnt uppercase tracking-widest">
+            CREATIVE COLLECTIVE · DELHI TECHNICAL CAMPUS
+          </span>
+          <h1 class="font-serif font-semibold text-5xl sm:text-7xl leading-[1.02]">
+            The minds turning <span class="italic text-burnt font-normal">vision</span> into velocity.
+          </h1>
+          <p class="text-cream/75 text-base sm:text-lg leading-relaxed max-w-xl">
+            Select or hover any member of the Core Team below to inspect their leadership role, direct telephone, and official email contact.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div id="team-spotlight-panel" class="rounded-[2rem] border border-cream/15 bg-charcoalSoft p-7 sm:p-10 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row gap-7 items-center">
+              <div id="spotlight-avatar" class="team-mask-arch relative overflow-hidden w-36 h-44 sm:w-44 sm:h-52 shrink-0 bg-charcoal border border-burnt/50 flex flex-col items-center justify-center p-4 text-center">
+                <span id="spotlight-initials" class="font-serif text-4xl text-burnt font-semibold">AP</span>
+                <span class="font-mono text-[9px] uppercase tracking-widest text-stone mt-2">[ PHOTO PLACEHOLDER ]</span>
+              </div>
+
+              <div class="space-y-3 text-center sm:text-left flex-1">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span id="spotlight-badge" class="px-3 py-1 rounded-full bg-burnt text-cream font-mono text-[11px] font-bold uppercase tracking-wider">President</span>
+                  <span class="font-mono text-xs text-stone">CORE TEAM</span>
+                </div>
+                <h2 id="spotlight-name" class="font-serif text-3xl sm:text-4xl font-semibold text-cream">Akshit Panwar</h2>
+                <div id="spotlight-contacts" class="pt-2 space-y-2 text-sm font-mono"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CURRENT CORE TEAM DIRECTORY -->
+      <div class="mb-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cream/15 pb-4 mb-10">
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold">Core Team</h2>
+          <span class="font-mono text-xs text-burnt uppercase tracking-widest">OFFICIAL MEMBERS</span>
+        </div>
+
+        <div id="full-current-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- COLLAPSIBLE 2025 CORE MEMBERS ACCORDION (COLLAPSED BY DEFAULT) -->
+      <div class="rounded-[2.25rem] bg-blueprint-cream text-ink p-7 sm:p-12 shadow-xl mb-8">
+        <button
+          id="accordion-2025-btn"
+          type="button"
+          onclick="toggleTeamAccordion('2025')"
+          aria-expanded="false"
+          aria-controls="accordion-2025-panel"
+          class="team-accordion-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none group"
+        >
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold block">FOUNDATIONAL LEGACY · PREVIOUS TENURE</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink group-hover:text-burnt transition-colors mt-1">2025 Core Members</h2>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-cardWarm border border-ink/15 flex items-center justify-center shrink-0 text-ink group-hover:bg-burnt group-hover:text-cream group-hover:border-burnt transition-colors">
+            <svg class="team-accordion-chevron w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+
+        <div id="accordion-2025-panel" class="team-accordion-panel" aria-hidden="true" inert>
+          <div class="team-accordion-inner">
+            <div class="pt-8 mt-6 border-t border-ink/15">
+              <div id="full-2025-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE 2024 CORE MEMBERS ACCORDION (COLLAPSED BY DEFAULT) -->
+      <div class="rounded-[2.25rem] bg-creamDark text-ink p-7 sm:p-12 shadow-xl">
+        <button
+          id="accordion-2024-btn"
+          type="button"
+          onclick="toggleTeamAccordion('2024')"
+          aria-expanded="false"
+          aria-controls="accordion-2024-panel"
+          class="team-accordion-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none group"
+        >
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold block">INAUGURAL COHORT · FOUNDING TENURE</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink group-hover:text-burnt transition-colors mt-1">2024 Core Members</h2>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-cardWarm border border-ink/15 flex items-center justify-center shrink-0 text-ink group-hover:bg-burnt group-hover:text-cream group-hover:border-burnt transition-colors">
+            <svg class="team-accordion-chevron w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+
+        <div id="accordion-2024-panel" class="team-accordion-panel" aria-hidden="true" inert>
+          <div class="team-accordion-inner">
+            <div class="pt-8 mt-6 border-t border-ink/15">
+              <div id="full-2024-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT GALLERY FULL-SCREEN LIGHTBOX -->
+  <div id="event-lightbox" role="dialog" aria-modal="true" aria-label="Event Photo Lightbox" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/90 p-4 sm:p-8" onclick="closeEventLightbox()">
+    <div class="relative max-w-5xl w-full flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-cream">
+        <span id="event-lightbox-counter" class="font-mono text-xs uppercase tracking-widest text-burnt font-bold">01 / 01</span>
+        <button id="event-lightbox-close" type="button" onclick="closeEventLightbox()" aria-label="Close photo lightbox" class="w-10 h-10 rounded-full border border-cream/25 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="relative w-full flex items-center justify-center">
+        <button type="button" onclick="stepEventLightbox(-1)" aria-label="Previous lightbox photo" class="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-charcoal/80 hover:bg-burnt text-cream flex items-center justify-center transition-colors">←</button>
+        <img id="event-lightbox-img" src="" alt="" class="max-h-[76vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl" />
+        <button type="button" onclick="stepEventLightbox(1)" aria-label="Next lightbox photo" class="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-charcoal/80 hover:bg-burnt text-cream flex items-center justify-center transition-colors">→</button>
+      </div>
+
+      <p id="event-lightbox-caption" class="font-mono text-xs text-cream/80 text-center"></p>
+    </div>
+  </div>
+
+  <!-- TEAM MEMBER POP-UP SHOWCASE CARD MODAL -->
+  <div id="team-member-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/80 backdrop-blur-md p-5" onclick="closeTeamModal()">
+    <div id="team-modal-card" class="bg-charcoalSoft text-cream rounded-[2rem] max-w-xl w-full p-7 sm:p-10 relative border border-burnt/40 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-burnt/15 blur-2xl pointer-events-none"></div>
+
+      <div class="flex items-center justify-between mb-6 relative z-10">
+        <span id="team-modal-index" class="font-mono text-xs uppercase tracking-[0.2em] text-burnt font-bold">CORE TEAM PROFILE</span>
+        <button onclick="closeTeamModal()" aria-label="Close member profile" class="w-10 h-10 rounded-full border border-cream/20 hover:border-burnt hover:bg-burnt text-cream flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-7 relative z-10">
+        <div id="team-modal-avatar" class="team-mask-arch relative w-36 h-44 sm:w-40 sm:h-48 shrink-0 bg-gradient-to-br from-[#26201B] via-[#151311] to-[#0D0A08] border border-burnt/50 flex flex-col items-center justify-center p-4 text-center overflow-hidden"></div>
+
+        <div class="text-center sm:text-left flex-1 space-y-2.5">
+          <span id="team-modal-role" class="inline-block px-3.5 py-1 rounded-full bg-burnt text-cream font-mono text-[11px] font-bold uppercase tracking-wider"></span>
+          <h3 id="team-modal-name" class="font-serif text-3xl sm:text-4xl font-semibold text-cream leading-tight"></h3>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-stone">I.N.D.U.S RISE · DELHI TECHNICAL CAMPUS</p>
+          <div id="team-modal-contacts" class="pt-3 space-y-2 text-sm font-mono"></div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-cream/10 flex items-center justify-between relative z-10">
+        <button onclick="navigateTeamModal(-1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">← Prev Member</button>
+        <button onclick="navigateTeamModal(1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-burnt hover:text-burnt font-mono text-xs uppercase tracking-wider transition-colors">Next Member →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10 — FOOTER & ANIMATED BRAND SIGNATURE -->
+  <footer class="bg-charcoal text-cream border-t border-cream/10 pt-20 pb-12 px-5 sm:px-10 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-cream/10">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="images/indus-mark.png" alt="I.N.D.U.S RISE logo" class="w-10 h-10 object-contain" />
+            <span class="font-serif text-2xl font-semibold tracking-wide">I.N.D.U.S RISE CLUB</span>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-widest text-burnt">
+            Innovative National Development &amp; Unity for Self-Reliance
+          </p>
+          <p class="font-serif italic text-2xl text-cream/90 max-w-md">
+            “Where Business Meets Technology, and Ideas Become Impact.”
+          </p>
+          <p class="text-xs font-mono uppercase tracking-widest text-stone pt-2">
+            Delhi Technical Campus
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-stone mb-4">NAVIGATION</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="switchView('home')" class="hover:text-burnt transition-colors">Home</button></li>
+            <li><button onclick="switchView('about')" class="hover:text-burnt transition-colors">About I.N.D.U.S</button></li>
+            <li><button onclick="scrollToSection('focus-section')" class="hover:text-burnt transition-colors">Six Focus Areas</button></li>
+            <li><button onclick="switchView('events')" class="hover:text-burnt transition-colors">Events &amp; Experiences</button></li>
+            <li><button onclick="switchView('team')" class="hover:text-burnt transition-colors">Our Team</button></li>
+            <li><button onclick="switchView('join')" class="hover:text-burnt transition-colors">Join Us</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-stone mb-4">OFFICIAL CONTACT · CLUB LEADERSHIP</h4>
+          <div class="space-y-2 text-sm">
+            <p class="text-cream/90 font-medium">Akshit Panwar — President</p>
+            <p class="font-mono text-xs text-cream/75">
+              <a href="tel:9717874300" class="hover:text-burnt">9717874300</a> ·
+              <a href="mailto:akshitpanwar1304@gmail.com" class="hover:text-burnt">akshitpanwar1304@gmail.com</a>
+            </p>
+            <p class="text-cream/90 font-medium pt-2">Divyansh Sharma — Vice President</p>
+            <p class="font-mono text-xs text-cream/75">
+              <a href="tel:7906070919" class="hover:text-burnt">7906070919</a> ·
+              <a href="mailto:divyansh.sharma07112007@gmail.com" class="hover:text-burnt">divyansh.sharma07112007@gmail.com</a>
+            </p>
+          </div>
+
+          <div class="pt-4">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-stone mb-2">SOCIAL CHANNELS [ PLACEHOLDERS ]</span>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-full border border-cream/15 text-cream/65">Instagram [Placeholder]</span>
+              <span class="px-3 py-1.5 rounded-full border border-cream/15 text-cream/65">LinkedIn [Placeholder]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-signature-wrap" class="pt-12 pb-2 flex flex-col items-center text-center overflow-hidden">
+        <div
+          id="footer-glow-wordmark"
+          class="footer-glow-signature font-serif font-bold text-[15vw] sm:text-[12.5vw] leading-[0.88] tracking-[-0.04em] select-none"
+        >
+          I.N.D.U.S <span class="italic">RISE</span>
+        </div>
+        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 text-xs font-mono text-stone">
+          <span>© 2026 I.N.D.U.S RISE CLUB · DELHI TECHNICAL CAMPUS</span>
+          <span>INNOVATIVE NATIONAL DEVELOPMENT &amp; UNITY FOR SELF-RELIANCE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Application Entry Point -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
