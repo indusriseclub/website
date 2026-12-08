@@ -861,46 +861,85 @@
             <p class="scroll-fade-up font-mono text-xs uppercase tracking-widest text-burnt pt-2">
               Through innovation-driven initiatives, entrepreneurship development, workshops, competitions, industry interactions and collaborative projects, we strive to:
             </p>
+
+            <!-- Interactive Mission Execution Lens (Syncs with the 5 Mission Cards) -->
+            <div id="mission-interactive-lens" class="p-6 rounded-2xl bg-cardWarm shadow-sm border border-ink/10 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="mission-lens-step" class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">PILLAR 01 / 05 · ACTIVE</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepMissionPillar(-1)" aria-label="Previous Mission Pillar" class="w-8 h-8 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center text-xs transition-colors">←</button>
+                  <button type="button" onclick="stepMissionPillar(1)" aria-label="Next Mission Pillar" class="w-8 h-8 rounded-full bg-creamDark hover:bg-charcoal hover:text-cream text-ink flex items-center justify-center text-xs transition-colors">→</button>
+                </div>
+              </div>
+              <div>
+                <h3 id="mission-lens-title" class="font-serif text-2xl font-semibold text-ink">Promote Innovation</h3>
+                <p id="mission-lens-detail" class="text-sm text-ink/80 leading-relaxed mt-1">
+                  Encourage creative thinking, experimentation and the development of indigenous solutions.
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-1">
+                <button type="button" onclick="selectMissionPillar(0)" data-mission-dot="0" class="mission-lens-dot h-1.5 w-8 rounded-full bg-burnt transition-all" aria-label="Mission 01"></button>
+                <button type="button" onclick="selectMissionPillar(1)" data-mission-dot="1" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 02"></button>
+                <button type="button" onclick="selectMissionPillar(2)" data-mission-dot="2" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 03"></button>
+                <button type="button" onclick="selectMissionPillar(3)" data-mission-dot="3" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 04"></button>
+                <button type="button" onclick="selectMissionPillar(4)" data-mission-dot="4" class="mission-lens-dot h-1.5 w-3 rounded-full bg-ink/20 hover:bg-burnt/60 transition-all" aria-label="Mission 05"></button>
+              </div>
+            </div>
           </div>
 
-          <!-- Right: 5 Official Mission Pillars (Staggered Stack Cards) -->
+          <!-- Right: 5 Official Mission Pillars (Interactive Staggered Stack Cards) -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <span class="font-mono text-xs text-burnt font-bold">01 // PROMOTE INNOVATION</span>
+            <div onclick="selectMissionPillar(0)" onmouseenter="selectMissionPillar(0)" data-mission-card="0" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-md -translate-y-1 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">01 // PROMOTE INNOVATION</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-burnt font-bold">ACTIVE</span>
+              </div>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Promote Innovation</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
                 Encourage creative thinking, experimentation and the development of indigenous solutions.
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 sm:translate-y-6">
-              <span class="font-mono text-xs text-burnt font-bold">02 // FOSTER ENTREPRENEURSHIP</span>
+            <div onclick="selectMissionPillar(1)" onmouseenter="selectMissionPillar(1)" data-mission-card="1" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300 sm:translate-y-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">02 // FOSTER ENTREPRENEURSHIP</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Foster Entrepreneurship</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
                 Inspire students to identify opportunities, develop business ideas and transform them into sustainable ventures.
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <span class="font-mono text-xs text-burnt font-bold">03 // DEVELOP LEADERSHIP</span>
+            <div onclick="selectMissionPillar(2)" onmouseenter="selectMissionPillar(2)" data-mission-card="2" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">03 // DEVELOP LEADERSHIP</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Develop Leadership</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
                 Build confidence, communication, teamwork and decision-making capabilities.
               </p>
             </div>
 
-            <div class="mission-stack-card p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 sm:translate-y-6">
-              <span class="font-mono text-xs text-burnt font-bold">04 // ENCOURAGE COLLABORATION</span>
+            <div onclick="selectMissionPillar(3)" onmouseenter="selectMissionPillar(3)" data-mission-card="3" data-cursor="FOCUS" class="mission-stack-card cursor-pointer p-7 rounded-2xl bg-cardWarm shadow-sm hover:shadow-md transition-all duration-300 sm:translate-y-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-burnt font-bold">04 // ENCOURAGE COLLABORATION</span>
+                <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-stone">INSPECT</span>
+              </div>
               <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-2">Encourage Collaboration</h3>
               <p class="text-sm text-ink/80 leading-relaxed">
                 Create a supportive environment where diverse perspectives come together to generate impactful ideas.
               </p>
             </div>
 
-            <div class="mission-stack-card sm:col-span-2 sm:mt-4 p-7 sm:p-8 rounded-2xl bg-charcoal text-cream shadow-lg">
+            <div onclick="selectMissionPillar(4)" onmouseenter="selectMissionPillar(4)" data-mission-card="4" data-cursor="FOCUS" class="mission-stack-card cursor-pointer sm:col-span-2 sm:mt-4 p-7 sm:p-8 rounded-2xl bg-charcoal text-cream shadow-lg transition-all duration-300">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span class="font-mono text-xs text-burnt font-bold">05 // STRENGTHEN SELF-RELIANCE</span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-burnt font-bold">05 // STRENGTHEN SELF-RELIANCE</span>
+                    <span class="mission-card-badge font-mono text-[10px] uppercase tracking-wider text-cream/60">INSPECT</span>
+                  </div>
                   <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream mt-1 mb-2">Strengthen Self-Reliance</h3>
                   <p class="text-sm sm:text-base text-cream/85 leading-relaxed max-w-2xl">
                     Motivate young innovators to contribute to India's technological, industrial and economic growth.
@@ -912,10 +951,19 @@
           </div>
         </div>
 
-        <!-- Mission Closing Statement with Progressive Reading Highlight -->
+        <!-- Mission Closing Statement with Progressive Reading Highlight & Interactive Stage Pills -->
         <div id="mission-reading-banner" class="mt-16 sm:mt-24 pt-10 border-t border-ink/15 text-center">
           <p id="mission-highlight-quote" class="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-medium text-ink max-w-4xl mx-auto leading-tight">
             “Transform curiosity into creativity, creativity into innovation and innovation into impact.”
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="selectMissionStageWord(0)" data-mword-btn="0" class="mword-pill px-4 py-1.5 rounded-full bg-charcoal text-cream font-mono text-[11px] uppercase tracking-wider transition-all">01 · Curiosity</button>
+            <button type="button" onclick="selectMissionStageWord(1)" data-mword-btn="1" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">02 · Creativity</button>
+            <button type="button" onclick="selectMissionStageWord(2)" data-mword-btn="2" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">03 · Innovation</button>
+            <button type="button" onclick="selectMissionStageWord(3)" data-mword-btn="3" class="mword-pill px-4 py-1.5 rounded-full bg-cardWarm text-ink/75 hover:text-ink font-mono text-[11px] uppercase tracking-wider transition-all">04 · Impact</button>
+          </div>
+          <p id="mission-stage-caption" class="mt-4 font-mono text-xs text-stone max-w-xl mx-auto">
+            Stage 01 — Curiosity: Questioning conventional boundaries and discovering real-world opportunities.
           </p>
         </div>
       </div>
@@ -2983,410 +3031,118 @@
       quoteEl.innerHTML = words
         .map((w) => {
           const clean = w.toLowerCase().replace(/[^a-z]/g, "");
-          const isAccent = accentKeys.includes(clean);
-          return `<span class="mission-highlight-word opacity-30 ${isAccent ? "italic font-semibold" : ""}" data-accent="${isAccent ? "true" : "false"}">${w}</span>`;
+          const accentIdx = accentKeys.indexOf(clean);
+          const isAccent = accentIdx !== -1;
+          return `<span ${isAccent ? `onclick="selectMissionStageWord(${accentIdx})"` : ""} class="mission-highlight-word opacity-30 ${isAccent ? "italic font-semibold cursor-pointer underline decoration-burnt/40 underline-offset-4" : ""}" data-accent="${isAccent ? "true" : "false"}" data-accent-key="${clean}">${w}</span>`;
         })
         .join(" ");
     }
 
-    function initScrollAnimations() {
-      splitHeadlinesIntoWords();
-      prepareMissionHighlightQuote();
-
-      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      // 1. Pinned 3-Beat Hero 3D Scroll Scrubbing on Desktop + Multi-Layer Parallax
-      if (window.innerWidth >= 1024) {
-        ScrollTrigger.create({
-          trigger: "#hero",
-          start: "top top",
-          end: () => `+=${window.innerHeight * 1.6}`,
-          pin: true,
-          scrub: 0.65,
-          onUpdate: (self) => {
-            heroScrollBeatProgress = self.progress;
-            updateHeroBeatUI(self.progress);
-          }
-        });
-      } else {
-        updateHeroBeatUI(0);
+    const missionPillarsData = [
+      {
+        num: "01",
+        title: "Promote Innovation",
+        detail: "Encourage creative thinking, experimentation and the development of indigenous solutions."
+      },
+      {
+        num: "02",
+        title: "Foster Entrepreneurship",
+        detail: "Inspire students to identify opportunities, develop business ideas and transform them into sustainable ventures."
+      },
+      {
+        num: "03",
+        title: "Develop Leadership",
+        detail: "Build confidence, communication, teamwork and decision-making capabilities."
+      },
+      {
+        num: "04",
+        title: "Encourage Collaboration",
+        detail: "Create a supportive environment where diverse perspectives come together to generate impactful ideas."
+      },
+      {
+        num: "05",
+        title: "Strengthen Self-Reliance",
+        detail: "Motivate young innovators to contribute to India's technological, industrial and economic growth."
       }
+    ];
 
-      gsap.to("#hero-parallax-grid", {
-        y: 120,
-        scale: 1.08,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
+    let activeMissionPillar = 0;
+
+    function selectMissionPillar(idx) {
+      const item = missionPillarsData[idx];
+      if (!item) return;
+      activeMissionPillar = idx;
+
+      const stepEl = document.getElementById("mission-lens-step");
+      const titleEl = document.getElementById("mission-lens-title");
+      const detailEl = document.getElementById("mission-lens-detail");
+      if (stepEl) stepEl.textContent = `PILLAR ${item.num} / 05 · ACTIVE`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (detailEl) detailEl.textContent = item.detail;
+
+      document.querySelectorAll(".mission-lens-dot").forEach((dot, i) => {
+        if (i === idx) {
+          dot.classList.add("bg-burnt", "w-8");
+          dot.classList.remove("bg-ink/20", "w-3");
+        } else {
+          dot.classList.remove("bg-burnt", "w-8");
+          dot.classList.add("bg-ink/20", "w-3");
         }
       });
 
-      gsap.to("#hero-ambient-glow", {
-        scale: 1.18,
-        opacity: 0.45,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      gsap.to("#hero-parallax-grid", {
-        y: 120,
-        scale: 1.08,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      gsap.to("#hero-ambient-glow", {
-        scale: 1.18,
-        opacity: 0.35,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      // 2. Word-by-Word Staggered Editorial Headline Reveals
-      gsap.utils.toArray(".reveal-headline").forEach((heading) => {
-        const words = heading.querySelectorAll(".word-inner");
-        if (!words.length) return;
-        gsap.fromTo(
-          words,
-          { yPercent: 105, opacity: 0, rotate: 1.2 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            rotate: 0,
-            duration: 0.8,
-            stagger: 0.03,
-            ease: "power3.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 92%",
-              once: true
-            }
+      document.querySelectorAll("[data-mission-card]").forEach((card, i) => {
+        const badge = card.querySelector(".mission-card-badge");
+        if (i === idx) {
+          card.classList.add("shadow-xl", "scale-[1.02]");
+          if (badge) {
+            badge.textContent = "ACTIVE";
+            badge.classList.add("text-burnt", "font-bold");
           }
-        );
-      });
-
-      // 3. Staggered Paragraph & Card Scroll Reveals
-      gsap.utils.toArray(".scroll-fade-up").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 22, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: "power3.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 92%",
-              once: true
-            }
+        } else {
+          card.classList.remove("shadow-xl", "scale-[1.02]");
+          if (badge) {
+            badge.textContent = "INSPECT";
+            badge.classList.remove("text-burnt", "font-bold");
           }
-        );
-      });
-
-      // 4. Duplicate Outline Text Separation on Scroll ("build")
-      gsap.to(".split-echo-ghost", {
-        x: 12,
-        y: -8,
-        opacity: 0.85,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#about-section",
-          start: "top 75%",
-          end: "bottom 35%",
-          scrub: 0.5
         }
       });
+    }
 
-      // 5. Inverted Image Curtain Reveal + Multi-Filter Scroll Transition
-      gsap.utils.toArray(".reveal-curtain-cover").forEach((cover) => {
-        gsap.to(cover, {
-          scaleY: 0,
-          duration: 1.0,
-          ease: "power4.inOut",
-          scrollTrigger: {
-            trigger: cover.parentElement,
-            start: "top 86%",
-            once: true
-          }
-        });
-      });
+    function stepMissionPillar(step) {
+      const next = (activeMissionPillar + step + missionPillarsData.length) % missionPillarsData.length;
+      selectMissionPillar(next);
+    }
 
-      const aboutCard = document.getElementById("about-visual-card");
-      if (aboutCard) {
-        gsap.fromTo(
-          aboutCard,
-          { filter: "saturate(0.88) contrast(0.98)", scale: 0.98 },
-          {
-            filter: "saturate(1.06) contrast(1.02)",
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about-section",
-              start: "top 80%",
-              end: "bottom 40%",
-              scrub: true
-            }
-          }
-        );
+    const missionStageCaptions = [
+      "Stage 01 — Curiosity: Questioning conventional boundaries and discovering real-world opportunities.",
+      "Stage 02 — Creativity: Generating original concepts through collaborative workshops and diverse perspectives.",
+      "Stage 03 — Innovation: Engineering practical, indigenous solutions and sustainable business models.",
+      "Stage 04 — Impact: Transforming student ideas into ventures that strengthen India's self-reliance."
+    ];
+
+    function selectMissionStageWord(stageIdx) {
+      const captionEl = document.getElementById("mission-stage-caption");
+      if (captionEl && missionStageCaptions[stageIdx]) {
+        captionEl.textContent = missionStageCaptions[stageIdx];
       }
-
-      // 6. Kinetic Drawing Lines
-      gsap.utils.toArray(".scroll-draw-line").forEach((line) => {
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 1.1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: line,
-              start: "top 90%",
-              once: true
-            }
-          }
-        );
-      });
-
-      // 7. Giant Scrubbed Background Watermarks
-      gsap.utils.toArray(".scroll-watermark").forEach((wm) => {
-        const speed = parseFloat(wm.dataset.speed || "100");
-        gsap.fromTo(
-          wm,
-          { x: -speed * 0.45 },
-          {
-            x: speed * 0.75,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wm.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6
-            }
-          }
-        );
-      });
-
-      // 8. Parallax Floating Note Cards
-      gsap.utils.toArray(".parallax-float").forEach((el) => {
-        const dist = parseFloat(el.dataset.float || "-30");
-        gsap.to(el, {
-          y: dist,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5
-          }
-        });
-      });
-
-      // 9. Focus Area Scroll-Linked Active Pillar Sync
-      gsap.utils.toArray(".focus-row").forEach((row, idx) => {
-        gsap.fromTo(
-          row,
-          { x: 24, opacity: 0.7 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.65,
-            ease: "power2.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: row,
-              start: "top 86%",
-              once: true
-            }
-          }
-        );
-
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 58%",
-          end: "bottom 42%",
-          onEnter: () => activateFocusPillar(idx),
-          onEnterBack: () => activateFocusPillar(idx)
-        });
-      });
-
-      // 10. Mission Stacked Cards & Progressive Reading Color Highlight
-      gsap.utils.toArray(".mission-stack-card").forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { y: 28, opacity: 0.85 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            delay: (i % 2) * 0.08,
-            ease: "power3.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              once: true
-            }
-          }
-        );
-      });
-
-      const highlightWords = document.querySelectorAll(".mission-highlight-word");
-      if (highlightWords.length) {
-        ScrollTrigger.create({
-          trigger: "#mission-reading-banner",
-          start: "top 88%",
-          end: "bottom 42%",
-          scrub: 0.4,
-          onUpdate: (self) => {
-            const p = self.progress;
-            highlightWords.forEach((wordEl, idx) => {
-              const threshold = idx / highlightWords.length;
-              const isAccent = wordEl.dataset.accent === "true";
-              if (p >= threshold) {
-                wordEl.style.opacity = "1";
-                wordEl.style.color = isAccent ? "#D9541E" : "#24211E";
-              } else {
-                wordEl.style.opacity = "0.28";
-                wordEl.style.color = "#24211E";
-              }
-            });
-          }
-        });
-      }
-
-      // 11. Smooth Pop-In Entrance for Events Gallery (No Scroll-Trapping Pin)
-      const eventsTrack = document.getElementById("events-horizontal-track");
-      if (eventsTrack) {
-        const eventCards = eventsTrack.querySelectorAll(".event-wave-card");
-        gsap.fromTo(
-          eventCards,
-          { y: 32, scale: 0.92, opacity: 0.85 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.08,
-            ease: "back.out(1.35)",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#events-section",
-              start: "top 82%",
-              once: true
-            }
-          }
-        );
-      }
-
-      // 11b. Staggered Pop-In Entrance for Full Events Archive Page
-      const fullEventsGrid = document.getElementById("full-events-grid");
-      if (fullEventsGrid) {
-        const archiveCards = fullEventsGrid.querySelectorAll(".event-wave-card");
-        gsap.fromTo(
-          archiveCards,
-          { y: 28, scale: 0.94, opacity: 0.9 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.07,
-            ease: "back.out(1.3)",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#full-events-grid",
-              start: "top 88%",
-              once: true
-            }
-          }
-        );
-      }
-
-      // 12. Journey 6-Stage Timeline Progression
-      gsap.fromTo(
-        ".journey-step",
-        { y: 24, opacity: 0.85 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#journey-section",
-            start: "top 90%",
-            once: true
-          }
-        }
-      );
-
-      gsap.to("#journey-progress-line", {
-        width: "100%",
-        duration: 1.4,
-        ease: "power2.inOut",
-        scrollTrigger: {
-          trigger: "#journey-section",
-          start: "top 75%",
-          once: true
+      document.querySelectorAll(".mword-pill").forEach((pill, i) => {
+        if (i === stageIdx) {
+          pill.classList.add("bg-charcoal", "text-cream");
+          pill.classList.remove("bg-cardWarm", "text-ink/75");
+        } else {
+          pill.classList.remove("bg-charcoal", "text-cream");
+          pill.classList.add("bg-cardWarm", "text-ink/75");
         }
       });
-
-      // 12b. Footer Moving & Glowing Signature Scroll Transition
-      const footerSig = document.getElementById("footer-glow-wordmark");
-      if (footerSig) {
-        gsap.fromTo(
-          footerSig,
-          { xPercent: -8, scale: 0.94, opacity: 0.45 },
-          {
-            xPercent: 6,
-            scale: 1.03,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#footer-signature-wrap",
-              start: "top 95%",
-              end: "bottom bottom",
-              scrub: 0.6
-            }
-          }
-        );
-      }
-
-      // 13. Theme-Adaptive Sticky Navbar
-      const navbar = document.getElementById("main-navbar");
-
-      document.querySelectorAll("section[data-theme]").forEach((sec) => {
-        ScrollTrigger.create({
-          trigger: sec,
-          start: "top 85px",
-          end: "bottom 85px",
-          onEnter: () => applyNavbarTheme(sec.dataset.theme, navbar),
-          onEnterBack: () => applyNavbarTheme(sec.dataset.theme, navbar)
-        });
+      const keys = ["curiosity", "creativity", "innovation", "impact"];
+      const targetKey = keys[stageIdx];
+      document.querySelectorAll(".mission-highlight-word").forEach((wEl) => {
+        wEl.style.opacity = "1";
+        if (wEl.dataset.accentKey === targetKey) {
+          wEl.style.color = "#D9541E";
+        } else if (wEl.dataset.accent === "true") {
+          wEl.style.color = "#24211E";
+        }
       });
     }
 
@@ -3401,6 +3157,266 @@
       } else {
         navbar.classList.add("bg-[#121211]/90", "text-cream", "border-cream/10");
         navbar.classList.remove("bg-[#F4F0E8]/92", "text-ink", "border-ink/10");
+      }
+    }
+
+    function initScrollAnimations() {
+      splitHeadlinesIntoWords();
+      prepareMissionHighlightQuote();
+
+      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const navbar = document.getElementById("main-navbar");
+
+      // 1. Theme-Adaptive Sticky Navbar across Dark & Warm Cream Sections
+      document.querySelectorAll("section[data-theme]").forEach((sec) => {
+        const theme = sec.getAttribute("data-theme");
+        ScrollTrigger.create({
+          trigger: sec,
+          start: "top 45%",
+          end: "bottom 45%",
+          onEnter: () => applyNavbarTheme(theme, navbar),
+          onEnterBack: () => applyNavbarTheme(theme, navbar)
+        });
+      });
+
+      if (prefersReducedMotion) return;
+
+      // 2. Desktop Pinned 3-Beat 3D Hero Stage (IDEA -> INNOVATION -> IMPACT)
+      const heroEl = document.getElementById("hero");
+      if (heroEl && window.innerWidth >= 1024) {
+        ScrollTrigger.create({
+          trigger: heroEl,
+          start: "top top",
+          end: "+=180%",
+          pin: true,
+          scrub: 0.65,
+          onUpdate: (self) => {
+            heroScrollBeatProgress = self.progress;
+            updateHeroBeatUI(self.progress);
+          }
+        });
+      }
+
+      // 3. Multi-Layer Hero Parallax Grid & Ambient Glow
+      gsap.to("#hero-parallax-grid", {
+        y: 80,
+        scale: 1.07,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+
+      gsap.to("#hero-ambient-glow", {
+        scale: 1.18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+
+      // 4. Giant Scrubbed Architectural Watermarks
+      document.querySelectorAll(".scroll-watermark").forEach((wm) => {
+        const speed = parseFloat(wm.dataset.speed || "-100");
+        gsap.fromTo(
+          wm,
+          { x: 0 },
+          {
+            x: speed,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wm.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8
+            }
+          }
+        );
+      });
+
+      // 5. Masked Word-by-Word Headline Reveals
+      document.querySelectorAll(".reveal-headline").forEach((heading) => {
+        const words = heading.querySelectorAll(".word-inner");
+        if (!words.length) return;
+        gsap.fromTo(
+          words,
+          { yPercent: 110, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.04,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // 6. Section Divider Lines Draw-In
+      document.querySelectorAll(".scroll-draw-line").forEach((line) => {
+        gsap.fromTo(
+          line,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: line,
+              start: "top 90%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // 7. About Curtain Reveal & Split Echo Ghost Typography
+      document.querySelectorAll(".reveal-curtain-cover").forEach((cover) => {
+        gsap.to(cover, {
+          scaleY: 0,
+          duration: 0.85,
+          ease: "power4.inOut",
+          scrollTrigger: {
+            trigger: cover.parentElement,
+            start: "top 80%",
+            once: true
+          }
+        });
+      });
+
+      const splitEcho = document.querySelector(".split-echo-ghost");
+      if (splitEcho) {
+        gsap.fromTo(
+          splitEcho,
+          { x: 0, y: 0, opacity: 0 },
+          {
+            x: 10,
+            y: -8,
+            opacity: 0.55,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about-section",
+              start: "top 60%",
+              end: "bottom 40%",
+              scrub: 0.6
+            }
+          }
+        );
+      }
+
+      // 8. Parallax Floating Tag
+      document.querySelectorAll(".parallax-float").forEach((el) => {
+        const dist = parseFloat(el.dataset.float || "-28");
+        gsap.to(el, {
+          y: dist,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el.parentElement,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.7
+          }
+        });
+      });
+
+      // 9. Scroll-Driven Narrative Fade-Ups
+      document.querySelectorAll(".scroll-fade-up").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true
+            }
+          }
+        );
+      });
+
+      // 10. Focus Areas Scroll-Linked Active Pillar Sync
+      document.querySelectorAll(".focus-row").forEach((row, idx) => {
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 55%",
+          end: "bottom 45%",
+          onEnter: () => activateFocusPillar(idx),
+          onEnterBack: () => activateFocusPillar(idx)
+        });
+      });
+
+      // 11. Mission Stacked Cards Entrance & Progressive Quote Word Highlight
+      gsap.fromTo(
+        ".mission-stack-card",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#mission-section",
+            start: "top 72%",
+            once: true
+          }
+        }
+      );
+
+      const highlightWords = document.querySelectorAll(".mission-highlight-word");
+      if (highlightWords.length) {
+        ScrollTrigger.create({
+          trigger: "#mission-reading-banner",
+          start: "top 82%",
+          end: "bottom 52%",
+          scrub: 0.4,
+          onUpdate: (self) => {
+            const activeCount = Math.floor(self.progress * (highlightWords.length + 1));
+            highlightWords.forEach((wordEl, idx) => {
+              if (idx < activeCount) {
+                wordEl.style.opacity = "1";
+                if (wordEl.dataset.accent === "true") {
+                  wordEl.style.color = "#D9541E";
+                }
+              } else {
+                wordEl.style.opacity = "0.3";
+                wordEl.style.color = "";
+              }
+            });
+          }
+        });
+      }
+
+      // 12. Journey 6-Stage Connecting Progress Line
+      const journeyLine = document.getElementById("journey-progress-line");
+      if (journeyLine) {
+        gsap.to(journeyLine, {
+          width: "100%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#journey-section",
+            start: "top 72%",
+            end: "bottom 65%",
+            scrub: 0.5
+          }
+        });
       }
     }
 
