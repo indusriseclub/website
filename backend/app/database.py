@@ -15,7 +15,8 @@ class Base(DeclarativeBase):
 
 def create_db_engine(database_url: str | None = None) -> Engine:
     """Create a configured SQLAlchemy engine for SQLite or supported SQL backends."""
-    url = make_url(database_url or get_settings().DATABASE_URL)
+    raw_url = (database_url or get_settings().DATABASE_URL).strip().strip('"').strip("'")
+    url = make_url(raw_url)
     if url.drivername in {"postgres", "postgresql", "postgresql+psycopg2"}:
         url = url.set(drivername="postgresql+psycopg")
     sslmode = url.query.get("sslmode")

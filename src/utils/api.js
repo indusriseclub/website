@@ -4,10 +4,21 @@ const configuredApiBase =
     : "";
 
 export const DEFAULT_LOCAL_API_URL = "http://127.0.0.1:8000";
+const REQUEST_TIMEOUT_MS = 35000;
+
+function normalizeBaseUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return String(rawUrl)
+    .trim()
+    .replace(/\/+$/, "")
+    .replace(/\/api$/i, "");
+}
 
 export function getApiBaseUrl() {
   if (typeof window === "undefined") return DEFAULT_LOCAL_API_URL;
-  if (window.INDUS_API_BASE_URL) return String(window.INDUS_API_BASE_URL).replace(/\/+$/, "");
+  if (window.INDUS_API_BASE_URL) {
+    return normalizeBaseUrl(window.INDUS_API_BASE_URL);
+  }
 
   const { protocol, port, hostname } = window.location;
   if (protocol === "file:" || hostname === "localhost" || hostname === "127.0.0.1") {
@@ -18,10 +29,14 @@ export function getApiBaseUrl() {
   const isDevServer = ["5500", "3000", "5173", "4173"].includes(port);
   if (isDevServer) return DEFAULT_LOCAL_API_URL;
 
-  const configuredBase = configuredApiBase?.trim().replace(/\/+$/, "");
+  const configuredBase = normalizeBaseUrl(configuredApiBase);
   if (!configuredBase) return "";
-  if (new URL(configuredBase, window.location.origin).origin === window.location.origin) {
-    return "";
+  try {
+    if (new URL(configuredBase, window.location.origin).origin === window.location.origin) {
+      return "";
+    }
+  } catch {
+    return configuredBase;
   }
   return configuredBase;
 }
@@ -43,16 +58,31 @@ export function resolveMediaUrl(url) {
 
 async function apiRequest(path, options = {}) {
   const base = getApiBaseUrl();
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const headers = new Headers(options.headers || {});
   if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timeoutId = controller
+    ? setTimeout(() => controller.abort(), options.timeoutMs || REQUEST_TIMEOUT_MS)
+    : null;
+
   let response;
   try {
-    response = await fetch(`${base}${path}`, { ...options, headers });
-  } catch {
+    response = await fetch(`${base}${normalizedPath}`, {
+      ...options,
+      headers,
+      signal: options.signal || controller?.signal
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      throw new Error("The server took too long to respond (it may be waking up). Please try again.");
+    }
     throw new Error("Unable to reach the INDUS RISE backend server. Please verify the API is running and try again.");
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 
   let payload = null;
@@ -63,11 +93,20 @@ async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    let message = `Request failed (${response.status})`;
+    let message =
+      response.status === 502 || response.status === 503 || response.status === 504
+        ? "The backend service or database is waking up or temporarily unavailable. Please try again in a few seconds."
+        : `Request failed (${response.status})`;
     if (payload && typeof payload.detail === "string") {
       message = payload.detail;
     } else if (payload && Array.isArray(payload.detail) && payload.detail.length) {
-      message = payload.detail.map((err) => err.msg || "Invalid input").join("; ");
+      message = payload.detail
+        .map((err) => {
+          const field = Array.isArray(err.loc) ? err.loc[err.loc.length - 1] : null;
+          const text = err.msg || "Invalid input";
+          return field && field !== "body" ? `${field}: ${text}` : text;
+        })
+        .join("; ");
     }
     const err = new Error(message);
     err.status = response.status;

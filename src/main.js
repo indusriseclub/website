@@ -101,13 +101,17 @@ async function handleInterestSubmit(event) {
   const originalText = submitBtn ? submitBtn.textContent : "";
 
   const fullName = (document.getElementById("join-full-name")?.value || "").trim();
-  const email = (document.getElementById("join-email")?.value || "").trim();
+  const email = (document.getElementById("join-email")?.value || "").trim().toLowerCase();
   const branchYear = (document.getElementById("join-branch-year")?.value || "").trim() || null;
   const interestArea = (document.getElementById("join-interest")?.value || "").trim() || null;
   const message = (document.getElementById("join-message")?.value || "").trim() || null;
 
   if (fullName.length < 2) {
     setFeedbackBanner(feedback, "⚠ Please enter your full name (at least 2 characters).", true);
+    return;
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setFeedbackBanner(feedback, "⚠ Please enter a valid email address.", true);
     return;
   }
 

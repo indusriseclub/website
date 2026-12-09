@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import get_settings
 from app.database import init_db
@@ -70,12 +71,26 @@ def create_app() -> FastAPI:
         response.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/api/") else response.headers.get("Cache-Control", "")
         return response
 
+    @application.exception_handler(SQLAlchemyError)
+    async def database_exception_handler(_request: Request, exc: SQLAlchemyError):
+        logger.error("Database operation failed (%s)", type(exc).__name__)
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={"detail": "Database is temporarily unavailable. Please try again shortly."},
+        )
+
     @application.exception_handler(Exception)
-    async def unhandled_exception_handler(_request: Request, exc: Exception):
+    async def unhandled_exception_handler(request: Request, exc: Exception):
         logger.error("Unhandled server exception (%s)", type(exc).__name__)
+        headers = {}
+        origin = request.headers.get("origin")
+        if origin and origin in settings.cors_origins_list:
+            headers["Access-Control-Allow-Origin"] = origin
+            headers["Vary"] = "Origin"
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             content={"detail": "Internal server error."},
+            headers=headers,
         )
 
     api_dependencies = [Depends(general_rate_limit)]
