@@ -29,7 +29,7 @@ UPLOADS_DIR = BACKEND_DIR / "uploads"
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize SQLite tables cleanly on startup."""
+    """Create missing database tables on startup; this is not a schema migration."""
     init_db()
     yield
 

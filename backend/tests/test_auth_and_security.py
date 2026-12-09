@@ -15,6 +15,10 @@ def test_health_and_admin_dashboard_routes(client):
     assert body["status"] == "ok"
     assert body["database"] == "connected"
 
+    docs = client.get("/api/docs")
+    assert docs.status_code == 200
+    assert client.get("/openapi.json").status_code == 200
+
     dashboard = client.get("/admin")
     assert dashboard.status_code == 200
     assert "I.N.D.U.S RISE" in dashboard.text

@@ -1,15 +1,16 @@
 # I.N.D.U.S RISE — Standalone Backend
 
-Independent FastAPI + SQLite + SQLAlchemy backend and `/admin` dashboard for **I.N.D.U.S RISE**.
+Independent FastAPI + SQLAlchemy backend and `/admin` dashboard for **I.N.D.U.S RISE**.
 
 > **Frontend Independence:** This backend lives exclusively in `backend/` and does not modify or depend on `indusriseclub.html`.
 
-## Stack (100% Free & Open-Source)
+## Backend Stack
 
 - **FastAPI** + **Uvicorn**
-- **SQLite** + **SQLAlchemy 2.x**
+- **SQLite for local development** and optional **PostgreSQL** + **SQLAlchemy 2.x**
 - **Pydantic v2** + **pydantic-settings**
 - **PyJWT** + **argon2-cffi** (Argon2id password hashing)
+- Optional Cloudinary event-image storage
 - **python-dotenv**
 - **Pytest** + **HTTPX**
 
@@ -24,7 +25,8 @@ backend/
 ├── app/
 │   ├── main.py             # FastAPI app, CORS, security headers, error handlers
 │   ├── config.py           # Environment & production secret validation
-│   ├── database.py         # SQLite engine, FK pragma, session management
+│   ├── database.py         # SQLite/PostgreSQL engine, FK pragma, session management
+│   ├── image_storage.py    # Local and optional Cloudinary event-image storage
 │   ├── models.py           # ORM models (applications, history, events, team, admins)
 │   ├── schemas.py          # Pydantic request/response schemas
 │   ├── security.py         # Argon2id hashing, JWT tokens, auth dependencies
@@ -34,14 +36,17 @@ backend/
 │       ├── auth.py         # POST /api/auth/login, GET /api/auth/me
 │       ├── membership.py   # Membership submission, search/filter, status history
 │       ├── events.py       # Events CRUD & publishing
-│       ├── team.py         # Team CRUD, deactivation, 2026 public contact policy
-│       └── analytics.py    # Real SQLite analytics overview
+│       ├── team.py          # Team CRUD and deactivation
+│       ├── contact.py       # Contact submissions
+│       ├── event_photos.py  # Event photo gallery management
+│       └── analytics.py     # Database-backed analytics overview
 ├── data/
 │   └── export.example.json # Schema template for separate website data export
 ├── scripts/
 │   ├── init_db.py          # Initialize SQLite tables
 │   ├── create_admin.py     # Secure interactive/CLI admin account creator
-│   └── import_data.py      # Idempotent JSON data importer (preserves nulls & free-text dates)
+│   ├── import_data.py      # Idempotent JSON data importer
+│   └── migrate_sqlite_to_postgres.py # Explicit, verified full-database migration
 ├── tests/                  # Automated Pytest suite
 ├── .env.example
 ├── .gitignore
@@ -54,7 +59,7 @@ backend/
 Run all commands from inside the `backend` directory:
 
 ```powershell
-cd "c:\Users\rishi\OneDrive\Desktop\indus website\backend"
+cd "C:\Users\rishi\OneDrive\Desktop\website\backend"
 ```
 
 ### 1. Create and Activate Virtual Environment
@@ -157,6 +162,39 @@ pytest -v
 | `GET` | `/api/analytics/overview` | Admin | Real DB counts, status totals, monthly trends, team by year |
 
 ## Free Deployment Options & Honest Limitations
+
+### Render + Neon + Cloudinary preparation
+
+The backend can run on Render with Neon PostgreSQL and optional Cloudinary image storage. Free-tier availability, quotas, and limits are controlled by those providers and can change; confirm current account limits before relying on them.
+
+Render Web Service settings:
+
+- **Root directory:** `backend`
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Health check path:** `/api/health`
+
+Set the environment variable names listed in `.env.example` in Render. For production, set `APP_ENV=production`, use a newly generated `SECRET_KEY`, set `DATABASE_URL` to the Neon connection URL, and set `CORS_ORIGINS` to the exact deployed frontend origin(s). `/api/docs` and `/api/redoc` remain intentionally disabled in production, matching the existing application behavior.
+
+Create a Neon PostgreSQL database and use its connection URL as `DATABASE_URL`. The application converts PostgreSQL URL schemes to the installed psycopg driver and adds `sslmode=require` for Neon hosts unless already specified. No database URL or credentials belong in source control.
+
+To migrate an existing SQLite database, first create a Neon database and configure `DATABASE_URL` in the environment where the command will run. From `backend/`, inspect the proposed counts without writing:
+
+```powershell
+python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.pre-deploy-backup.db --dry-run
+```
+
+Only after reviewing those counts and confirming that the target is correct, run:
+
+```powershell
+python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.pre-deploy-backup.db --confirm
+```
+
+The migration opens the source SQLite file read-only, transfers every modeled table in one target transaction, preserves primary keys and foreign-key relationships, avoids duplicate IDs, verifies values and record counts, and prints counts only. Re-running it is safe for identical records; conflicting values for an existing primary key stop and roll back the migration. It does not create credentials or run automatically at application startup.
+
+For event photos, create a Cloudinary account and set `EVENT_IMAGE_STORAGE=cloudinary` plus the Cloudinary environment variables. New uploads, replacements, and deletions use Cloudinary; the backend continues to start without Cloudinary credentials while local storage is selected. Existing local image files are not uploaded automatically. If existing photo rows point to local `/uploads/` files, arrange and verify their transfer separately before switching production traffic.
+
+Render's local filesystem is ephemeral on its free web service. Keep `DATABASE_URL` on Neon and use Cloudinary for newly uploaded event images; do not rely on local SQLite or local upload persistence in production. No production data is migrated or existing photo is uploaded by this preparation.
 
 ### Option A: Self-Hosted Windows PC / Campus Server + Cloudflare Tunnel (Free)
 - Run Uvicorn locally with SQLite on disk (`indusrise.db`), and optionally expose HTTPS via a free Cloudflare Tunnel (`cloudflared`).

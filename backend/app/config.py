@@ -2,11 +2,12 @@
 
 from functools import lru_cache
 from pathlib import Path
-from typing import List
+from typing import List, Literal
 
 from dotenv import load_dotenv
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 ENV_FILE = BACKEND_DIR / ".env"
@@ -33,6 +34,12 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "dev-only-insecure-key-replace-in-env-before-production"
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    EVENT_IMAGE_STORAGE: Literal["local", "cloudinary"] = "local"
+    CLOUDINARY_CLOUD_NAME: str = ""
+    CLOUDINARY_API_KEY: SecretStr = SecretStr("")
+    CLOUDINARY_API_SECRET: SecretStr = SecretStr("")
+    CLOUDINARY_FOLDER: str = "indusrise/events"
 
     CORS_ORIGINS: str = (
         "http://127.0.0.1:8000,http://localhost:8000,"
@@ -68,7 +75,7 @@ class Settings(BaseSettings):
         return origins
 
     def validate_production_security(self) -> None:
-        """Reject weak default secrets when running in production."""
+        """Reject local-only database and insecure defaults in production."""
         if self.APP_ENV.lower() == "production":
             if (
                 not self.SECRET_KEY
@@ -78,6 +85,17 @@ class Settings(BaseSettings):
             ):
                 raise RuntimeError(
                     "SECRET_KEY must be set to a strong random value (>=32 chars) in production."
+                )
+            if make_url(self.DATABASE_URL).get_backend_name() not in {
+                "postgres",
+                "postgresql",
+            }:
+                raise RuntimeError("DATABASE_URL must use PostgreSQL in production.")
+            if not self.cors_origins_list or any(
+                not origin.startswith("https://") for origin in self.cors_origins_list
+            ):
+                raise RuntimeError(
+                    "CORS_ORIGINS must contain only HTTPS frontend origins in production."
                 )
 
 

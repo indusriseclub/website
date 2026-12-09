@@ -1,6 +1,7 @@
 """Tests for contact/enquiry submissions, membership deletion, event gallery photos, and PyMySQL config."""
 
 from io import BytesIO
+from pathlib import Path
 
 from app.database import create_db_engine
 
@@ -128,7 +129,33 @@ def test_event_gallery_photos_isolation_upload_and_delete(client, admin_headers)
     )
     assert up_res.status_code == 201
     p1_id = up_res.json()["id"]
-    assert up_res.json()["image_url"].startswith(f"/uploads/events/{ev1}/")
+    original_url = up_res.json()["image_url"]
+    assert original_url.startswith(f"/uploads/events/{ev1}/")
+    original_file = (
+        Path(__file__).resolve().parent.parent
+        / "uploads"
+        / "events"
+        / str(ev1)
+        / original_url.rsplit("/", 1)[-1]
+    )
+
+    invalid_upload = client.post(
+        f"/api/events/{ev1}/photos",
+        headers=admin_headers,
+        files={"file": ("invalid.png", BytesIO(b"not an image"), "image/png")},
+    )
+    assert invalid_upload.status_code == 422
+
+    replace_res = client.put(
+        f"/api/events/{ev1}/photos/{p1_id}",
+        headers=admin_headers,
+        files={"file": ("replacement.png", BytesIO(fake_png), "image/png")},
+        data={"caption": "Updated caption"},
+    )
+    assert replace_res.status_code == 200
+    assert replace_res.json()["image_url"] != original_url
+    assert replace_res.json()["caption"] == "Updated caption"
+    assert not original_file.exists()
 
     # URL registration to ev2
     url_res = client.post(
@@ -142,7 +169,7 @@ def test_event_gallery_photos_isolation_upload_and_delete(client, admin_headers)
     pub1 = client.get(f"/api/events/{ev1}/photos")
     assert pub1.status_code == 200
     assert pub1.json()["total"] == 1
-    assert pub1.json()["items"][0]["caption"] == "Main Keynote"
+    assert pub1.json()["items"][0]["caption"] == "Updated caption"
 
     assert client.get(f"/api/events/{ev2}/photos").status_code == 404
     assert client.get(f"/api/events/{ev2}/photos", headers=admin_headers).status_code == 200

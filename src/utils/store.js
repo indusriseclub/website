@@ -62,6 +62,12 @@ export async function hydrateEventsFromApi() {
   try {
     const res = await fetchPublishedEvents();
     const apiItems = Array.isArray(res?.items) ? res.items : [];
+    if (!apiItems.length) {
+      eventsState.loadedFromApi = true;
+      eventsState.error = null;
+      return getEventsList();
+    }
+
     const mapped = await Promise.all(
       apiItems.map(async (ev, idx) => {
         const staticMatch = findStaticEventMatch(ev);

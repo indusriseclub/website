@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api", tags=["Health"])
 
 @router.get("/health", response_model=HealthResponse)
 def health_check(db: Session = Depends(get_db)) -> HealthResponse:
-    """Verify service and SQLite database connectivity."""
+    """Verify service and configured database connectivity."""
     try:
         db.execute(text("SELECT 1"))
     except Exception as exc:

@@ -48,10 +48,11 @@ def db_session(db_session_factory):
 
 
 @pytest.fixture()
-def client(db_session_factory):
+def client(db_session_factory, monkeypatch):
     """Provide a FastAPI TestClient wired to the isolated SQLite database."""
     get_settings.cache_clear()
     rate_limiter.reset()
+    monkeypatch.setattr("app.main.init_db", lambda: None)
     app = create_app()
 
     def override_get_db():
