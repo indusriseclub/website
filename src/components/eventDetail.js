@@ -1,4 +1,4 @@
-import { eventsData } from "../data/events.js";
+import { getEventsList } from "../utils/store.js";
 import { openEventDetail } from "../utils/navigation.js";
 
 /**
@@ -154,7 +154,8 @@ function renderGalleryStage(ev) {
 }
 
 export function renderEventDetail(index) {
-  const ev = eventsData[index];
+  const eventsList = getEventsList();
+  const ev = eventsList[index];
   if (!ev) return;
   activeEventIndex = index;
   activeSlideIndex = 0;
@@ -173,7 +174,7 @@ export function renderEventDetail(index) {
   if (metaEl) metaEl.textContent = `${ev.category} · ${ev.date}`;
   if (titleEl) titleEl.textContent = ev.title;
   if (descEl) descEl.textContent = ev.desc;
-  if (counterEl) counterEl.textContent = `${ev.num} / ${String(eventsData.length).padStart(2, "0")}`;
+  if (counterEl) counterEl.textContent = `${ev.num} / ${String(eventsList.length).padStart(2, "0")}`;
   if (uploadInput) uploadInput.value = "";
   if (uploadStatus) {
     const previewCount = (localPreviewPhotosBySlug[ev.slug] || []).length;
@@ -186,6 +187,7 @@ export function renderEventDetail(index) {
     badgesEl.innerHTML = `
       <span class="px-3.5 py-1.5 rounded-full bg-charcoal text-cream font-mono text-[11px] uppercase tracking-wider font-bold">${ev.category}</span>
       <span class="px-3.5 py-1.5 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-ink/85">${ev.date}</span>
+      ${ev.location ? `<span class="px-3.5 py-1.5 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-ink/85">📍 ${ev.location}</span>` : ""}
       <span class="px-3.5 py-1.5 rounded-full bg-creamDark font-mono text-[11px] uppercase tracking-wider text-stone">I.N.D.U.S RISE · DTC</span>
     `;
   }
@@ -225,14 +227,14 @@ export function renderEventDetail(index) {
 }
 
 export function selectEventGallerySlide(slideIdx) {
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev) return;
   activeSlideIndex = slideIdx;
   renderGalleryStage(ev);
 }
 
 export function stepEventGallerySlide(step) {
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev) return;
   const items = getGalleryItemsForEvent(ev);
   activeSlideIndex = (activeSlideIndex + step + items.length) % items.length;
@@ -240,13 +242,15 @@ export function stepEventGallerySlide(step) {
 }
 
 export function navigateEventDetail(step) {
-  const nextIdx = (activeEventIndex + step + eventsData.length) % eventsData.length;
+  const list = getEventsList();
+  if (!list.length) return;
+  const nextIdx = (activeEventIndex + step + list.length) % list.length;
   openEventDetail(nextIdx);
 }
 
 export function handleLocalEventPhotoUpload(event) {
   const files = Array.from(event.target.files || []);
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev || !files.length) return;
 
   if (!localPreviewPhotosBySlug[ev.slug]) {
@@ -276,7 +280,7 @@ export function handleLocalEventPhotoUpload(event) {
 }
 
 export function clearLocalEventPhotoPreviews() {
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev) return;
   (localPreviewPhotosBySlug[ev.slug] || []).forEach((item) => {
     try {
@@ -294,7 +298,7 @@ export function clearLocalEventPhotoPreviews() {
 }
 
 export function openEventLightbox(slideIdx = activeSlideIndex) {
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev) return;
   const items = getGalleryItemsForEvent(ev).filter((it) => it.kind === "image");
   if (!items.length) return;
@@ -327,7 +331,7 @@ function updateLightboxContent(ev, items) {
 }
 
 export function stepEventLightbox(step) {
-  const ev = eventsData[activeEventIndex];
+  const ev = getEventsList()[activeEventIndex];
   if (!ev) return;
   const items = getGalleryItemsForEvent(ev).filter((it) => it.kind === "image");
   if (!items.length) return;

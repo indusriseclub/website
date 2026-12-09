@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="indus-api-base" content="http://127.0.0.1:8000" />
   <title>I.N.D.U.S RISE CLUB — Where Business Meets Technology, and Ideas Become Impact</title>
   <link rel="icon" type="image/png" href="images/indus-favicon.png" />
 
@@ -844,35 +845,109 @@
             </p>
 
             <div class="pt-3 flex flex-wrap items-center gap-4">
-              <button onclick="switchView('join')" data-cursor="JOIN" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm sm:text-base transition-all">
-                <span>Join the Community</span>
+              <button type="button" onclick="setPortalFormMode('membership'); document.getElementById('join-full-name')?.focus();" data-cursor="JOIN" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-burnt hover:bg-burntHover text-cream font-semibold text-sm sm:text-base transition-all">
+                <span>Apply for Membership</span>
                 <span>↗</span>
               </button>
-              <button onclick="switchView('team')" data-cursor="CONNECT" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-cream/25 hover:border-burnt text-cream font-medium text-sm sm:text-base transition-colors">
-                <span>Connect With Us</span>
+              <button type="button" onclick="setPortalFormMode('contact'); document.getElementById('contact-full-name')?.focus();" data-cursor="CONNECT" class="magnetic-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-cream/25 hover:border-burnt text-cream font-medium text-sm sm:text-base transition-colors">
+                <span>Send Enquiry / Query</span>
               </button>
             </div>
           </div>
 
           <div class="lg:col-span-5">
-            <div class="rounded-3xl border border-dashed border-burnt/50 bg-charcoal p-7 sm:p-8 space-y-5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">MEMBERSHIP PORTAL</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-cream/10 font-mono text-[10px] text-cream/75">PLACEHOLDER</span>
+            <div class="rounded-3xl border border-dashed border-burnt/50 bg-charcoal p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-burnt font-bold">MEMBERSHIP &amp; ENQUIRY DESK</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-burnt/15 border border-burnt/40 font-mono text-[10px] text-burnt">OFFICIAL PORTAL</span>
               </div>
-              <h3 class="font-serif text-2xl font-semibold text-cream">Official Membership Registration Form</h3>
-              <p class="text-xs sm:text-sm text-cream/70 leading-relaxed">
-                This block is reserved for the official Delhi Technical Campus I.N.D.U.S RISE CLUB intake form. Register your interest below to be notified when cohort applications open.
-              </p>
 
-              <form onsubmit="handleInterestSubmit(event)" class="space-y-3 pt-1">
-                <input type="text" required placeholder="Full Name (DTC Student)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
-                <input type="email" required placeholder="Official or Personal Email" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-cream text-ink hover:bg-burnt hover:text-cream font-semibold text-sm transition-colors">
-                  Request Membership Link ↗
+              <!-- Portal Form Switcher -->
+              <div role="tablist" aria-label="Choose submission form" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-charcoalSoft border border-cream/10">
+                <button
+                  id="tab-btn-membership"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  onclick="setPortalFormMode('membership')"
+                  class="py-2 px-3 rounded-lg font-mono text-[11px] uppercase tracking-wider font-bold bg-burnt text-cream transition-colors"
+                >
+                  Join Club
                 </button>
-              </form>
-              <p id="home-join-feedback" class="hidden font-mono text-xs text-burnt"></p>
+                <button
+                  id="tab-btn-contact"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  onclick="setPortalFormMode('contact')"
+                  class="py-2 px-3 rounded-lg font-mono text-[11px] uppercase tracking-wider font-bold text-cream/75 hover:text-cream transition-colors"
+                >
+                  Contact / Query
+                </button>
+              </div>
+
+              <!-- Panel A: Membership Registration Form -->
+              <div id="portal-panel-membership" class="space-y-4">
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-cream">Official Membership Registration</h3>
+                  <p class="text-xs sm:text-sm text-cream/70 leading-relaxed mt-1">
+                    Submit your Delhi Technical Campus I.N.D.U.S RISE membership application directly to the club intake portal.
+                  </p>
+                </div>
+
+                <form id="membership-form" onsubmit="handleInterestSubmit(event)" class="space-y-3 pt-1">
+                  <input id="join-full-name" name="full_name" type="text" required minlength="2" maxlength="120" placeholder="Full Name (DTC Student) *" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  <input id="join-email" name="email" type="email" required placeholder="Official or Personal Email *" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="join-branch-year" name="branch_year" type="text" maxlength="80" placeholder="Branch &amp; Year (e.g. CSE 2nd)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                    <select id="join-interest" name="interest_area" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream focus:outline-none focus:border-burnt">
+                      <option value="">Area of Interest</option>
+                      <option value="AI & Robotics">AI &amp; Robotics</option>
+                      <option value="Web & Software Engineering">Web &amp; Software Engineering</option>
+                      <option value="Entrepreneurship & Strategy">Entrepreneurship &amp; Strategy</option>
+                      <option value="Finance & Analytics">Finance &amp; Analytics</option>
+                      <option value="Design, Media & Outreach">Design, Media &amp; Outreach</option>
+                      <option value="Hardware & Drone Tech">Hardware &amp; Drone Tech</option>
+                    </select>
+                  </div>
+                  <textarea id="join-message" name="message" rows="2" maxlength="1200" placeholder="Why would you like to join I.N.D.U.S RISE? (Optional)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt resize-none"></textarea>
+                  <button id="membership-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-cream text-ink hover:bg-burnt hover:text-cream font-semibold text-sm transition-colors disabled:opacity-60">
+                    Submit Membership Application ↗
+                  </button>
+                </form>
+                <p id="home-join-feedback" role="status" aria-live="polite" class="hidden font-mono text-xs leading-relaxed"></p>
+              </div>
+
+              <!-- Panel B: Contact, General Enquiry & Query Form -->
+              <div id="portal-panel-contact" class="hidden space-y-4">
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-cream">Contact &amp; General Enquiries</h3>
+                  <p class="text-xs sm:text-sm text-cream/70 leading-relaxed mt-1">
+                    Have a question, collaboration proposal, or event enquiry? Send it directly to the I.N.D.U.S RISE admin desk.
+                  </p>
+                </div>
+
+                <form id="contact-enquiry-form" onsubmit="handleContactSubmit(event)" class="space-y-3 pt-1">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="contact-type" name="submission_type" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream focus:outline-none focus:border-burnt">
+                      <option value="General Enquiry">General Enquiry</option>
+                      <option value="Contact Message">Contact Message</option>
+                      <option value="Query">Student Query</option>
+                      <option value="Partnership">Collaboration / Partnership</option>
+                      <option value="Event Registration">Event Registration Enquiry</option>
+                    </select>
+                    <input id="contact-phone" name="phone" type="text" maxlength="40" placeholder="Phone (Optional)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  </div>
+                  <input id="contact-full-name" name="full_name" type="text" required minlength="2" maxlength="120" placeholder="Your Full Name *" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  <input id="contact-email" name="email" type="email" required placeholder="Your Email Address *" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  <input id="contact-subject" name="subject" type="text" maxlength="200" placeholder="Subject (Optional)" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt" />
+                  <textarea id="contact-message" name="message" rows="3" required minlength="5" maxlength="2000" placeholder="Write your message, query, or collaboration details... *" class="w-full px-4 py-3 rounded-xl bg-charcoalSoft border border-cream/15 text-sm text-cream placeholder:text-stone focus:outline-none focus:border-burnt resize-none"></textarea>
+                  <button id="contact-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-burnt text-cream hover:bg-burntHover font-semibold text-sm transition-colors disabled:opacity-60">
+                    Send Message to Club Desk ↗
+                  </button>
+                </form>
+                <p id="contact-form-feedback" role="status" aria-live="polite" class="hidden font-mono text-xs leading-relaxed"></p>
+              </div>
             </div>
           </div>
         </div>

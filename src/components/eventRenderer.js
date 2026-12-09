@@ -1,4 +1,4 @@
-import { eventsData } from "../data/events.js";
+import { getEventsList } from "../utils/store.js";
 import { getEventPhotoCount } from "./eventDetail.js";
 
 function createEventCardHTML(ev, idx, isHorizontal) {
@@ -84,7 +84,7 @@ export function filterEventsArchive(filterKey) {
   const fullGrid = document.getElementById("full-events-grid");
   if (!fullGrid) return;
 
-  const filtered = eventsData
+  const filtered = getEventsList()
     .map((ev, idx) => ({ ev, idx }))
     .filter(({ ev }) => filterKey === "all" || ev.filterKey === filterKey);
 
@@ -102,12 +102,13 @@ export function filterEventsArchive(filterKey) {
 export function renderEvents() {
   const horizontalTrack = document.getElementById("events-horizontal-track");
   const fullGrid = document.getElementById("full-events-grid");
+  const list = getEventsList();
 
   if (horizontalTrack) {
-    horizontalTrack.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, true)).join("");
+    horizontalTrack.innerHTML = list.map((ev, i) => createEventCardHTML(ev, i, true)).join("");
   }
   if (fullGrid) {
-    fullGrid.innerHTML = eventsData.map((ev, i) => createEventCardHTML(ev, i, false)).join("");
+    fullGrid.innerHTML = list.map((ev, i) => createEventCardHTML(ev, i, false)).join("");
   }
 
   const wrapper = document.getElementById("events-horizontal-wrapper");

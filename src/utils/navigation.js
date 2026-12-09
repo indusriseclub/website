@@ -1,4 +1,4 @@
-import { eventsData } from "../data/events.js";
+import { getEventsList } from "./store.js";
 import { getThreeLoopControllers } from "./threeScenes.js";
 
 const VIEW_LABELS = {
@@ -208,7 +208,7 @@ export function switchView(viewName, options = {}) {
   }
 
   if (viewName === "event-detail" && eventSlug) {
-    const evIdx = eventsData.findIndex((e) => e.slug === eventSlug);
+    const evIdx = getEventsList().findIndex((e) => e.slug === eventSlug);
     if (evIdx === -1) {
       switchView("events", { updateHistory, instant });
       return;
@@ -285,10 +285,11 @@ export function scrollToSection(sectionId, options = {}) {
 
 export function openEventDetail(indexOrSlug, options = {}) {
   const { updateHistory = true, instant = false } = options;
+  const list = getEventsList();
   const ev =
     typeof indexOrSlug === "number"
-      ? eventsData[indexOrSlug]
-      : eventsData.find((e) => e.slug === indexOrSlug);
+      ? list[indexOrSlug]
+      : list.find((e) => e.slug === indexOrSlug);
   if (!ev) return;
 
   switchView("event-detail", {
@@ -317,7 +318,7 @@ function applyRouteFromHash(rawHash, isInitial = false) {
 
   if (clean.startsWith("events/")) {
     const slug = clean.slice("events/".length);
-    const idx = eventsData.findIndex((e) => e.slug === slug);
+    const idx = getEventsList().findIndex((e) => e.slug === slug);
     if (idx !== -1) {
       if (onOpenEventDetailCallback) onOpenEventDetailCallback(idx);
       performViewSwap("event-detail", { navKey: "events" });

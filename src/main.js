@@ -50,14 +50,155 @@ import {
   dismissPreloaderNow
 } from "./utils/animations.js";
 
-function handleInterestSubmit(event) {
-  event.preventDefault();
-  const feedback = document.getElementById("home-join-feedback");
-  if (feedback) {
-    feedback.textContent = "✓ Interest recorded for Delhi Technical Campus cohort intake.";
-    feedback.classList.remove("hidden");
+import {
+  submitMembershipApplication,
+  submitContactSubmission
+} from "./utils/api.js";
+import {
+  hydrateEventsFromApi,
+  hydrateTeamFromApi
+} from "./utils/store.js";
+
+function setFeedbackBanner(el, message, isError = false) {
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove("hidden", "text-burnt", "text-emerald-400", "text-red-400");
+  el.classList.add(isError ? "text-red-400" : "text-emerald-400");
+}
+
+function setPortalFormMode(mode) {
+  const memPanel = document.getElementById("portal-panel-membership");
+  const conPanel = document.getElementById("portal-panel-contact");
+  const memBtn = document.getElementById("tab-btn-membership");
+  const conBtn = document.getElementById("tab-btn-contact");
+  if (!memPanel || !conPanel) return;
+
+  const isContact = mode === "contact";
+  memPanel.classList.toggle("hidden", isContact);
+  conPanel.classList.toggle("hidden", !isContact);
+
+  if (memBtn) {
+    memBtn.setAttribute("aria-selected", String(!isContact));
+    memBtn.classList.toggle("bg-burnt", !isContact);
+    memBtn.classList.toggle("text-cream", !isContact);
+    memBtn.classList.toggle("text-cream/75", isContact);
   }
-  event.target.reset();
+  if (conBtn) {
+    conBtn.setAttribute("aria-selected", String(isContact));
+    conBtn.classList.toggle("bg-burnt", isContact);
+    conBtn.classList.toggle("text-cream", isContact);
+    conBtn.classList.toggle("text-cream/75", !isContact);
+  }
+}
+
+async function handleInterestSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  if (form.dataset.submitting === "true") return;
+
+  const feedback = document.getElementById("home-join-feedback");
+  const submitBtn = document.getElementById("membership-submit-btn");
+  const originalText = submitBtn ? submitBtn.textContent : "";
+
+  const fullName = (document.getElementById("join-full-name")?.value || "").trim();
+  const email = (document.getElementById("join-email")?.value || "").trim();
+  const branchYear = (document.getElementById("join-branch-year")?.value || "").trim() || null;
+  const interestArea = (document.getElementById("join-interest")?.value || "").trim() || null;
+  const message = (document.getElementById("join-message")?.value || "").trim() || null;
+
+  if (fullName.length < 2) {
+    setFeedbackBanner(feedback, "⚠ Please enter your full name (at least 2 characters).", true);
+    return;
+  }
+
+  form.dataset.submitting = "true";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting Application...";
+  }
+  if (feedback) feedback.classList.add("hidden");
+
+  try {
+    const res = await submitMembershipApplication({
+      full_name: fullName,
+      email,
+      branch_year: branchYear,
+      interest_area: interestArea,
+      message
+    });
+    setFeedbackBanner(
+      feedback,
+      `✓ Application #${res.id} saved for ${res.full_name} (Status: ${res.status}).`,
+      false
+    );
+    form.reset();
+  } catch (err) {
+    setFeedbackBanner(feedback, `⚠ ${err.message}`, true);
+  } finally {
+    delete form.dataset.submitting;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+}
+
+async function handleContactSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  if (form.dataset.submitting === "true") return;
+
+  const feedback = document.getElementById("contact-form-feedback");
+  const submitBtn = document.getElementById("contact-submit-btn");
+  const originalText = submitBtn ? submitBtn.textContent : "";
+
+  const submissionType = document.getElementById("contact-type")?.value || "General Enquiry";
+  const fullName = (document.getElementById("contact-full-name")?.value || "").trim();
+  const email = (document.getElementById("contact-email")?.value || "").trim();
+  const phone = (document.getElementById("contact-phone")?.value || "").trim() || null;
+  const subject = (document.getElementById("contact-subject")?.value || "").trim() || null;
+  const message = (document.getElementById("contact-message")?.value || "").trim();
+
+  if (fullName.length < 2 || message.length < 5) {
+    setFeedbackBanner(
+      feedback,
+      "⚠ Please enter your name and a message of at least 5 characters.",
+      true
+    );
+    return;
+  }
+
+  form.dataset.submitting = "true";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Message...";
+  }
+  if (feedback) feedback.classList.add("hidden");
+
+  try {
+    const res = await submitContactSubmission({
+      submission_type: submissionType,
+      full_name: fullName,
+      email,
+      phone,
+      subject,
+      message
+    });
+    setFeedbackBanner(
+      feedback,
+      `✓ ${res.submission_type} #${res.id} received (${res.status}). Thank you, ${res.full_name}.`,
+      false
+    );
+    form.reset();
+  } catch (err) {
+    setFeedbackBanner(feedback, `⚠ ${err.message}`, true);
+  } finally {
+    delete form.dataset.submitting;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
 }
 
 // Expose handlers cleanly for semantic HTML controls
@@ -89,7 +230,9 @@ Object.assign(window, {
   navigateTeamModal,
   toggleTeamAccordion,
   dismissPreloaderNow,
-  handleInterestSubmit
+  setPortalFormMode,
+  handleInterestSubmit,
+  handleContactSubmit
 });
 
 document.addEventListener("keydown", (e) => {
@@ -117,6 +260,16 @@ function bootstrapApp() {
 
   const hasDeepRoute = initRouterAndScrollSpy();
   runPreloaderSequence(hasDeepRoute);
+
+  Promise.all([hydrateEventsFromApi(), hydrateTeamFromApi()]).then(() => {
+    renderEvents();
+    renderTeam();
+    initTiltCards();
+    if (window.location.hash && window.location.hash.startsWith("#events/")) {
+      const slug = window.location.hash.slice("#events/".length);
+      openEventDetail(slug, { updateHistory: false, instant: true });
+    }
+  });
 }
 
 if (document.readyState === "complete" || document.readyState === "interactive") {

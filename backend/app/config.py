@@ -1,0 +1,89 @@
+"""Application configuration loaded from environment variables."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import List
+
+from dotenv import load_dotenv
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+ENV_FILE = BACKEND_DIR / ".env"
+
+if ENV_FILE.exists():
+    load_dotenv(ENV_FILE)
+
+
+class Settings(BaseSettings):
+    """Application settings validated by Pydantic."""
+
+    model_config = SettingsConfigDict(
+        env_file=str(ENV_FILE),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    APP_NAME: str = "I.N.D.U.S RISE Backend"
+    APP_ENV: str = "development"
+    DEBUG: bool = False
+
+    DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'indusrise.db').as_posix()}"
+
+    SECRET_KEY: str = "dev-only-insecure-key-replace-in-env-before-production"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    CORS_ORIGINS: str = (
+        "http://127.0.0.1:8000,http://localhost:8000,"
+        "http://127.0.0.1:5500,http://localhost:5500,"
+        "http://127.0.0.1:3000,http://localhost:3000,"
+        "http://127.0.0.1:8080,http://localhost:8080,"
+        "null"
+    )
+
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_LOGIN_MAX: int = 10
+    RATE_LIMIT_LOGIN_WINDOW_SECONDS: int = 60
+    RATE_LIMIT_MEMBERSHIP_MAX: int = 10
+    RATE_LIMIT_MEMBERSHIP_WINDOW_SECONDS: int = 60
+    RATE_LIMIT_GENERAL_MAX: int = 120
+    RATE_LIMIT_GENERAL_WINDOW_SECONDS: int = 60
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def resolve_relative_sqlite_url(cls, value: str) -> str:
+        """Resolve relative sqlite:///./ paths against the backend directory."""
+        if value.startswith("sqlite:///./"):
+            rel_path = value.removeprefix("sqlite:///./")
+            return f"sqlite:///{(BACKEND_DIR / rel_path).as_posix()}"
+        return value
+
+    @property
+    def cors_origins_list(self) -> List[str]:
+        """Parse comma-separated CORS origins into a clean list."""
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        if self.APP_ENV.lower() == "production":
+            origins = [origin for origin in origins if origin.lower() != "null"]
+        return origins
+
+    def validate_production_security(self) -> None:
+        """Reject weak default secrets when running in production."""
+        if self.APP_ENV.lower() == "production":
+            if (
+                not self.SECRET_KEY
+                or "dev-only" in self.SECRET_KEY
+                or "change-this" in self.SECRET_KEY
+                or len(self.SECRET_KEY) < 32
+            ):
+                raise RuntimeError(
+                    "SECRET_KEY must be set to a strong random value (>=32 chars) in production."
+                )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return cached application settings instance."""
+    settings = Settings()
+    settings.validate_production_security()
+    return settings

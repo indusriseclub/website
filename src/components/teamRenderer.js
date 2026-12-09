@@ -1,4 +1,4 @@
-import { teamCurrentData, team2025Data, team2024Data } from "../data/team.js";
+import { getTeamLists } from "../utils/store.js";
 
 let currentTeamModalIndex = 0;
 
@@ -29,7 +29,8 @@ function getMemberPortraitArt(initials, idx) {
     </svg>`
   ];
 
-  const member = teamCurrentData[idx];
+  const { current } = getTeamLists();
+  const member = current[idx];
   if (member && member.image) {
     return `
       <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -66,18 +67,22 @@ function getLinkedInBadgeHTML(linkedinUrl, isModal) {
 }
 
 export function selectTeamMember(idx) {
-  const m = teamCurrentData[idx];
+  const { current } = getTeamLists();
+  const m = current[idx];
   if (!m) return;
   currentTeamModalIndex = idx;
-  const cleanTel = m.phone.replace(/\s+/g, "");
+  const cleanTel = m.phone ? m.phone.replace(/\s+/g, "") : "";
   const spotAvatar = document.getElementById("spotlight-avatar");
   const spotBadge = document.getElementById("spotlight-badge");
   const spotName = document.getElementById("spotlight-name");
   const spotContacts = document.getElementById("spotlight-contacts");
 
+  const phoneHTML = m.phone
+    ? `<a href="tel:${cleanTel}" class="block text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>`
+    : `<span class="block text-stone">📞 Direct contact via Club Desk</span>`;
   const emailHTML = m.email
     ? `<a href="mailto:${m.email}" class="block text-cream/85 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
-    : `<span class="block text-stone">✉ Email: Not provided</span>`;
+    : `<span class="block text-stone">✉ Inquiries via Contact Desk</span>`;
 
   if (spotAvatar) {
     if (m.image) {
@@ -93,7 +98,7 @@ export function selectTeamMember(idx) {
   if (spotName) spotName.textContent = m.name;
   if (spotContacts) {
     spotContacts.innerHTML = `
-      <a href="tel:${cleanTel}" class="block text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
+      ${phoneHTML}
       ${emailHTML}
       <div class="pt-0.5">${getLinkedInBadgeHTML(m.linkedin, false)}</div>
     `;
@@ -101,11 +106,12 @@ export function selectTeamMember(idx) {
 }
 
 export function openTeamModal(idx) {
-  const m = teamCurrentData[idx];
+  const { current } = getTeamLists();
+  const m = current[idx];
   if (!m) return;
   selectTeamMember(idx);
 
-  const cleanTel = m.phone.replace(/\s+/g, "");
+  const cleanTel = m.phone ? m.phone.replace(/\s+/g, "") : "";
   const initials = getInitials(m.name);
 
   document.getElementById("team-modal-index").textContent = "CORE TEAM PROFILE";
@@ -113,15 +119,20 @@ export function openTeamModal(idx) {
   document.getElementById("team-modal-name").textContent = m.name;
   document.getElementById("team-modal-avatar").innerHTML = getMemberPortraitArt(initials, idx);
 
+  const phoneHTML = m.phone
+    ? `<div><a href="tel:${cleanTel}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a></div>`
+    : "";
   const emailHTML = m.email
-    ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream/90 hover:text-burnt transition-colors break-all">✉ ${m.email}</a>`
-    : `<span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/10 text-stone">✉ Email: Not provided</span>`;
+    ? `<div><a href="mailto:${m.email}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream/90 hover:text-burnt transition-colors break-all">✉ ${m.email}</a></div>`
+    : "";
+  const bioHTML = m.bio
+    ? `<p class="text-xs text-cream/75 leading-relaxed pt-1">${m.bio}</p>`
+    : "";
 
   document.getElementById("team-modal-contacts").innerHTML = `
-    <div>
-      <a href="tel:${cleanTel}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-cream/15 hover:border-cream/40 text-cream hover:text-burnt transition-colors">📞 ${m.phone}</a>
-    </div>
-    <div>${emailHTML}</div>
+    ${bioHTML}
+    ${phoneHTML}
+    ${emailHTML}
     <div>${getLinkedInBadgeHTML(m.linkedin, true)}</div>
   `;
 
@@ -143,7 +154,9 @@ export function closeTeamModal() {
 }
 
 export function navigateTeamModal(step) {
-  const nextIdx = (currentTeamModalIndex + step + teamCurrentData.length) % teamCurrentData.length;
+  const { current } = getTeamLists();
+  if (!current.length) return;
+  const nextIdx = (currentTeamModalIndex + step + current.length) % current.length;
   openTeamModal(nextIdx);
 }
 
@@ -182,6 +195,7 @@ export function toggleTeamAccordion(yearKey) {
 }
 
 export function renderTeam() {
+  const { current, year2025, year2024 } = getTeamLists();
   const homeSpotEl = document.getElementById("home-team-spotlight");
   const gridCurrent = document.getElementById("full-current-team-grid");
   const grid2025 = document.getElementById("full-2025-team-grid");
@@ -190,12 +204,17 @@ export function renderTeam() {
 
   // Homepage Executive Spotlight (Top 6 Leads — zero year/serial numbers)
   if (homeSpotEl) {
-    homeSpotEl.innerHTML = teamCurrentData
+    homeSpotEl.innerHTML = current
       .slice(0, 6)
       .map((member, idx) => {
         const maskClass = masks[idx % masks.length];
-        const cleanTel = member.phone.replace(/\s+/g, "");
+        const cleanTel = member.phone ? member.phone.replace(/\s+/g, "") : "";
         const initials = getInitials(member.name);
+        const footerLeft = member.phone
+          ? `<a href="tel:${cleanTel}" class="hover:text-burnt transition-colors">📞 ${member.phone}</a>`
+          : member.linkedin
+            ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="hover:text-burnt transition-colors">in LinkedIn ↗</a>`
+            : `<span class="text-cream/55">${member.department || "Core Leadership"}</span>`;
         return `
           <div
             onclick="openTeamModal(${idx})"
@@ -221,7 +240,7 @@ export function renderTeam() {
             </div>
 
             <div class="pt-4 mt-6 border-t border-cream/10 flex items-center justify-between text-xs font-mono text-cream/75" onclick="event.stopPropagation()">
-              <a href="tel:${cleanTel}" class="hover:text-burnt transition-colors">📞 ${member.phone}</a>
+              ${footerLeft}
               <button type="button" onclick="openTeamModal(${idx})" class="text-burnt hover:underline">Card ↗</button>
             </div>
           </div>
@@ -232,10 +251,10 @@ export function renderTeam() {
 
   // Full Core Team Directory (zero 2026 labels, zero flash-card numbers)
   if (gridCurrent) {
-    gridCurrent.innerHTML = teamCurrentData
+    gridCurrent.innerHTML = current
       .map((member, idx) => {
         const maskClass = masks[idx % masks.length];
-        const cleanTel = member.phone.replace(/\s+/g, "");
+        const cleanTel = member.phone ? member.phone.replace(/\s+/g, "") : "";
         const initials = getInitials(member.name);
         return `
           <div
@@ -263,13 +282,15 @@ export function renderTeam() {
             </div>
 
             <div class="pt-4 mt-4 border-t border-cream/10 space-y-1.5 text-xs">
-              <a href="tel:${cleanTel}" onclick="event.stopPropagation()" class="block font-mono text-cream/85 hover:text-burnt transition-colors">
-                📞 ${member.phone}
-              </a>
+              ${
+                member.phone
+                  ? `<a href="tel:${cleanTel}" onclick="event.stopPropagation()" class="block font-mono text-cream/85 hover:text-burnt transition-colors">📞 ${member.phone}</a>`
+                  : ""
+              }
               ${
                 member.email
                   ? `<a href="mailto:${member.email}" onclick="event.stopPropagation()" class="block font-sans text-cream/70 hover:text-burnt truncate transition-colors">✉ ${member.email}</a>`
-                  : `<span class="block font-mono text-[11px] text-cream/45">✉ Email: Not provided</span>`
+                  : ""
               }
               ${
                 member.linkedin
@@ -285,7 +306,7 @@ export function renderTeam() {
 
   // 2025 Core Members (no serial numbers)
   if (grid2025) {
-    grid2025.innerHTML = team2025Data
+    grid2025.innerHTML = year2025
       .map(
         (member) => `
         <div class="historical-member-card p-6 rounded-2xl bg-cardWarm shadow-sm flex flex-col justify-between">
@@ -311,7 +332,7 @@ export function renderTeam() {
 
   // 2024 Core Members (exact names & roles, no serial numbers)
   if (grid2024) {
-    grid2024.innerHTML = team2024Data
+    grid2024.innerHTML = year2024
       .map(
         (member) => `
         <div class="historical-member-card p-6 rounded-2xl bg-cardWarm/90 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">

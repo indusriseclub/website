@@ -1,0 +1,97 @@
+const metaBase =
+  typeof document !== "undefined"
+    ? document.querySelector('meta[name="indus-api-base"]')?.getAttribute("content")
+    : "";
+
+export const DEFAULT_LOCAL_API_URL = metaBase || "http://127.0.0.1:8000";
+
+export function getApiBaseUrl() {
+  if (typeof window === "undefined") return DEFAULT_LOCAL_API_URL;
+  if (window.INDUS_API_BASE_URL) return String(window.INDUS_API_BASE_URL).replace(/\/+$/, "");
+
+  const { protocol, port, hostname } = window.location;
+  // When served directly by FastAPI (default port 8000 or production reverse proxy), use relative same-origin paths.
+  if (protocol.startsWith("http") && port !== "5500" && port !== "3000" && port !== "5173" && port !== "4173") {
+    return "";
+  }
+  if (hostname === "localhost" || hostname === "127.0.0.1" || protocol === "file:") {
+    return DEFAULT_LOCAL_API_URL;
+  }
+  return "";
+}
+
+export function resolveMediaUrl(url) {
+  if (!url) return null;
+  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:")) {
+    return url;
+  }
+  const base = getApiBaseUrl();
+  if (url.startsWith("/uploads/")) {
+    return `${base}${url}`;
+  }
+  if (url.startsWith("/")) {
+    return url.slice(1);
+  }
+  return url;
+}
+
+async function apiRequest(path, options = {}) {
+  const base = getApiBaseUrl();
+  const headers = new Headers(options.headers || {});
+  if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  let response;
+  try {
+    response = await fetch(`${base}${path}`, { ...options, headers });
+  } catch {
+    throw new Error("Unable to reach the INDUS RISE backend server. Please verify the API is running and try again.");
+  }
+
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`;
+    if (payload && typeof payload.detail === "string") {
+      message = payload.detail;
+    } else if (payload && Array.isArray(payload.detail) && payload.detail.length) {
+      message = payload.detail.map((err) => err.msg || "Invalid input").join("; ");
+    }
+    const err = new Error(message);
+    err.status = response.status;
+    throw err;
+  }
+  return payload;
+}
+
+export async function fetchPublishedEvents() {
+  return apiRequest("/api/events?limit=100");
+}
+
+export async function fetchEventPhotos(eventId) {
+  return apiRequest(`/api/events/${eventId}/photos`);
+}
+
+export async function fetchTeamMembers() {
+  return apiRequest("/api/team?limit=200");
+}
+
+export async function submitMembershipApplication(payload) {
+  return apiRequest("/api/membership", {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function submitContactSubmission(payload) {
+  return apiRequest("/api/contact", {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+}
