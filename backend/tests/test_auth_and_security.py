@@ -2,6 +2,10 @@
 
 from datetime import timedelta
 
+import pytest
+from fastapi import HTTPException
+
+import app.security as security
 from app.config import get_settings
 from app.models import AdminUser
 from app.rate_limit import rate_limiter
@@ -34,6 +38,19 @@ def test_argon2_password_hashing():
     assert hashed.startswith("$argon2")
     assert verify_password("MySecurePass#99", hashed) is True
     assert verify_password("WrongPass", hashed) is False
+
+
+def test_argon2_verification_is_bounded_for_low_memory_hosts():
+    security._password_hash_slots.acquire()
+    security._password_hash_slots.acquire()
+    try:
+        with pytest.raises(HTTPException) as result:
+            verify_password("irrelevant", "not-a-hash")
+        assert result.value.status_code == 503
+        assert result.value.headers["Retry-After"] == "1"
+    finally:
+        security._password_hash_slots.release()
+        security._password_hash_slots.release()
 
 
 def test_admin_login_by_username_and_email(client, admin_account):

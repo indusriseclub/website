@@ -54,12 +54,29 @@ def get_db() -> Generator[Session, None, None]:
     db = SessionLocal()
     try:
         yield db
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def init_db(target_engine: Engine | None = None) -> None:
-    """Create all database tables defined on Base metadata."""
+    """Create local-development tables; production schema changes use Alembic."""
+    settings = get_settings()
+    target_backend = (
+        target_engine.dialect.name
+        if target_engine is not None
+        else make_url(settings.DATABASE_URL).get_backend_name()
+    )
+    if (
+        settings.APP_ENV.lower() == "production"
+        or target_backend != "sqlite"
+    ):
+        raise RuntimeError(
+            "Automatic table creation is limited to local SQLite; use Alembic for PostgreSQL."
+        )
+
     import app.models  # noqa: F401 - register models before create_all
 
     Base.metadata.create_all(bind=target_engine or engine)

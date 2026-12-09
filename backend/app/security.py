@@ -1,6 +1,7 @@
 """Security utilities: Argon2 password hashing, JWT tokens, and auth dependencies."""
 
 from datetime import datetime, timedelta, timezone
+import threading
 from typing import Optional
 
 import jwt
@@ -15,20 +16,34 @@ from app.database import get_db
 from app.models import AdminUser
 
 _password_hasher = PasswordHasher()
+_password_hash_slots = threading.BoundedSemaphore(2)
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def hash_password(plain_password: str) -> str:
     """Hash a plaintext password using Argon2id."""
-    return _password_hasher.hash(plain_password)
+    _password_hash_slots.acquire()
+    try:
+        return _password_hasher.hash(plain_password)
+    finally:
+        _password_hash_slots.release()
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
     """Verify a plaintext password against an Argon2 hash."""
+    if not _password_hash_slots.acquire(blocking=False):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication is temporarily busy. Please retry.",
+            headers={"Retry-After": "1"},
+        )
     try:
-        return _password_hasher.verify(password_hash, plain_password)
-    except (VerifyMismatchError, VerificationError, InvalidHashError):
-        return False
+        try:
+            return _password_hasher.verify(password_hash, plain_password)
+        except (VerifyMismatchError, VerificationError, InvalidHashError):
+            return False
+    finally:
+        _password_hash_slots.release()
 
 
 def needs_rehash(password_hash: str) -> bool:

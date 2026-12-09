@@ -19,7 +19,7 @@ def test_frontend_routes_and_security_invariants(client):
 
     res_html = client.get("/indusriseclub.html")
     assert res_html.status_code == 200
-    assert 'http://127.0.0.1:8000' in res_html.text
+    assert 'https://indusrise.onrender.com' in res_html.text
 
     # Ensure no secrets or admin credentials leak in frontend HTML
     html_text = FRONTEND_HTML.read_text(encoding="utf-8")

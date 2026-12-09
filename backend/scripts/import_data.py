@@ -15,8 +15,10 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from sqlalchemy import and_  # noqa: E402
+from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
+from app.config import get_settings  # noqa: E402
 from app.database import SessionLocal, init_db  # noqa: E402
 from app.models import Event, TeamMember  # noqa: E402
 
@@ -183,6 +185,13 @@ def main() -> int:
         )
         return 1
 
+    if make_url(get_settings().DATABASE_URL).get_backend_name() != "sqlite":
+        print(
+            "The JSON importer is restricted to local SQLite; use the reviewed migration workflow for PostgreSQL.",
+            file=sys.stderr,
+        )
+        return 1
+
     with args.input.open("r", encoding="utf-8") as fh:
         payload = json.load(fh)
 
@@ -198,7 +207,7 @@ def main() -> int:
         return 0
     except Exception as exc:
         db.rollback()
-        print(f"Import failed: {exc}", file=sys.stderr)
+        print(f"Import failed ({type(exc).__name__}).", file=sys.stderr)
         return 1
     finally:
         db.close()

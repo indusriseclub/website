@@ -11,8 +11,10 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from sqlalchemy import or_  # noqa: E402
+from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
+from app.config import get_settings  # noqa: E402
 from app.database import SessionLocal, init_db  # noqa: E402
 from app.models import AdminUser  # noqa: E402
 from app.security import hash_password  # noqa: E402
@@ -68,22 +70,24 @@ def main() -> int:
     parser.add_argument("--username", help="Admin username (min 3 chars)")
     parser.add_argument("--email", help="Admin email address")
     parser.add_argument("--full-name", help="Administrator full name")
-    parser.add_argument("--password", help="Admin password (omit to enter securely via prompt)")
     args = parser.parse_args()
 
-    init_db()
+    settings = get_settings()
+    if (
+        settings.APP_ENV.lower() != "production"
+        and make_url(settings.DATABASE_URL).get_backend_name() == "sqlite"
+    ):
+        init_db()
 
     username = args.username or input("Admin username: ").strip()
     email = args.email or input("Admin email: ").strip()
     full_name = args.full_name or input("Full name: ").strip()
 
-    password = args.password
-    if not password:
-        password = getpass.getpass(f"Password (min {MIN_PASSWORD_LENGTH} chars): ")
-        confirm = getpass.getpass("Confirm password: ")
-        if password != confirm:
-            print("Error: Passwords do not match.", file=sys.stderr)
-            return 1
+    password = getpass.getpass(f"Password (min {MIN_PASSWORD_LENGTH} chars): ")
+    confirm = getpass.getpass("Confirm password: ")
+    if password != confirm:
+        print("Error: Passwords do not match.", file=sys.stderr)
+        return 1
 
     db = SessionLocal()
     try:
@@ -94,7 +98,7 @@ def main() -> int:
             full_name=full_name,
             password=password,
         )
-        print(f"Administrator created: id={admin.id}, username={admin.username}, email={admin.email}")
+        print("Administrator created successfully.")
         return 0
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)

@@ -1,23 +1,29 @@
-const metaBase =
+const configuredApiBase =
   typeof document !== "undefined"
     ? document.querySelector('meta[name="indus-api-base"]')?.getAttribute("content")
     : "";
 
-export const DEFAULT_LOCAL_API_URL = metaBase || "http://127.0.0.1:8000";
+export const DEFAULT_LOCAL_API_URL = "http://127.0.0.1:8000";
 
 export function getApiBaseUrl() {
   if (typeof window === "undefined") return DEFAULT_LOCAL_API_URL;
   if (window.INDUS_API_BASE_URL) return String(window.INDUS_API_BASE_URL).replace(/\/+$/, "");
 
   const { protocol, port, hostname } = window.location;
-  // When served directly by FastAPI (default port 8000 or production reverse proxy), use relative same-origin paths.
-  if (protocol.startsWith("http") && port !== "5500" && port !== "3000" && port !== "5173" && port !== "4173") {
-    return "";
-  }
-  if (hostname === "localhost" || hostname === "127.0.0.1" || protocol === "file:") {
+  if (protocol === "file:" || hostname === "localhost" || hostname === "127.0.0.1") {
+    if (port === "8000") return "";
     return DEFAULT_LOCAL_API_URL;
   }
-  return "";
+
+  const isDevServer = ["5500", "3000", "5173", "4173"].includes(port);
+  if (isDevServer) return DEFAULT_LOCAL_API_URL;
+
+  const configuredBase = configuredApiBase?.trim().replace(/\/+$/, "");
+  if (!configuredBase) return "";
+  if (new URL(configuredBase, window.location.origin).origin === window.location.origin) {
+    return "";
+  }
+  return configuredBase;
 }
 
 export function resolveMediaUrl(url) {

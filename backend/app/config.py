@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List, Literal
 
 from dotenv import load_dotenv
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -29,9 +29,15 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = False
 
-    DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'indusrise.db').as_posix()}"
+    DATABASE_URL: str = Field(
+        default=f"sqlite:///{(BACKEND_DIR / 'indusrise.db').as_posix()}",
+        repr=False,
+    )
 
-    SECRET_KEY: str = "dev-only-insecure-key-replace-in-env-before-production"
+    SECRET_KEY: str = Field(
+        default="dev-only-insecure-key-replace-in-env-before-production",
+        repr=False,
+    )
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
@@ -96,6 +102,15 @@ class Settings(BaseSettings):
             ):
                 raise RuntimeError(
                     "CORS_ORIGINS must contain only HTTPS frontend origins in production."
+                )
+            if (
+                self.EVENT_IMAGE_STORAGE != "cloudinary"
+                or not self.CLOUDINARY_CLOUD_NAME.strip()
+                or not self.CLOUDINARY_API_KEY.get_secret_value().strip()
+                or not self.CLOUDINARY_API_SECRET.get_secret_value().strip()
+            ):
+                raise RuntimeError(
+                    "Production requires configured Cloudinary image storage."
                 )
 
 

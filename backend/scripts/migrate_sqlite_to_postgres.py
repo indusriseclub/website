@@ -7,7 +7,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import MetaData, create_engine, func, inspect, select, text, tuple_
+from sqlalchemy import (
+    MetaData,
+    UniqueConstraint,
+    create_engine,
+    func,
+    inspect,
+    select,
+    text,
+    tuple_,
+)
 from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.engine import Engine, make_url
@@ -20,7 +29,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app import models  # noqa: E402
 from app.config import get_settings  # noqa: E402
-from app.database import Base, create_db_engine  # noqa: E402
+from app.database import create_db_engine  # noqa: E402
 
 BATCH_SIZE = 500
 MODEL_TABLES = tuple(
@@ -70,13 +79,117 @@ def _source_metadata(connection: Any) -> MetaData:
     return metadata
 
 
-def _validate_source_schema(metadata: MetaData) -> None:
+def _unique_constraints(table: Any) -> set[tuple[str, ...]]:
+    return {
+        tuple(sorted(column.name for column in constraint.columns))
+        for constraint in table.constraints
+        if isinstance(constraint, UniqueConstraint)
+    }
+
+
+def _foreign_keys(table: Any) -> set[tuple[str, str, str, str]]:
+    return {
+        (
+            foreign_key.parent.name,
+            foreign_key.column.table.name,
+            foreign_key.column.name,
+            (foreign_key.ondelete or "").upper(),
+        )
+        for foreign_key in table.foreign_keys
+    }
+
+
+def _validate_source_schema(metadata: MetaData, dialect: Any) -> None:
     expected_names = {table.name for table in MODEL_TABLES}
     actual_names = set(metadata.tables)
     if expected_names != actual_names:
         raise MigrationError(
             "The source schema does not match the application models; migration stopped."
         )
+    for model_table in MODEL_TABLES:
+        source_table = metadata.tables[model_table.name]
+        expected_columns = {column.name for column in model_table.columns}
+        source_columns = {column.name for column in source_table.columns}
+        if expected_columns != source_columns:
+            raise MigrationError(
+                "The source columns do not match the application models; migration stopped."
+            )
+        expected_primary_key = [column.name for column in model_table.primary_key.columns]
+        source_primary_key = [
+            column.name for column in source_table.primary_key.columns
+        ]
+        if expected_primary_key != source_primary_key:
+            raise MigrationError(
+                "The source primary keys do not match the application models; migration stopped."
+            )
+        if _unique_constraints(source_table) != _unique_constraints(model_table):
+            raise MigrationError(
+                "The source unique constraints do not match the application models; migration stopped."
+            )
+        if _foreign_keys(source_table) != _foreign_keys(model_table):
+            raise MigrationError(
+                "The source foreign keys do not match the application models; migration stopped."
+            )
+        for model_column in model_table.columns:
+            source_column = source_table.c[model_column.name]
+            if (
+                model_column.type.compile(dialect=dialect)
+                != source_column.type.compile(dialect=dialect)
+                or model_column.nullable != source_column.nullable
+            ):
+                raise MigrationError(
+                    "The source column types do not match the application models; migration stopped."
+                )
+
+
+def _validate_existing_target_schema(
+    metadata: MetaData,
+    dialect: Any,
+    *,
+    require_all_tables: bool = False,
+) -> None:
+    for model_table in MODEL_TABLES:
+        target_table = metadata.tables.get(model_table.name)
+        if target_table is None:
+            if require_all_tables:
+                raise MigrationError(
+                    "The PostgreSQL schema is missing an application table; migration stopped."
+                )
+            continue
+        expected_columns = {column.name for column in model_table.columns}
+        target_columns = {column.name for column in target_table.columns}
+        if expected_columns != target_columns:
+            raise MigrationError(
+                "An existing target table has incompatible columns; migration stopped."
+            )
+        expected_primary_key = [
+            column.name for column in model_table.primary_key.columns
+        ]
+        target_primary_key = [
+            column.name for column in target_table.primary_key.columns
+        ]
+        if target_primary_key != expected_primary_key:
+            raise MigrationError(
+                "An existing target table has an incompatible primary key; migration stopped."
+            )
+        if _unique_constraints(target_table) != _unique_constraints(model_table):
+            raise MigrationError(
+                "An existing target table has incompatible unique constraints; migration stopped."
+            )
+        if _foreign_keys(target_table) != _foreign_keys(model_table):
+            raise MigrationError(
+                "An existing target table has incompatible foreign keys; migration stopped."
+            )
+        for model_column in model_table.columns:
+            target_column = target_table.c[model_column.name]
+            if (
+                model_column.type.compile(dialect=dialect)
+                != target_column.type.compile(dialect=dialect)
+                or model_column.nullable != target_column.nullable
+            ):
+                raise MigrationError(
+                    "An existing target table has incompatible column types; migration stopped."
+                )
 
 
 def _count_rows(connection: Any, table: Any) -> int:
@@ -88,7 +201,11 @@ def _source_table_counts(source_path: Path) -> dict[str, int]:
     try:
         with source_engine.connect() as connection:
             metadata = _source_metadata(connection)
-            _validate_source_schema(metadata)
+            _validate_source_schema(metadata, connection.dialect)
+            if connection.exec_driver_sql("PRAGMA foreign_key_check").first() is not None:
+                raise MigrationError(
+                    "The source database has invalid foreign-key references; migration stopped."
+                )
             return {
                 table.name: _count_rows(connection, metadata.tables[table.name])
                 for table in MODEL_TABLES
@@ -188,12 +305,23 @@ def migrate_sqlite_to_target(source_path: Path, target_engine: Engine) -> dict[s
     try:
         with source_engine.connect() as source_connection:
             source_metadata = _source_metadata(source_connection)
-            _validate_source_schema(source_metadata)
+            _validate_source_schema(source_metadata, source_connection.dialect)
+            if (
+                source_connection.exec_driver_sql("PRAGMA foreign_key_check").first()
+                is not None
+            ):
+                raise MigrationError(
+                    "The source database has invalid foreign-key references; migration stopped."
+                )
 
             with target_engine.begin() as target_connection:
-                Base.metadata.create_all(bind=target_connection)
                 target_metadata = MetaData()
                 target_metadata.reflect(bind=target_connection)
+                _validate_existing_target_schema(
+                    target_metadata,
+                    target_connection.dialect,
+                    require_all_tables=True,
+                )
 
                 for model_table in MODEL_TABLES:
                     source_table = source_metadata.tables[model_table.name]
@@ -255,6 +383,9 @@ def _print_summary(title: str, counts: dict[str, tuple[int, int]]) -> None:
 def _run_dry_run(source_path: Path, target_engine: Engine) -> int:
     source_counts = _source_table_counts(source_path)
     inspector = inspect(target_engine)
+    target_metadata = MetaData()
+    target_metadata.reflect(bind=target_engine)
+    _validate_existing_target_schema(target_metadata, target_engine.dialect)
     target_counts: dict[str, int] = {}
     with target_engine.connect() as connection:
         for table in MODEL_TABLES:
@@ -291,7 +422,10 @@ def main(argv: list[str] | None = None) -> int:
     target_engine: Engine | None = None
     try:
         target_url = get_settings().DATABASE_URL
-        if make_url(target_url).get_backend_name() != "postgresql":
+        if make_url(target_url).get_backend_name() not in {
+            "postgres",
+            "postgresql",
+        }:
             parser.error("DATABASE_URL must identify a PostgreSQL target; URL values are not shown.")
         target_engine = create_db_engine(target_url)
 

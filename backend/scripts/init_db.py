@@ -14,7 +14,7 @@ from app.database import init_db  # noqa: E402
 def main() -> int:
     settings = get_settings()
     init_db()
-    print(f"Database initialized successfully at: {settings.DATABASE_URL}")
+    print(f"Database initialized successfully for {settings.APP_ENV} environment.")
     return 0
 
 

@@ -6,12 +6,12 @@ from pathlib import Path
 import pytest
 import cloudinary
 from cloudinary import uploader as cloudinary_uploader
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker
 
 from app.config import Settings
-from app.database import Base, create_db_engine
+from app.database import Base, create_db_engine, init_db
 from app.image_storage import (
     ImageStorageConfigurationError,
     delete_event_image,
@@ -69,6 +69,48 @@ def test_production_rejects_local_database_and_non_https_origins():
     )
     with pytest.raises(RuntimeError, match="CORS_ORIGINS"):
         http_settings.validate_production_security()
+
+
+def test_production_settings_repr_hides_database_and_signing_secrets():
+    settings = Settings(
+        DATABASE_URL="postgresql://user:password@db.example.invalid/club",
+        SECRET_KEY="test-signing-secret-that-must-not-be-repr",
+    )
+
+    representation = repr(settings)
+    assert "DATABASE_URL" not in representation
+    assert "SECRET_KEY" not in representation
+    assert "password" not in representation
+    assert "test-signing-secret-that-must-not-be-repr" not in representation
+
+
+def test_production_requires_configured_cloudinary_storage():
+    settings = Settings(
+        APP_ENV="production",
+        SECRET_KEY="random-test-secret-value-with-more-than-32-characters",
+        DATABASE_URL="postgresql://user:password@localhost/club",
+        CORS_ORIGINS="https://frontend.example.invalid",
+    )
+
+    with pytest.raises(RuntimeError, match="Cloudinary"):
+        settings.validate_production_security()
+
+
+def test_automatic_table_creation_is_blocked_in_production(monkeypatch, tmp_path):
+    settings = Settings(
+        APP_ENV="production",
+        SECRET_KEY="random-test-secret-value-with-more-than-32-characters",
+        DATABASE_URL="postgresql://user:password@localhost/club",
+        CORS_ORIGINS="https://frontend.example.invalid",
+    )
+    target_engine = create_db_engine(_sqlite_url(tmp_path / "production.db"))
+    monkeypatch.setattr("app.database.get_settings", lambda: settings)
+    try:
+        with pytest.raises(RuntimeError, match="limited to local SQLite"):
+            init_db(target_engine)
+        assert inspect(target_engine).get_table_names() == []
+    finally:
+        target_engine.dispose()
 
 
 def test_local_event_image_storage_does_not_need_cloudinary_credentials(tmp_path):
@@ -217,6 +259,7 @@ def test_migration_is_readonly_verified_and_repeatable(tmp_path):
 
     source_engine.dispose()
     target_engine = create_db_engine(_sqlite_url(target_path))
+    Base.metadata.create_all(bind=target_engine)
     try:
         readonly_engine = create_readonly_sqlite_engine(source_path)
         try:
@@ -240,6 +283,22 @@ def test_migration_is_readonly_verified_and_repeatable(tmp_path):
         }
         assert all(source_count == target_count == 1 for source_count, target_count in first_result.values())
         assert second_result == first_result
+    finally:
+        target_engine.dispose()
+
+
+def test_migration_does_not_create_target_schema(tmp_path):
+    source_path = tmp_path / "source-schema.db"
+    target_path = tmp_path / "target-schema.db"
+    source_engine = create_db_engine(_sqlite_url(source_path))
+    Base.metadata.create_all(bind=source_engine)
+    source_engine.dispose()
+
+    target_engine = create_db_engine(_sqlite_url(target_path))
+    try:
+        with pytest.raises(MigrationError, match="missing an application table"):
+            migrate_sqlite_to_target(source_path, target_engine)
+        assert inspect(target_engine).get_table_names() == []
     finally:
         target_engine.dispose()
 

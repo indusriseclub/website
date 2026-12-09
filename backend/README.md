@@ -40,15 +40,19 @@ backend/
 │       ├── contact.py       # Contact submissions
 │       ├── event_photos.py  # Event photo gallery management
 │       └── analytics.py     # Database-backed analytics overview
+├── alembic/
+│   ├── env.py               # Environment-aware migration runner
+│   └── versions/            # Versioned database schema changes
 ├── data/
 │   └── export.example.json # Schema template for separate website data export
 ├── scripts/
 │   ├── init_db.py          # Initialize SQLite tables
-│   ├── create_admin.py     # Secure interactive/CLI admin account creator
-│   ├── import_data.py      # Idempotent JSON data importer
+│   ├── create_admin.py     # Interactive admin account creator
+│   ├── import_data.py      # SQLite-only idempotent JSON data importer
 │   └── migrate_sqlite_to_postgres.py # Explicit, verified full-database migration
 ├── tests/                  # Automated Pytest suite
 ├── .env.example
+├── alembic.ini
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -95,9 +99,11 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 python scripts/init_db.py
 ```
 
+Automatic table creation is limited to local SQLite. For PostgreSQL, use the Alembic workflow below.
+
 ### 5. Create the First Administrator Account
 
-Interactive prompt (recommended so password is not saved in shell history):
+The password is always entered through a hidden prompt so it is not saved in shell history or process arguments:
 
 ```powershell
 python scripts/create_admin.py
@@ -120,7 +126,7 @@ python scripts/import_data.py --input data/export.json --dry-run
 python scripts/import_data.py --input data/export.json
 ```
 
-The importer preserves `null` values and free-text `event_date_text` strings verbatim and skips existing records without duplicating them.
+The importer preserves `null` values and free-text `event_date_text` strings verbatim and skips existing records without duplicating them. It is restricted to SQLite and will not write to PostgreSQL.
 
 ### 7. Start the Server
 
@@ -142,7 +148,7 @@ pytest -v
 
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |
-| `GET` | `/api/health` | Public | Server & SQLite health check |
+| `GET` | `/api/health` | Public | Server & configured database connectivity check |
 | `POST` | `/api/auth/login` | Public (rate-limited) | Admin login returning JWT bearer token |
 | `GET` | `/api/auth/me` | Admin | Current admin profile |
 | `POST` | `/api/membership` | Public (rate-limited) | Submit membership application (`Pending`) |
@@ -163,9 +169,9 @@ pytest -v
 
 ## Free Deployment Options & Honest Limitations
 
-### Render + Neon + Cloudinary preparation
+### Render + Neon + Cloudinary
 
-The backend can run on Render with Neon PostgreSQL and optional Cloudinary image storage. Free-tier availability, quotas, and limits are controlled by those providers and can change; confirm current account limits before relying on them.
+The backend can run on Render with Neon PostgreSQL and Cloudinary image storage. Free-tier availability, quotas, and limits are controlled by those providers and can change; confirm current account limits before relying on them.
 
 Render Web Service settings:
 
@@ -174,27 +180,33 @@ Render Web Service settings:
 - **Start command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - **Health check path:** `/api/health`
 
-Set the environment variable names listed in `.env.example` in Render. For production, set `APP_ENV=production`, use a newly generated `SECRET_KEY`, set `DATABASE_URL` to the Neon connection URL, and set `CORS_ORIGINS` to the exact deployed frontend origin(s). `/api/docs` and `/api/redoc` remain intentionally disabled in production, matching the existing application behavior.
+Set the environment variable names listed in `.env.example` in Render. For production, set `APP_ENV=production`, use a newly generated `SECRET_KEY`, set `DATABASE_URL` to the Neon connection URL, set `CORS_ORIGINS` to the exact deployed frontend origin(s), and configure Cloudinary storage. `/api/docs` and `/api/redoc` remain intentionally disabled in production, matching the existing application behavior.
 
-Create a Neon PostgreSQL database and use its connection URL as `DATABASE_URL`. The application converts PostgreSQL URL schemes to the installed psycopg driver and adds `sslmode=require` for Neon hosts unless already specified. No database URL or credentials belong in source control.
+Argon2 keeps its default password-hashing cost; verification is capped at two simultaneous hashes to limit peak memory use on Render's 512 MB instance. Requests above that capacity receive a retryable `503` rather than weakening password hashing.
 
-To migrate an existing SQLite database, first create a Neon database and configure `DATABASE_URL` in the environment where the command will run. From `backend/`, inspect the proposed counts without writing:
+Create a Neon PostgreSQL database and use its connection URL as `DATABASE_URL`. The application converts PostgreSQL URL schemes to the installed psycopg 3 driver and adds `sslmode=require` for Neon hosts unless already specified. No database URL or credentials belong in source control. Automatic `create_all()` is disabled for PostgreSQL, including local development pointed at Neon.
 
-```powershell
-python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.pre-deploy-backup.db --dry-run
-```
+The initial Alembic migration creates all seven tables on a new database. Its downgrade is intentionally disabled to prevent accidental data loss. The current Neon schema was checked against the models and its baseline has been recorded. For a new empty PostgreSQL database, use `alembic upgrade head`; review the migration before applying it to any database.
 
-Only after reviewing those counts and confirming that the target is correct, run:
+To migrate the local SQLite database, configure `DATABASE_URL` only in the environment where the command will run. From `backend/`, inspect counts without writing:
 
 ```powershell
-python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.pre-deploy-backup.db --confirm
+python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.db --dry-run
 ```
 
-The migration opens the source SQLite file read-only, transfers every modeled table in one target transaction, preserves primary keys and foreign-key relationships, avoids duplicate IDs, verifies values and record counts, and prints counts only. Re-running it is safe for identical records; conflicting values for an existing primary key stop and roll back the migration. It does not create credentials or run automatically at application startup.
+The importer requires the seven PostgreSQL tables to exist and match the models. It opens SQLite read-only and writes records in one transaction. It does not create schema. Running a write requires separate explicit approval; do not use `--confirm` before that approval:
 
-For event photos, create a Cloudinary account and set `EVENT_IMAGE_STORAGE=cloudinary` plus the Cloudinary environment variables. New uploads, replacements, and deletions use Cloudinary; the backend continues to start without Cloudinary credentials while local storage is selected. Existing local image files are not uploaded automatically. If existing photo rows point to local `/uploads/` files, arrange and verify their transfer separately before switching production traffic.
+```powershell
+python scripts/migrate_sqlite_to_postgres.py --source .\indusrise.db --confirm
+```
 
-Render's local filesystem is ephemeral on its free web service. Keep `DATABASE_URL` on Neon and use Cloudinary for newly uploaded event images; do not rely on local SQLite or local upload persistence in production. No production data is migrated or existing photo is uploaded by this preparation.
+The migration preserves primary keys and foreign-key relationships, avoids duplicate IDs, verifies values and record counts, and prints counts only. Re-running it is safe for identical records; conflicting values for an existing primary key stop and roll back the migration. The current SQLite records were imported only after explicit approval. The SQLite database contained no event or team records; those frontend records are not seeded into the backend automatically.
+
+For event photos, create a Cloudinary account and set `EVENT_IMAGE_STORAGE=cloudinary` plus the Cloudinary environment variables. Production configuration validation rejects local-only or unconfigured image storage. New uploads, replacements, and deletions use Cloudinary; local storage remains available for development. Existing local image files are not uploaded automatically. If existing photo rows point to local `/uploads/` files, arrange and verify their transfer separately before switching production traffic.
+
+Render's local filesystem is ephemeral on its free web service. Keep `DATABASE_URL` on Neon and use Cloudinary for newly uploaded event images; do not rely on local SQLite or local upload persistence in production. Existing photos are not uploaded automatically.
+
+The current public API base URL is `https://indusrise.onrender.com`, and the frontend origin is `https://website-theta-nine-37.vercel.app`. The homepage uses the public API base from its HTML metadata; local development still targets the local FastAPI server. Set `CORS_ORIGINS=https://website-theta-nine-37.vercel.app` in Render. Do not put private credentials in frontend configuration.
 
 ### Option A: Self-Hosted Windows PC / Campus Server + Cloudflare Tunnel (Free)
 - Run Uvicorn locally with SQLite on disk (`indusrise.db`), and optionally expose HTTPS via a free Cloudflare Tunnel (`cloudflared`).

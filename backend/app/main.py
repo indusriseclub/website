@@ -8,6 +8,7 @@ from fastapi import Depends, FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.engine import make_url
 
 from app.config import get_settings
 from app.database import init_db
@@ -30,7 +31,12 @@ UPLOADS_DIR = BACKEND_DIR / "uploads"
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Create missing database tables on startup; this is not a schema migration."""
-    init_db()
+    settings = get_settings()
+    if (
+        settings.APP_ENV.lower() != "production"
+        and make_url(settings.DATABASE_URL).get_backend_name() == "sqlite"
+    ):
+        init_db()
     yield
 
 
@@ -42,8 +48,8 @@ def create_app() -> FastAPI:
         title=settings.APP_NAME,
         version="1.0.0",
         description="Standalone backend API and admin dashboard for I.N.D.U.S RISE.",
-        docs_url="/api/docs" if settings.APP_ENV != "production" else None,
-        redoc_url="/api/redoc" if settings.APP_ENV != "production" else None,
+        docs_url="/api/docs" if settings.APP_ENV.lower() != "production" else None,
+        redoc_url="/api/redoc" if settings.APP_ENV.lower() != "production" else None,
         lifespan=lifespan,
     )
 
@@ -66,7 +72,7 @@ def create_app() -> FastAPI:
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(_request: Request, exc: Exception):
-        logger.exception("Unhandled server exception: %s", exc)
+        logger.error("Unhandled server exception (%s)", type(exc).__name__)
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             content={"detail": "Internal server error."},
